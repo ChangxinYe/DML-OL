@@ -6,6 +6,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.1109%2FICME59968.2025.11208917-blue.svg)](https://doi.org/10.1109/ICME59968.2025.11208917)
 ![TIP extension](https://img.shields.io/badge/TIP_Extension-Under_Review-orange.svg)
 ![Code](https://img.shields.io/badge/Code-Preparing-lightgrey.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Official repository for **“Towards Improved Deep Metric Learning via Unsupervised Object Location”** by Changxin Ye, Yushan Zhang, Xinyi Xu, Wei Huangfu, and Cheng Deng.
 
@@ -92,3 +93,7 @@ If this work is useful in your research, please cite the ICME paper:
 ## Contact
 
 For questions about the paper or the upcoming code release, please open an issue in this repository.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
