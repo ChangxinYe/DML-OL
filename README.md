@@ -17,6 +17,7 @@
   <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#pretrained-models">Pretrained models</a> &nbsp;·&nbsp;
+  <a href="#train-a-baseline">Baseline training</a> &nbsp;·&nbsp;
   <a href="#train-a-locator">Locator training</a> &nbsp;·&nbsp;
   <a href="#crnn-reconstruction">CRNN reconstruction</a> &nbsp;·&nbsp;
   <a href="results/reference/history/README.md">Experiment records</a> &nbsp;·&nbsp;
@@ -199,6 +200,41 @@ python reproduce.py all --download --batch-size 96 --cars-split historical --his
 | [tests](tests/) | Offline checks for inference components and archived data |
 
 Run offline checks with `python -m unittest discover -s tests -v`.
+
+</details>
+
+## Train a baseline
+
+[Train a retrieval model](train.py) from ImageNet weights without a locator, CRNN or DML-OL release files. All ten methods support `cub`, `cars` and `inshop`. Torchvision fetches the ImageNet weights on first use (ResNet50 V2 for Contextual, V1 for the other methods).
+
+```bash
+python train.py cub contextual
+BASE=results/runs/baselines/cub/contextual/RUN_ID/baseline.pt
+python evaluate.py cub contextual --baseline "$BASE" --protocol base
+```
+
+Replace `RUN_ID` with the timestamp printed by training. Each run writes its configuration, per-epoch loss and latest `baseline.pt`. Use `--save-every 10` for numbered snapshots. These are model weights, not optimizer snapshots. Add `--epochs 1 --batch-size 8 --max-batches 2` for a smoke test.
+
+<details>
+<summary><strong>Training settings and local baseline to locator workflow</strong></summary>
+
+| Baseline | Epochs (CUB / Cars / In-Shop) | Batch size | Learning rate |
+|:--|:--|:--|:--|
+| DGML | 100 / 200 / 150 | 112 | 1e-5 |
+| Contextual | 150 / 150 / 150 | 128 / 64 / 128 | 1.4e-4 / 8e-5 / 4e-5 |
+| Other eight objectives | 150 | 112 | 1e-5 except MultiSimilarity on In-Shop (5e-6) |
+
+See [training settings](training.py) and [historical runs](results/reference/history/README.md). The standard Cars split uses classes 1-98 for training. Keep `--cars-split` consistent between DGML training and evaluation.
+
+DGML and Contextual accept a local baseline to initialize locator training. The Contextual checkpoint includes its training projector. The other eight methods initialize their locators directly from ImageNet, so use the local baseline only at evaluation time.
+
+```bash
+python train_locator.py cub contextual --baseline "$BASE" --download
+LOC=results/runs/locators/cub/contextual/LOCATOR_RUN_ID/locator.pt
+python evaluate.py cub contextual --baseline "$BASE" --locator "$LOC" --protocol joint
+```
+
+Replace `LOCATOR_RUN_ID` with the locator run timestamp. With a local baseline, this training command downloads only the CRNN if missing. Omit `--baseline` and `--locator` to evaluate the released models instead.
 
 </details>
 

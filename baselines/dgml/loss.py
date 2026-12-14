@@ -17,10 +17,11 @@ def diversity(groups):
 
 
 class GroupLoss(nn.Module):
-    def __init__(self, classes):
+    def __init__(self, classes, diversity_weight=0.02):
         super().__init__()
+        self.diversity_weight = diversity_weight
         self.margins = nn.ModuleList(MetricLoss("margin", classes) for _ in range(3))
 
     def forward(self, groups, labels):
         terms = [loss(groups[:, i], labels) for i, loss in enumerate(self.margins)]
-        return torch.stack(terms).mean() + 0.02 * diversity(groups)
+        return torch.stack(terms).mean() + self.diversity_weight * diversity(groups)

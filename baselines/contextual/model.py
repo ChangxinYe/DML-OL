@@ -9,7 +9,10 @@ class GeM(nn.Module):
         return F.adaptive_avg_pool2d(x.clamp_min(1e-6).pow(3), 1).pow(1 / 3)
 
 
-def contextual_model():
-    model = resnet50(weights=None, num_classes=512)
+def contextual_model(*, weights=None):
+    model = resnet50(weights=weights)
+    model.fc = nn.Linear(model.fc.in_features, 512)
+    nn.init.kaiming_normal_(model.fc.weight, mode="fan_out")
+    nn.init.zeros_(model.fc.bias)
     model.avgpool = GeM()
     return model

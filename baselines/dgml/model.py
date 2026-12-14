@@ -23,9 +23,9 @@ class GroupHead(nn.Module):
 
 
 class DGML(nn.Module):
-    def __init__(self):
+    def __init__(self, *, weights=None):
         super().__init__()
-        layers = list(resnet50(weights=None).children())
+        layers = list(resnet50(weights=weights).children())
         self.model = nn.Sequential(nn.Sequential(*layers[:-2]), GroupHead())
 
     def forward(self, x):

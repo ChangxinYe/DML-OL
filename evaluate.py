@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader
 
 from data_loaders.retrieval import Images, test_samples
 from dml_ol.bboxnn import BBoxNN, crop_images
-from evaluation.checkpoints import load_model
+from evaluation.checkpoints import load_baseline, load_model
 from evaluation.metrics import retrieval_metrics
 from paths import DATA, DATASETS, METHODS, REFERENCE, RUNS, WEIGHTS, model_path
 
@@ -52,11 +52,17 @@ def evaluate(args):
     custom = getattr(args, "locator", None)
     if custom and "joint" not in protocols:
         raise ValueError("--locator replaces the joint locator; use --protocol joint or all")
-    if dataset == "cars" and ("fixed" in protocols or method == "dgml"):
+    baseline = getattr(args, "baseline", None)
+    if dataset == "cars" and ("fixed" in protocols or
+                              (method == "dgml" and (not baseline or ("joint" in protocols and not custom)))):
         print("Caution: DGML Cars used a historical class split. See results/reference.")
     device = torch.device(args.device)
-    retrieval = load_model(args.checkpoint_root, model_path("baselines", dataset, method),
-                           device, download=args.download)
+    if baseline:
+        retrieval, state = load_baseline(baseline, dataset, method, args.cars_split)
+        retrieval.to(device)
+    else:
+        retrieval = load_model(args.checkpoint_root, model_path("baselines", dataset, method),
+                               device, download=args.download)
     locators = {}
     for mode in dict.fromkeys(protocols + (["joint"] if asymmetric else [])):
         if mode == "joint" and custom:
@@ -109,6 +115,12 @@ def evaluate(args):
               "counts": {k: len(v) for k, v in labels.items()}, "smoke": bool(args.max_samples),
               "cars_split": args.cars_split if dataset == "cars" else None, "metrics": values}
     summary = ["SMOKE TEST ONLY" if args.max_samples else f"{dataset} / {method}"]
+    if baseline:
+        record.update(baseline=str(baseline), baseline_epoch=state["epoch"])
+        summary.append(f"Custom baseline: {baseline} (epoch {state['epoch']})")
+        if state["smoke"]:
+            record["smoke"] = True
+            summary.append("SMOKE TEST ONLY: baseline trained with a batch limit")
     if custom:
         record["locator"] = str(custom)
         summary.append(f"Custom joint locator: {custom}")
@@ -116,7 +128,7 @@ def evaluate(args):
         summary.append("Historical protocol: base uses unmodified queries and cropped gallery.")
     if legacy:
         summary.append("Historical Cars split: 7,925 test images before sample limiting.")
-    if not args.max_samples and not (dataset == "cars" and method == "dgml" and not legacy):
+    if not record["smoke"] and not (dataset == "cars" and method == "dgml" and not legacy):
         with (REFERENCE / "retrieval.csv").open() as file:
             comparison = []
             for row in csv.DictReader(file):
@@ -147,6 +159,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", choices=DATASETS)
     parser.add_argument("method", choices=METHODS)
+    parser.add_argument("--baseline", type=Path, help="Local train.py checkpoint for retrieval")
     parser.add_argument("--locator", type=Path, help="Local BBoxNN state dict for the joint protocol")
     parser.add_argument("--protocol", choices=["all", "base", "joint", "fixed"], default="all")
     add_options(parser)

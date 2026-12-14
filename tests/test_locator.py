@@ -14,7 +14,7 @@ from data_loaders.retrieval import ClassPairs, test_samples as retrieval_splits,
 from dml_ol.crnn import CRNN
 from dml_ol.joint import JointEmbedding
 from scripts.checkpoints import training_initializer, training_manifest, training_path
-from train_locator import defaults
+from training import defaults
 
 
 class LocatorTests(unittest.TestCase):

@@ -10,6 +10,19 @@ from paths import REFERENCE
 from scripts.checkpoints import RELEASE_URL, ensure
 
 
+def load_baseline(path, dataset, method, cars_split):
+    """Load a local train.py run, independently of the release manifest."""
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    if (state.get("dataset"), state.get("method")) != (dataset, method):
+        raise ValueError(f"Expected a train.py checkpoint for {dataset}/{method}: {path}")
+    if dataset == "cars" and state["cars_split"] != cars_split:
+        raise ValueError("Use the same --cars-split as the baseline training run")
+    with torch.device("meta"):
+        model = retrieval_model(method)
+    model.load_state_dict(state["retrieval"], strict=True, assign=True)
+    return model.eval(), state
+
+
 def load_model(root, relative, device, *, download=False):
     manifest = json.loads((REFERENCE / "checkpoints.json").read_text())
     expected = manifest[relative.as_posix()]
