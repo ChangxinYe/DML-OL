@@ -4,14 +4,16 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import torch
 
 from dml_ol.bboxnn import AxisHead, crop_images
 from dml_ol.crnn import CRNN
+from evaluation.checkpoints import load_model
 from evaluation.metrics import retrieval_metrics
 from paths import REFERENCE
-from scripts.checkpoints import asset_name, ensure
+from scripts.checkpoints import RELEASE_URL, asset_name, ensure
 
 
 class EvaluationTests(unittest.TestCase):
@@ -72,3 +74,22 @@ class EvaluationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ensure(root / "other", rel, info, root.as_uri())
             self.assertFalse((root / "other" / rel).exists())
+
+    @patch("scripts.checkpoints.urlopen")
+    def test_checkpoint_download_is_opt_in(self, fetch):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = Path("baselines/cub/margin.pt")
+            with self.assertRaisesRegex(FileNotFoundError, "--download"):
+                load_model(root, rel, "cpu")
+            fetch.assert_not_called()
+            fetch.side_effect = OSError("offline")
+            with self.assertRaisesRegex(OSError, "offline"):
+                load_model(root, rel, "cpu", download=True)
+            fetch.assert_called_once_with(f"{RELEASE_URL}/baselines-cub-margin.pt", timeout=60)
+            self.assertFalse((root / rel).exists())
+            (root / rel).write_bytes(b"corrupt")
+            with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+                load_model(root, rel, "cpu", download=True)
+            self.assertEqual(fetch.call_count, 1)
+            self.assertEqual((root / rel).read_bytes(), b"corrupt")

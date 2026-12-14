@@ -9,6 +9,8 @@ from urllib.request import urlopen
 
 from paths import DATASETS, METHODS, REFERENCE, WEIGHTS, model_path
 
+RELEASE_URL = "https://github.com/ChangxinYe/DML-OL/releases/download/v1.0.0"
+
 
 def sha256(path):
     with path.open("rb") as f:
@@ -26,8 +28,9 @@ def ensure(root, relative, entry, source):
             raise ValueError(f"Checksum mismatch, not overwriting: {dest}")
         return
     if not source:
-        raise FileNotFoundError(f"Missing {dest}. Specify --source to fetch the model.")
+        raise FileNotFoundError(f"Missing {dest}. Use --download to fetch the model.")
     url = source.rstrip("/") + "/" + asset_name(relative)
+    print(f"Downloading {asset_name(relative)} ({entry['bytes'] / 2**20:.1f} MiB)", flush=True)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as directory:
         temp = Path(directory) / "download"
@@ -40,7 +43,10 @@ def ensure(root, relative, entry, source):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", help="Base URL of the asset directory, e.g. a release URL")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--download", action="store_const", const=RELEASE_URL, dest="source",
+                        help="Download missing weights from the v1.0.0 release")
+    source.add_argument("--source", help="Use a custom directory URL instead of GitHub")
     parser.add_argument("--checkpoint-root", type=Path, default=WEIGHTS)
     parser.add_argument("--dataset", choices=DATASETS)
     parser.add_argument("--method", choices=METHODS)

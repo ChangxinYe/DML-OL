@@ -19,6 +19,8 @@ from paths import DATA, DATASETS, METHODS, REFERENCE, RUNS, WEIGHTS, model_path
 def add_options(parser):
     parser.add_argument("--data-root", type=Path, default=DATA)
     parser.add_argument("--checkpoint-root", type=Path, default=WEIGHTS)
+    parser.add_argument("--download", action="store_true",
+                        help="Download only missing checkpoints from the v1.0.0 release")
     parser.add_argument("--output-dir", type=Path, default=RUNS)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--workers", type=int, default=4)
@@ -50,12 +52,14 @@ def evaluate(args):
     if dataset == "cars" and ("fixed" in protocols or method == "dgml"):
         print("Caution: DGML Cars used a historical class split. See results/reference.")
     device = torch.device(args.device)
-    retrieval = load_model(args.checkpoint_root, model_path("baselines", dataset, method), device)
+    retrieval = load_model(args.checkpoint_root, model_path("baselines", dataset, method),
+                           device, download=args.download)
     locators = {}
     for mode in dict.fromkeys(protocols + (["joint"] if asymmetric else [])):
         if mode != "base":
             name = method if mode == "joint" else "dgml"
-            locators[mode] = load_model(args.checkpoint_root, model_path("localization", dataset, name), device)
+            locators[mode] = load_model(args.checkpoint_root, model_path("localization", dataset, name),
+                                        device, download=args.download)
     splits = test_samples(args.data_root, dataset, legacy)
     features = {mode: {} for mode in protocols}
     labels = {}

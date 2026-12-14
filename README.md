@@ -15,6 +15,7 @@
   <a href="#results">Results</a> &nbsp;·&nbsp;
   <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#pretrained-models">Pretrained models</a> &nbsp;·&nbsp;
   <a href="results/reference/history/README.md">Experiment records</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
@@ -88,32 +89,55 @@ Red boxes are predictions. Green boxes are ground-truth annotations for comparis
 
 ## Quick start
 
-> [!IMPORTANT]
-> This repository provides evaluation code and experiment records. **The pretrained weights are not yet public.** You can [inspect the runs](results/reference/history/README.md) or verify the archived measurements without downloading models or datasets.
-
-### Verify the records
-
-From the repository root, run the following with Python 3.12. Evaluation was tested with PyTorch 2.6 and CUDA 12.6.
+Run from the repository root with Python 3.12. We tested evaluation with PyTorch 2.6 and CUDA 12.6.
 
 ```bash
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -p test_history.py
 ```
 
-### Evaluate a model
+To check the [archived results](results/reference/history/README.md) without datasets or weights, run `python -m unittest discover -s tests -p test_history.py`.
 
-With local weights and the dataset in place, verify the files and run all three protocols for Margin on CUB:
+### Pretrained models
+
+The **v1.0.0** checkpoint set contains 30 retrieval models, 30 locators and 3 CRNN weights (3.74 GiB). Retrieval uses only the first two groups. See the [file sizes and SHA-256 checksums](results/reference/checkpoints.json).
+
+> [!NOTE]
+> The download commands require **v1.0.0** to be published on [GitHub Releases](https://github.com/ChangxinYe/DML-OL/releases). With local weights, omit `--download` to run offline.
+
+**Evaluate Margin on CUB without training.** Place CUB-200-2011 under `datasets/cub200/CUB_200_2011/` as shown below. This command fetches only the Margin model and the Margin and DGML locators (about 161 MiB), verifies their checksums and runs all three protocols.
 
 ```bash
-python -m scripts.checkpoints --dataset cub --method margin
-python evaluate.py cub margin
+python evaluate.py cub margin --download
 ```
+
+Recall@1 (%) on all 5,924 CUB test images, using the default batch size of 64:
+
+| Source | Baseline | Joint training | Plug-and-play |
+|:--|--:|--:|--:|
+| [Extended manuscript](results/reference/retrieval.csv) | 65.16 | 66.61 | 66.23 |
+| Example rerun | 65.16 | 66.56 | 66.19 |
+
+The summary compares your run with both the paper and the archived log. Small differences are possible; see the [evaluation notes](results/reference/README.md).
+
+<details>
+<summary><strong>Download weights separately or verify an offline copy</strong></summary>
+
+Existing files are verified, not overwritten. Omit `--download` to check local files only.
+
+```bash
+python -m scripts.checkpoints --download --dataset cub --method margin
+python -m scripts.checkpoints --download  # All 63 files, including CRNN
+```
+
+</details>
+
+### Evaluation protocols
 
 | Protocol | Locator | Example |
 |:--|:--|:--|
-| `base` | None | `python evaluate.py cub margin --protocol base` |
-| `joint` | Trained with the target method | `python evaluate.py cars contextual --protocol joint` |
-| `fixed` | Trained with DGML on the same dataset | `python evaluate.py inshop margin --protocol fixed` |
+| `base` | None | `python evaluate.py cub margin --protocol base --download` |
+| `joint` | Trained with the target method | `python evaluate.py cars contextual --protocol joint --download` |
+| `fixed` | Trained with DGML on the same dataset | `python evaluate.py inshop margin --protocol fixed --download` |
 
 DGML is the source of the transferred locator, so it has only `base` and `joint` rows. Runs write `summary.txt` and `metrics.json` under `results/runs/`. Use `--max-samples 64` for a smoke test, not an accuracy comparison.
 
@@ -132,7 +156,7 @@ checkpoints/
   localization/cub/      margin.pt, dgml.pt
 ```
 
-Use the same checkpoint layout for `cars` and `inshop`. The [manifest](results/reference/checkpoints.json) lists the files and SHA-256 checksums. The [verification script](scripts/checkpoints.py) also accepts `--source` for a directory URL containing the release assets.
+Use the same checkpoint layout for `cars` and `inshop`. The [verification script](scripts/checkpoints.py) also accepts `--source` for a directory URL containing the release assets.
 
 ```bash
 python evaluate.py cub margin --data-root /path/to/datasets --checkpoint-root /path/to/checkpoints --device cuda:0
@@ -144,17 +168,17 @@ python evaluate.py cub margin --data-root /path/to/datasets --checkpoint-root /p
 <summary><strong>Reproduce the retrieval tables</strong></summary>
 
 ```bash
-python reproduce.py table1  # CUB and Cars: baseline vs joint
-python reproduce.py table2  # In-Shop: baseline vs joint
-python reproduce.py table3  # CUB and Cars: transfer from DGML
-python reproduce.py table4  # In-Shop: transfer from DGML
-python reproduce.py all --datasets cub --methods margin contextual
+python reproduce.py table1 --download  # CUB and Cars: baseline vs joint
+python reproduce.py table2 --download  # In-Shop: baseline vs joint
+python reproduce.py table3 --download  # CUB and Cars: transfer from DGML
+python reproduce.py table4 --download  # In-Shop: transfer from DGML
+python reproduce.py all --datasets cub --methods margin contextual --download
 ```
 
 Standard evaluation uses 8,131 Cars test images and an uncropped In-Shop baseline. For the [archived validation run](results/reference/validation.csv), use the historical DGML settings explicitly:
 
 ```bash
-python reproduce.py all --batch-size 96 --cars-split historical --historical-gallery
+python reproduce.py all --download --batch-size 96 --cars-split historical --historical-gallery
 ```
 
 </details>

@@ -7,12 +7,15 @@ from baselines.retrieval import retrieval_model
 from dml_ol.bboxnn import BBoxNN
 from dml_ol.crnn import CRNN
 from paths import REFERENCE
+from scripts.checkpoints import RELEASE_URL, ensure
 
 
-def load_model(root, relative, device):
+def load_model(root, relative, device, *, download=False):
     manifest = json.loads((REFERENCE / "checkpoints.json").read_text())
     expected = manifest[relative.as_posix()]
     path = root / relative
+    if not path.is_file():
+        ensure(root, relative, expected, RELEASE_URL if download else None)
     with path.open("rb") as file:
         if hashlib.file_digest(file, "sha256").hexdigest() != expected["sha256"]:
             raise ValueError(f"Checkpoint checksum mismatch: {path}")
