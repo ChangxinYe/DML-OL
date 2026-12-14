@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://ieeexplore.ieee.org/document/11208917"><img alt="IEEE ICME 2025 paper" src="https://img.shields.io/badge/IEEE_ICME-2025-00629B?style=flat-square"></a>
   <a href="https://doi.org/10.1109/ICME59968.2025.11208917"><img alt="DOI: 10.1109/ICME59968.2025.11208917" src="https://img.shields.io/badge/DOI-10.1109%2FICME59968.2025.11208917-3D5068?style=flat-square"></a>
+  <a href="https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0"><img alt="Download 63 pretrained models" src="https://img.shields.io/badge/Checkpoints-v1.0.0-147D67?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-147D67?style=flat-square"></a>
 </p>
 
@@ -16,6 +17,7 @@
   <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#pretrained-models">Pretrained models</a> &nbsp;·&nbsp;
+  <a href="#crnn-reconstruction">CRNN reconstruction</a> &nbsp;·&nbsp;
   <a href="results/reference/history/README.md">Experiment records</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
@@ -99,10 +101,9 @@ To check the [archived results](results/reference/history/README.md) without dat
 
 ### Pretrained models
 
-The **v1.0.0** checkpoint set contains 30 retrieval models, 30 locators and 3 CRNN weights (3.74 GiB). Retrieval uses only the first two groups. See the [file sizes and SHA-256 checksums](results/reference/checkpoints.json).
+[**Download v1.0.0**](https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0) · [File sizes and SHA-256 checksums](results/reference/checkpoints.json)
 
-> [!NOTE]
-> The download commands require **v1.0.0** to be published on [GitHub Releases](https://github.com/ChangxinYe/DML-OL/releases). With local weights, omit `--download` to run offline.
+The release includes 30 retrieval models, 30 locators and 3 CRNN checkpoints (3.74 GiB). Use `--download` to fetch only missing files, or omit it to run offline.
 
 **Evaluate Margin on CUB without training.** Place CUB-200-2011 under `datasets/cub200/CUB_200_2011/` as shown below. This command fetches only the Margin model and the Margin and DGML locators (about 161 MiB), verifies their checksums and runs all three protocols.
 
@@ -195,7 +196,44 @@ python reproduce.py all --download --batch-size 96 --cars-split historical --his
 | [results/reference](results/reference/) | Manuscript results, reruns and [original records](results/reference/history/README.md) |
 | [tests](tests/) | Offline checks for inference components and archived data |
 
-The repository does not yet include training recipes or a reconstruction benchmark runner. Run all offline checks with `python -m unittest discover -s tests -v`.
+Run offline checks with `python -m unittest discover -s tests -v`. Training for the retrieval baselines and joint locator models is not included yet.
+
+</details>
+
+## CRNN reconstruction
+
+This separate experiment tests how accurately CRNN resamples a known crop. It uses 12 synthetic boxes per image, not object annotations or the class-disjoint retrieval splits.
+
+[All nine reruns](results/reference/reconstruction_validation.csv) · [Original evaluation excerpts](results/reference/history/reconstruction.csv)
+
+Install the extra evaluation dependency and test the **1% Cars** checkpoint on held-out Cars images or all of CUB:
+
+```bash
+python -m pip install torchmetrics==1.6.1
+python reconstruct.py eval cars --train-pct 1 --download
+python reconstruct.py eval cub --train-pct 1 --download
+```
+
+<details>
+<summary><strong>Training, test splits and reconstruction metrics</strong></summary>
+
+| Cars training fraction | Images | Default batch | Cars test fractions | Transfer |
+|:--|--:|--:|:--|:--|
+| 1% | 161 | 2 | 99%, 90%, 70% | All CUB |
+| 10% | 1,618 | 2 | 90%, 70% | All CUB |
+| 30% | 4,855 | 16 | 70% | All CUB |
+
+Training uses Adam, MSE, a learning rate of 0.01 and 300 epochs. The default seed is 1. The original 1% checkpoint was selected at epoch 299; the 10% and 30% checkpoints use epoch 300. Retraining need not reproduce the archived parameters exactly.
+
+```bash
+python reconstruct.py train --train-pct 1
+python reconstruct.py eval cars --train-pct 1 --weights results/runs/crnn/train/RUN_ID/epoch_299.pt
+python reconstruct.py eval cars --train-pct 10 --test-pct 70 --download
+```
+
+Replace `RUN_ID` with the timestamp printed by training. Keep the same training fraction and seed when evaluating local weights. Cars tests use the tail of the shuffled image list; `--test-pct` defaults to the entire held-out portion. CUB uses all 11,788 images. Use `--max-samples 8` for a smoke test only.
+
+The runner scores normalized RGB channels separately and averages batch metrics. Results under `results/runs/crnn/` keep fresh measurements separate from the [paper and archived values](results/reference/reconstruction.csv). Two MSE entries for the 10% checkpoint differ between the paper and the logs; see the [reference notes](results/reference/README.md).
 
 </details>
 

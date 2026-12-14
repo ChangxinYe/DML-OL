@@ -32,6 +32,12 @@ private provenance CSVs under `archive/`. It preserves local byte copies under
 - [validation.csv](validation.csv): full test runs of the converted weights, not a copy of the archived logs. Differences are measured minus reference, in percentage points. This snapshot uses the historical protocols described below. Out of 87 Recall@1 values, 79 differ from the manuscript by at most 0.10 pp; the largest absolute difference is 0.241 pp (CUB Contextual joint).
 - [checkpoints.json](checkpoints.json): size in bytes, SHA-256 of the inference file, and SHA-256 of its source. Release asset names replace path separators with hyphens.
 - [reconstruction.csv](reconstruction.csv): transcribed CRNN paper and log records, not new validation runs. For 10% Cars training, the reported MSE for 90% Cars and CUB differs from the runs matching PSNR and SSIM.
+- [reconstruction_validation.csv](reconstruction_validation.csv): all nine reconstruction
+  evaluations with the v1.0.0 checkpoints, seed 1 and TorchMetrics 1.6.1 on CUDA.
+  The reported batches count original images, each expanded into 12 crops.
+  Use the [reconstruction commands](../../README.md#crnn-reconstruction) to rerun them.
+  For the 10% checkpoint, measured MSE was 0.003073 on 90% Cars and 0.001458 on
+  all CUB images. These agree more closely with the logs than the manuscript.
 
 ## Evaluation
 
