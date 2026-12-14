@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#method">Method</a> &nbsp;·&nbsp;
+  <a href="#code-layout">Code Layout</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#pretrained-models">Pretrained models</a> &nbsp;·&nbsp;
   <a href="#train-a-baseline">Baseline training</a> &nbsp;·&nbsp;
@@ -52,6 +53,39 @@ CRNN learns the sampling stride and interpolates neighboring feature values at e
 
 <p align="center"><img src="assets/crnn.png" width="720" alt="CRNN computes the sampling positions from the predicted box and resamples the input feature map."></p>
 
+## Code Layout
+
+```text
+DML-OL/
+├── dml_ol/                  Core DML-OL components
+│   ├── bboxnn.py            Box prediction and image cropping
+│   ├── crnn.py              Differentiable feature cropping and resizing
+│   └── joint.py             Joint training of the locator and embedding network
+├── baselines/               Retrieval models and metric learning objectives
+│   ├── dgml/                Attentive grouping and group loss
+│   ├── contextual/          Contextual model, hybrid loss and balanced sampler
+│   ├── losses.py            Objectives for the other eight baselines
+│   └── retrieval.py         Shared model factory
+├── data_loaders/            Dataset splits, transforms and sampling
+├── evaluation/              Checkpoint loading, ranking and retrieval metrics
+├── scripts/                 Weight downloads, verification and archive tools
+├── assets/                  Paper figures and visual examples
+├── tests/                   Offline tests for models, training and records
+├── datasets/                Local datasets (ignored by Git)
+├── checkpoints/             Downloaded weights (ignored by Git)
+├── results/
+│   ├── reference/           Paper results, reruns and checkpoint manifests
+│   │   └── history/         Archived experiment logs and plots
+│   └── runs/                Local training and evaluation outputs (ignored by Git)
+├── paths.py                 Default paths, datasets and method names
+├── train.py                 Train a standalone retrieval baseline
+├── train_locator.py         Train a BBoxNN locator
+├── training.py              Shared training settings and loop
+├── evaluate.py              Evaluate one dataset and method
+├── reproduce.py             Reproduce the retrieval tables
+└── reconstruct.py           Train and evaluate CRNN on crop reconstruction
+```
+
 ## Quick start
 
 Run from the repository root with Python 3.12. We tested evaluation with PyTorch 2.6 and CUDA 12.6.
@@ -61,6 +95,7 @@ python -m pip install -r requirements.txt
 ```
 
 To check the [archived results](results/reference/history/README.md) without datasets or weights, run `python -m unittest discover -s tests -p test_history.py`.
+Run all offline checks with `python -m unittest discover -s tests -v`.
 
 ### Dataset layout and custom paths
 
@@ -129,19 +164,6 @@ Standard evaluation uses 8,131 Cars test images and an uncropped In-Shop baselin
 ```bash
 python reproduce.py all --download --batch-size 96 --cars-split historical --historical-gallery
 ```
-
-### Code and experiment archive
-
-| Directory | Contents |
-|:--|:--|
-| [dml_ol](dml_ol/) | BBoxNN, CRNN and image cropping |
-| [baselines](baselines/) | DGML, Contextual and eight other ResNet50 baselines |
-| [data_loaders](data_loaders/) | Dataset adapters and evaluation splits |
-| [evaluation](evaluation/) | Checkpoint loading, ranking and metrics |
-| [results/reference](results/reference/) | Manuscript results, reruns and [original records](results/reference/history/README.md) |
-| [tests](tests/) | Offline checks for inference components and archived data |
-
-Run offline checks with `python -m unittest discover -s tests -v`.
 
 ## Train a baseline
 
