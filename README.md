@@ -1,11 +1,10 @@
 # DML-OL: Deep Metric Learning via Unsupervised Object Location
 
-> 🎉 **Our paper has been officially published at IEEE ICME 2025!** An extended version of DML-OL is currently **under review at IEEE Transactions on Image Processing (TIP)**.
+> Published at IEEE ICME 2025. This repository also covers the extended manuscript.
 
 [![ICME 2025](https://img.shields.io/badge/ICME-2025-00629B.svg)](https://ieeexplore.ieee.org/document/11208917)
 [![DOI](https://img.shields.io/badge/DOI-10.1109%2FICME59968.2025.11208917-blue.svg)](https://doi.org/10.1109/ICME59968.2025.11208917)
-![TIP extension](https://img.shields.io/badge/TIP_Extension-Under_Review-orange.svg)
-![Code](https://img.shields.io/badge/Code-Preparing-lightgrey.svg)
+![Code](https://img.shields.io/badge/Code-Evaluation-blue.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Official repository for **“Towards Improved Deep Metric Learning via Unsupervised Object Location”** by Changxin Ye, Yushan Zhang, Xinyi Xu, Wei Huangfu, and Cheng Deng.
@@ -31,7 +30,83 @@ Our analysis suggests that the benefit of cropping primarily comes from reducing
 
 An input image is processed by the early backbone layers to obtain intermediate feature maps. BBoxNN predicts the target location, CRNN differentiably crops and resizes the feature maps, and the remaining backbone layers produce the final embedding. Semantic consistency provides the supervision for learning object localization.
 
-## From ICME to the TIP Extension
+## Quick Start
+
+This checkout supports **evaluation without retraining**. The checkpoint manifest is
+included; model assets have not been published yet. A fresh clone alone is not sufficient.
+The original research workspace is not needed for evaluation.
+
+Tested with Python 3.12 and PyTorch 2.6 on CUDA. From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m scripts.checkpoints --dataset cub --method margin
+python evaluate.py cub margin
+python evaluate.py cars contextual --protocol joint
+python evaluate.py inshop margin --protocol fixed
+```
+
+The first command after installation verifies local weights. Once a release is available,
+add `--source "$RELEASE_ASSET_URL"` to that command to download missing files from the
+release asset directory. Each file is checked against its SHA-256. Only select models
+whose distribution you are authorized to use.
+
+### Data and checkpoints
+
+Use the original dataset annotations, not the official classification train/test flags.
+Set `--data-root` and `--checkpoint-root` to change these defaults:
+
+```text
+datasets/
+  cub200/CUB_200_2011/   images/, images.txt, image_class_labels.txt
+  cars/                  car_ims/, cars_annos.mat
+  Inshop_Clothes/        Img/img/, Eval/list_eval_partition.txt
+checkpoints/
+  baselines/cub/         margin.pt, contextual.pt, ...
+  localization/cub/      margin.pt, dgml.pt, ...
+  crnn/                  cars_1pct.pt, cars_10pct.pt, cars_30pct.pt
+```
+
+The same model layout applies to `cars` and `inshop`. By default evaluation compares
+the original embedding model (`base`), its own trained locator (`joint`), and the
+DGML locator (`fixed`). DGML itself has only the first two rows. At inference, BBoxNN
+predicts a box on a 14 x 14 feature map. The box is mapped back to the input image,
+cropped and resized before applying the frozen retrieval model. CRNN is only needed
+for differentiable training and reconstruction experiments.
+
+Use `--device cuda:0` or `--device cpu`, and `--max-samples 64` for a smoke test.
+Each run produces `summary.txt` and `metrics.json` under `results/runs/`.
+Full runs compare measured metrics against the [reference records](results/reference/README.md).
+The [archived run index](results/reference/history/README.md) links each comparison to
+the original training settings, logged curves and evaluation excerpts.
+
+### Paper comparisons
+
+```bash
+python reproduce.py table1  # CUB and Cars, base vs joint
+python reproduce.py table2  # In-Shop, base vs joint
+python reproduce.py table3  # CUB and Cars, transfer from DGML
+python reproduce.py table4  # In-Shop, transfer from DGML
+python reproduce.py all --datasets cub --methods margin contextual
+```
+
+By default Cars uses 8,131 test images. The archived DGML evaluation used 7,925.
+Use `--cars-split historical` to reproduce that selection for DGML only.
+See [split and checkpoint caveats](results/reference/README.md) before comparing results.
+
+### Code layout
+
+| Path | Purpose |
+|---|---|
+| `dml_ol/` | BBoxNN, image cropping and differentiable CRNN |
+| `baselines/` | DGML, Contextual and eight ResNet50 retrieval baselines |
+| `data_loaders/` | CUB, Cars and In-Shop evaluation splits |
+| `evaluation/` | Model loading, ranking and metrics |
+| `paths.py` | Shared paths and model identifiers |
+| `scripts/` | Checkpoint verification and maintainer import tools |
+| `results/reference/` | Reported metrics, historical logs and hashes |
+
+## From ICME to the Extended Manuscript
 
 The ICME paper establishes the core DML-OL framework and evaluates it with two strong baselines. The extended journal manuscript further includes:
 
@@ -42,7 +117,7 @@ The ICME paper establishes the core DML-OL framework and evaluates it with two s
 
 ## Main Results from the Extended Manuscript
 
-Representative Recall@1 results are shown below. All values are percentages. These results belong to the TIP extension currently under review.
+Representative Recall@1 values reported in the manuscript are shown below. Gains are percentage points.
 
 | Protocol | Dataset | Baseline | Baseline R@1 | + DML-OL R@1 | Gain |
 |:--|:--|:--|--:|--:|--:|
@@ -53,7 +128,7 @@ Representative Recall@1 results are shown below. All values are percentages. The
 | Plug-and-play | Cars196 | Multisimilarity | 84.21 | **85.78** | **+1.57** |
 | Plug-and-play | In-Shop | Margin | 89.78 | **90.65** | **+0.87** |
 
-Across the extended evaluation, DML-OL generally provides improvements of approximately **1%–3%** over a broad range of baselines and metrics. In the plug-and-play study, the pretrained BBoxNN and CRNN are transferred to the target baseline and kept frozen during evaluation.
+The plug-and-play study reuses a dataset-specific DGML locator without fine-tuning the target retrieval model.
 
 ## Unsupervised Object Localization
 
@@ -63,17 +138,10 @@ Across the extended evaluation, DML-OL generally provides improvements of approx
 
 Qualitative results on CUB-200-2011. **Red** boxes are predicted by BBoxNN and **green** boxes are ground-truth annotations used only for visualization—not for training the localization module.
 
-## Code Release
+## Development
 
-The repository is being prepared for public release. We plan to provide:
-
-- [ ] environment and dependency instructions;
-- [ ] dataset preparation scripts;
-- [ ] training and evaluation code;
-- [ ] pretrained BBoxNN/CRNN modules and checkpoints;
-- [ ] reproducible configurations for the reported baselines.
-
-Please watch this repository for updates.
+Run `python -m unittest discover -s tests -v` for offline tests. Training recipes,
+the reconstruction benchmark runner and public weight hosting are not included yet.
 
 ## Citation
 

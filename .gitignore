@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+/datasets/
+/checkpoints/
+/results/runs/
+/archive/
+*.pth
+*.pth.tar
+*.pt
+*.safetensors

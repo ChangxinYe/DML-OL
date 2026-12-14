@@ -1,0 +1,14 @@
+=== cars: 2025-07-14 05-10-07_train_pro=0.1 ===
+cur_time_str:2025-07-14 05-10-07
+dataset:cars
+Eval MSE loss: 0.00618734446422705
+Eval PSNR: 35.66577953669425
+Eval SSIM: 0.9637194609537344
+Eval CosSim: 0.9978084767689166
+=== cub: 2025-07-14 05-09-44_train_pro=0.1 ===
+cur_time_str:2025-07-14 05-09-44
+dataset:cub
+Eval MSE loss: 0.003253464821285064
+Eval PSNR: 38.5197607115457
+Eval SSIM: 0.974737026879066
+Eval CosSim: 0.9978555534717347

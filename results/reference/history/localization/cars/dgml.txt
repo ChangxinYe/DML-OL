@@ -1,0 +1,291 @@
+Run: 2024-12-21-4-11-24
+Candidate: localization/cars/dgml.pt
+Association: checkpoint directory
+
+=== args.txt | source sha256: 9718738489a9ced540ffa31cf2f912f0af2169c9afa995d5bc64826d3ae9d8bf ===
+dataset: cars
+seed: 4
+local_rank: 3
+epochs: 150
+do_eval: 0
+eval_every: 1
+to_emb_size: 224
+batch_size: 112
+n_workers: 1
+xform_scale: 0.3
+arch: resnet50_frozen_normalize
+group_name: LearnQ_fen
+layer_end: 7
+reduction: 8
+k: 3
+full_dim: 512
+conv1_c: 16
+conv1_k: 7
+conv2_c: 16
+conv2_k: 3
+lr_backbone: 1e-05
+lr_bbox_pre: 3e-05
+lr_group: 3e-05
+decay_backbone: 0.001
+decay_bbox_pre: 0.001
+decay_group: 0.001
+tau: 50
+gamma: 0.3
+samples_per_class: 2
+loss_margin_margin: 0.2
+loss_margin_nu: 0
+loss_margin_beta_constant: False
+loss_margin_beta: 1.2
+loss_margin_beta_lr: 5e-05
+lam_div: 0.02
+n_classes: 11318
+batchminer_name: distance
+miner_distance_lower_cutoff: 0.5
+miner_distance_upper_cutoff: 1.4
+cn: 25
+in_shop_path: datasets/datasets_for_DGML_github/Inshop_Clothes
+augmentation: base
+data_sampler: class_random
+kernels: 0
+use_tv_split: False
+k_vals: 1
+open_bboxNN_module: True
+cr_out_size: 14
+out_folder: train_results/cars
+full_save_path: train_results/cars/2024-12-21-4-11-24
+pretrained_cr: <local>
+pretrained_emb: <local>
+
+=== train_losses.txt | source sha256: ea1ace7a12907bca550f5c90ebc5f62cdb93e6c42d1746b931a4054e79c8ee10 ===
+(np.float32(0.35548222), np.float32(0.37445536))
+(np.float32(0.3223208), np.float32(0.25969148))
+(np.float32(0.31322607), np.float32(0.23779856))
+(np.float32(0.29869255), np.float32(0.2159647))
+(np.float32(0.298033), np.float32(0.21241648))
+(np.float32(0.2887534), np.float32(0.19514607))
+(np.float32(0.2820312), np.float32(0.19496211))
+(np.float32(0.28154525), np.float32(0.17827044))
+(np.float32(0.27596635), np.float32(0.18827806))
+(np.float32(0.27417484), np.float32(0.18131992))
+(np.float32(0.26680133), np.float32(0.17405488))
+(np.float32(0.2655624), np.float32(0.17816132))
+(np.float32(0.2593499), np.float32(0.17226738))
+(np.float32(0.26146433), np.float32(0.17416567))
+(np.float32(0.25632986), np.float32(0.17455278))
+(np.float32(0.25358585), np.float32(0.16741267))
+(np.float32(0.25483087), np.float32(0.1783175))
+(np.float32(0.25008062), np.float32(0.1662596))
+(np.float32(0.2506056), np.float32(0.1700027))
+(np.float32(0.24975954), np.float32(0.16877235))
+(np.float32(0.241142), np.float32(0.1773498))
+(np.float32(0.23523271), np.float32(0.16397126))
+(np.float32(0.23401365), np.float32(0.1706016))
+(np.float32(0.23430851), np.float32(0.17226852))
+(np.float32(0.22994755), np.float32(0.17166376))
+(np.float32(0.22970834), np.float32(0.16671431))
+(np.float32(0.2296957), np.float32(0.1698026))
+(np.float32(0.22472562), np.float32(0.1787371))
+(np.float32(0.22350588), np.float32(0.1713601))
+(np.float32(0.2195113), np.float32(0.16750368))
+(np.float32(0.21799009), np.float32(0.17195696))
+(np.float32(0.22125185), np.float32(0.17214961))
+(np.float32(0.21521538), np.float32(0.17873748))
+(np.float32(0.21419135), np.float32(0.1716715))
+(np.float32(0.2110806), np.float32(0.16236849))
+(np.float32(0.20624529), np.float32(0.19025855))
+(np.float32(0.20603354), np.float32(0.17553756))
+(np.float32(0.2031526), np.float32(0.18165128))
+(np.float32(0.20496143), np.float32(0.18156831))
+(np.float32(0.19900103), np.float32(0.18287195))
+(np.float32(0.19625571), np.float32(0.18736301))
+(np.float32(0.1991492), np.float32(0.18992487))
+(np.float32(0.19659907), np.float32(0.18234341))
+(np.float32(0.19376934), np.float32(0.17597932))
+(np.float32(0.19396481), np.float32(0.18515284))
+(np.float32(0.19084018), np.float32(0.19206105))
+(np.float32(0.19373348), np.float32(0.18399237))
+(np.float32(0.1898007), np.float32(0.18632898))
+(np.float32(0.18706526), np.float32(0.17898363))
+(np.float32(0.18286526), np.float32(0.17840943))
+(np.float32(0.18515265), np.float32(0.17488927))
+(np.float32(0.18085712), np.float32(0.17394973))
+(np.float32(0.17865154), np.float32(0.18277809))
+(np.float32(0.17302218), np.float32(0.17932482))
+(np.float32(0.17686616), np.float32(0.18145756))
+(np.float32(0.17476021), np.float32(0.17871457))
+(np.float32(0.17669402), np.float32(0.17898473))
+(np.float32(0.17394775), np.float32(0.1720249))
+(np.float32(0.17832993), np.float32(0.17559154))
+(np.float32(0.17565598), np.float32(0.17494948))
+(np.float32(0.17484416), np.float32(0.18028772))
+(np.float32(0.17344554), np.float32(0.171773))
+(np.float32(0.17604859), np.float32(0.16324443))
+(np.float32(0.17308563), np.float32(0.1786624))
+(np.float32(0.17388237), np.float32(0.18095338))
+(np.float32(0.17333947), np.float32(0.18127891))
+(np.float32(0.17378083), np.float32(0.17721383))
+(np.float32(0.17324057), np.float32(0.18026052))
+(np.float32(0.17015174), np.float32(0.17862281))
+(np.float32(0.1664371), np.float32(0.18225248))
+(np.float32(0.16908795), np.float32(0.17394009))
+(np.float32(0.16795914), np.float32(0.17487669))
+(np.float32(0.17138942), np.float32(0.18271601))
+(np.float32(0.1684142), np.float32(0.17944506))
+(np.float32(0.16787548), np.float32(0.17433967))
+(np.float32(0.16213189), np.float32(0.18185261))
+(np.float32(0.17041613), np.float32(0.17143011))
+(np.float32(0.16788414), np.float32(0.16981229))
+(np.float32(0.1665439), np.float32(0.18939693))
+(np.float32(0.15951286), np.float32(0.18635628))
+(np.float32(0.16748656), np.float32(0.18014917))
+(np.float32(0.16337734), np.float32(0.17824924))
+(np.float32(0.16168162), np.float32(0.17880742))
+(np.float32(0.16336143), np.float32(0.1945772))
+(np.float32(0.16820343), np.float32(0.17676473))
+(np.float32(0.15825364), np.float32(0.18213938))
+(np.float32(0.16118224), np.float32(0.18429083))
+(np.float32(0.16195671), np.float32(0.18159482))
+(np.float32(0.15934134), np.float32(0.18991369))
+(np.float32(0.1604802), np.float32(0.19118883))
+(np.float32(0.16001558), np.float32(0.17660965))
+(np.float32(0.16317861), np.float32(0.1876513))
+(np.float32(0.15755571), np.float32(0.1784933))
+(np.float32(0.16402598), np.float32(0.17846191))
+(np.float32(0.16194072), np.float32(0.18499342))
+(np.float32(0.15362108), np.float32(0.18215793))
+(np.float32(0.16018993), np.float32(0.1774066))
+(np.float32(0.1532871), np.float32(0.18867995))
+(np.float32(0.15725616), np.float32(0.19229905))
+(np.float32(0.15528469), np.float32(0.1952299))
+(np.float32(0.16123617), np.float32(0.17497608))
+(np.float32(0.15729475), np.float32(0.18751554))
+(np.float32(0.15390065), np.float32(0.19517845))
+(np.float32(0.15542124), np.float32(0.20425302))
+(np.float32(0.15420806), np.float32(0.1804303))
+(np.float32(0.15293455), np.float32(0.18686157))
+(np.float32(0.15094699), np.float32(0.18571265))
+(np.float32(0.15421101), np.float32(0.19127338))
+(np.float32(0.14881203), np.float32(0.2006667))
+(np.float32(0.15175073), np.float32(0.18268754))
+(np.float32(0.15204628), np.float32(0.19911252))
+(np.float32(0.14572741), np.float32(0.19699472))
+(np.float32(0.15732662), np.float32(0.18364654))
+(np.float32(0.15349859), np.float32(0.19221845))
+(np.float32(0.1519334), np.float32(0.19576573))
+(np.float32(0.14923431), np.float32(0.20771645))
+(np.float32(0.14736944), np.float32(0.19376114))
+(np.float32(0.1552413), np.float32(0.19270155))
+(np.float32(0.14189291), np.float32(0.20248938))
+(np.float32(0.14488189), np.float32(0.18404123))
+(np.float32(0.14852443), np.float32(0.20666322))
+(np.float32(0.15019636), np.float32(0.20793895))
+(np.float32(0.14975293), np.float32(0.19282562))
+(np.float32(0.14440426), np.float32(0.20044118))
+(np.float32(0.14607292), np.float32(0.19116375))
+(np.float32(0.14899886), np.float32(0.20948973))
+(np.float32(0.14741173), np.float32(0.19809665))
+(np.float32(0.14519393), np.float32(0.1974785))
+(np.float32(0.1398157), np.float32(0.19986618))
+(np.float32(0.14314996), np.float32(0.206581))
+(np.float32(0.14987442), np.float32(0.19143897))
+(np.float32(0.14468868), np.float32(0.2019845))
+(np.float32(0.14080916), np.float32(0.20244932))
+(np.float32(0.14662613), np.float32(0.19324219))
+(np.float32(0.14256145), np.float32(0.20806299))
+(np.float32(0.14136629), np.float32(0.1974473))
+(np.float32(0.14625508), np.float32(0.20260869))
+(np.float32(0.13792084), np.float32(0.20922527))
+(np.float32(0.13885573), np.float32(0.20067))
+(np.float32(0.14195415), np.float32(0.20155689))
+(np.float32(0.14369115), np.float32(0.21473409))
+(np.float32(0.14258994), np.float32(0.20649205))
+(np.float32(0.14393851), np.float32(0.19768082))
+(np.float32(0.13920915), np.float32(0.20684214))
+(np.float32(0.14127743), np.float32(0.20304896))
+(np.float32(0.14466171), np.float32(0.20820828))
+(np.float32(0.13264494), np.float32(0.19679806))
+(np.float32(0.13825247), np.float32(0.20818652))
+(np.float32(0.13582411), np.float32(0.21160437))
+(np.float32(0.1394362), np.float32(0.20911089))
+
+=== eval_results.txt | source sha256: 33e58777697fed43f220945292a42fcb33a9ce8016c62bae55e94c343e5f77c4 ===
+E145.pth: {'e_recall@1': np.float64(0.8924921135646687), 'nmi': np.float64(0.7325388636232681), 'mAP': np.float64(0.32731958226244084), 'f1': np.float64(0.44079168736854013)}
+E119.pth: {'e_recall@1': np.float64(0.8950157728706625), 'nmi': np.float64(0.7345431116200873), 'mAP': np.float64(0.331379008200302), 'f1': np.float64(0.44247903938366934)}
+E86.pth: {'e_recall@1': np.float64(0.8932492113564668), 'nmi': np.float64(0.7405802540313537), 'mAP': np.float64(0.3281340654086036), 'f1': np.float64(0.4567853460897589)}
+E95.pth: {'e_recall@1': np.float64(0.8961514195583596), 'nmi': np.float64(0.7265161174811466), 'mAP': np.float64(0.3292708567388483), 'f1': np.float64(0.42765209770682794)}
+E114.pth: {'e_recall@1': np.float64(0.8951419558359621), 'nmi': np.float64(0.7326832582011774), 'mAP': np.float64(0.3310342753532108), 'f1': np.float64(0.4417147714296345)}
+E102.pth: {'e_recall@1': np.float64(0.8947634069400631), 'nmi': np.float64(0.7328664470573909), 'mAP': np.float64(0.3318326197355791), 'f1': np.float64(0.4430627465924752)}
+E74.pth: {'e_recall@1': np.float64(0.8923659305993691), 'nmi': np.float64(0.7411514088660563), 'mAP': np.float64(0.33039271854569907), 'f1': np.float64(0.4617062443003453)}
+E134.pth: {'e_recall@1': np.float64(0.8957728706624606), 'nmi': np.float64(0.7307991396256504), 'mAP': np.float64(0.3288068601805106), 'f1': np.float64(0.44000740631446167)}
+E89.pth: {'e_recall@1': np.float64(0.894006309148265), 'nmi': np.float64(0.7264681532308503), 'mAP': np.float64(0.32854647868642206), 'f1': np.float64(0.4279886335662684)}
+E146.pth: {'e_recall@1': np.float64(0.8923659305993691), 'nmi': np.float64(0.7313428346555587), 'mAP': np.float64(0.3282815814880176), 'f1': np.float64(0.4331991467841475)}
+E100.pth: {'e_recall@1': np.float64(0.8950157728706625), 'nmi': np.float64(0.7389585046933169), 'mAP': np.float64(0.33058747369454766), 'f1': np.float64(0.45563278400706897)}
+E141.pth: {'e_recall@1': np.float64(0.8942586750788644), 'nmi': np.float64(0.7312057172406934), 'mAP': np.float64(0.32933188310571293), 'f1': np.float64(0.4345719132526812)}
+E123.pth: {'e_recall@1': np.float64(0.8980441640378549), 'nmi': np.float64(0.7318475461775296), 'mAP': np.float64(0.329725751817286), 'f1': np.float64(0.4335482912417748)}
+E120.pth: {'e_recall@1': np.float64(0.894006309148265), 'nmi': np.float64(0.7333367452497185), 'mAP': np.float64(0.3259986645343431), 'f1': np.float64(0.45136122800388795)}
+E107.pth: {'e_recall@1': np.float64(0.8908517350157729), 'nmi': np.float64(0.7216976698371858), 'mAP': np.float64(0.32866052510100396), 'f1': np.float64(0.4244906408444732)}
+E84.pth: {'e_recall@1': np.float64(0.8947634069400631), 'nmi': np.float64(0.7342295962345327), 'mAP': np.float64(0.3282788977018874), 'f1': np.float64(0.44536913096098496)}
+E112.pth: {'e_recall@1': np.float64(0.8977917981072555), 'nmi': np.float64(0.7439136876756722), 'mAP': np.float64(0.3309921341508017), 'f1': np.float64(0.45969883198562445)}
+E136.pth: {'e_recall@1': np.float64(0.8937539432176657), 'nmi': np.float64(0.7364734264181595), 'mAP': np.float64(0.33030230292289753), 'f1': np.float64(0.44427620234726517)}
+E110.pth: {'e_recall@1': np.float64(0.8946372239747634), 'nmi': np.float64(0.738575425473125), 'mAP': np.float64(0.3303738093872511), 'f1': np.float64(0.4575037066139759)}
+E148.pth: {'e_recall@1': np.float64(0.8955205047318612), 'nmi': np.float64(0.7298441476655656), 'mAP': np.float64(0.3302374358652878), 'f1': np.float64(0.43473998319337337)}
+E131.pth: {'e_recall@1': np.float64(0.897160883280757), 'nmi': np.float64(0.7346420997295571), 'mAP': np.float64(0.32771258216749194), 'f1': np.float64(0.445673888769315)}
+E116.pth: {'e_recall@1': np.float64(0.9001892744479495), 'nmi': np.float64(0.7318109685224283), 'mAP': np.float64(0.330245429354536), 'f1': np.float64(0.44016270115961764)}
+E128.pth: {'e_recall@1': np.float64(0.8950157728706625), 'nmi': np.float64(0.7263808448071217), 'mAP': np.float64(0.32827950439456005), 'f1': np.float64(0.42775057245525416)}
+E149.pth: {'e_recall@1': np.float64(0.8960252365930599), 'nmi': np.float64(0.7298181789424281), 'mAP': np.float64(0.33123400862967484), 'f1': np.float64(0.43375470826394774)}
+E105.pth: {'e_recall@1': np.float64(0.896782334384858), 'nmi': np.float64(0.7379812338242352), 'mAP': np.float64(0.3307424212460058), 'f1': np.float64(0.4557374407146475)}
+E129.pth: {'e_recall@1': np.float64(0.8960252365930599), 'nmi': np.float64(0.7244829313609472), 'mAP': np.float64(0.328340270276119), 'f1': np.float64(0.4246489331811901)}
+E87.pth: {'e_recall@1': np.float64(0.8960252365930599), 'nmi': np.float64(0.7297419604259293), 'mAP': np.float64(0.3281215810781574), 'f1': np.float64(0.4391671226564526)}
+E88.pth: {'e_recall@1': np.float64(0.8922397476340694), 'nmi': np.float64(0.7411819426719684), 'mAP': np.float64(0.32934989537287235), 'f1': np.float64(0.4616065801220432)}
+E115.pth: {'e_recall@1': np.float64(0.8961514195583596), 'nmi': np.float64(0.741239165838525), 'mAP': np.float64(0.33055190016460123), 'f1': np.float64(0.45884113375742563)}
+E79.pth: {'e_recall@1': np.float64(0.8929968454258675), 'nmi': np.float64(0.7250008825104413), 'mAP': np.float64(0.32749250464016677), 'f1': np.float64(0.432286334529166)}
+E132.pth: {'e_recall@1': np.float64(0.8929968454258675), 'nmi': np.float64(0.7408197568396646), 'mAP': np.float64(0.32993633352062385), 'f1': np.float64(0.45683245101171915)}
+E91.pth: {'e_recall@1': np.float64(0.8972870662460568), 'nmi': np.float64(0.7342829282583317), 'mAP': np.float64(0.3289137065772912), 'f1': np.float64(0.44349215196710806)}
+E83.pth: {'e_recall@1': np.float64(0.8945110410094638), 'nmi': np.float64(0.738102728829581), 'mAP': np.float64(0.32991342108956645), 'f1': np.float64(0.45304049131442764)}
+E96.pth: {'e_recall@1': np.float64(0.894384858044164), 'nmi': np.float64(0.7325352298839893), 'mAP': np.float64(0.32954043579271763), 'f1': np.float64(0.44206508851137166)}
+E93.pth: {'e_recall@1': np.float64(0.894384858044164), 'nmi': np.float64(0.7372879696020613), 'mAP': np.float64(0.32829181689425363), 'f1': np.float64(0.4499042930971845)}
+E133.pth: {'e_recall@1': np.float64(0.8962776025236593), 'nmi': np.float64(0.7333712261904404), 'mAP': np.float64(0.32991168868245624), 'f1': np.float64(0.44246456233482445)}
+E135.pth: {'e_recall@1': np.float64(0.8961514195583596), 'nmi': np.float64(0.7397590484724783), 'mAP': np.float64(0.330347041085955), 'f1': np.float64(0.4560377976652355)}
+E118.pth: {'e_recall@1': np.float64(0.898801261829653), 'nmi': np.float64(0.7370307031175921), 'mAP': np.float64(0.331999837163074), 'f1': np.float64(0.45061605061605065)}
+E98.pth: {'e_recall@1': np.float64(0.8917350157728706), 'nmi': np.float64(0.7279871043591853), 'mAP': np.float64(0.32835497675549247), 'f1': np.float64(0.4414008127120486)}
+E97.pth: {'e_recall@1': np.float64(0.8909779179810725), 'nmi': np.float64(0.7348026501272349), 'mAP': np.float64(0.32756293419863836), 'f1': np.float64(0.4454171320473732)}
+E138.pth: {'e_recall@1': np.float64(0.8979179810725552), 'nmi': np.float64(0.7376170091914638), 'mAP': np.float64(0.33003030847674797), 'f1': np.float64(0.4438907247976716)}
+E130.pth: {'e_recall@1': np.float64(0.896782334384858), 'nmi': np.float64(0.730681613493201), 'mAP': np.float64(0.3264711514449152), 'f1': np.float64(0.43833704677503704)}
+E144.pth: {'e_recall@1': np.float64(0.8969085173501578), 'nmi': np.float64(0.7344086625007853), 'mAP': np.float64(0.3278814377329932), 'f1': np.float64(0.4455619302826256)}
+E126.pth: {'e_recall@1': np.float64(0.8924921135646687), 'nmi': np.float64(0.7361611724894609), 'mAP': np.float64(0.3275371412707335), 'f1': np.float64(0.45258274921978175)}
+E137.pth: {'e_recall@1': np.float64(0.8976656151419559), 'nmi': np.float64(0.739396910928591), 'mAP': np.float64(0.33062228390092824), 'f1': np.float64(0.4529761853146146)}
+E82.pth: {'e_recall@1': np.float64(0.89198738170347), 'nmi': np.float64(0.7374391412596978), 'mAP': np.float64(0.32877924120783103), 'f1': np.float64(0.44732059023680104)}
+E94.pth: {'e_recall@1': np.float64(0.896782334384858), 'nmi': np.float64(0.738708902630307), 'mAP': np.float64(0.3300745898993336), 'f1': np.float64(0.44795913666413284)}
+E77.pth: {'e_recall@1': np.float64(0.8947634069400631), 'nmi': np.float64(0.7354618197496346), 'mAP': np.float64(0.3277197946845936), 'f1': np.float64(0.44724213740808555)}
+E101.pth: {'e_recall@1': np.float64(0.8956466876971609), 'nmi': np.float64(0.7344200997940559), 'mAP': np.float64(0.331005645008768), 'f1': np.float64(0.4443485018564891)}
+E106.pth: {'e_recall@1': np.float64(0.8938801261829653), 'nmi': np.float64(0.731496437718013), 'mAP': np.float64(0.3290340659753548), 'f1': np.float64(0.43679674595132323)}
+E99.pth: {'e_recall@1': np.float64(0.8946372239747634), 'nmi': np.float64(0.7298966116712958), 'mAP': np.float64(0.3297624208826291), 'f1': np.float64(0.4333432110642038)}
+E76.pth: {'e_recall@1': np.float64(0.8918611987381704), 'nmi': np.float64(0.7324343722221447), 'mAP': np.float64(0.3270093202916182), 'f1': np.float64(0.441450974974399)}
+E117.pth: {'e_recall@1': np.float64(0.8980441640378549), 'nmi': np.float64(0.7387465157288213), 'mAP': np.float64(0.3310694866991997), 'f1': np.float64(0.45009045722932167)}
+E75.pth: {'e_recall@1': np.float64(0.8969085173501578), 'nmi': np.float64(0.7333407782973622), 'mAP': np.float64(0.330357735394258), 'f1': np.float64(0.44868573291896147)}
+E92.pth: {'e_recall@1': np.float64(0.8918611987381704), 'nmi': np.float64(0.729380901190581), 'mAP': np.float64(0.32749997751369464), 'f1': np.float64(0.4330448618885722)}
+E142.pth: {'e_recall@1': np.float64(0.8961514195583596), 'nmi': np.float64(0.734881272227365), 'mAP': np.float64(0.3291637555159564), 'f1': np.float64(0.4422588678198158)}
+E113.pth: {'e_recall@1': np.float64(0.897160883280757), 'nmi': np.float64(0.743425459155441), 'mAP': np.float64(0.330582617329996), 'f1': np.float64(0.46511940954674924)}
+E104.pth: {'e_recall@1': np.float64(0.8953943217665615), 'nmi': np.float64(0.7329249982929885), 'mAP': np.float64(0.3302527893321014), 'f1': np.float64(0.44410820078157476)}
+E127.pth: {'e_recall@1': np.float64(0.8922397476340694), 'nmi': np.float64(0.7279105337164324), 'mAP': np.float64(0.3265218221359126), 'f1': np.float64(0.433248377068666)}
+E78.pth: {'e_recall@1': np.float64(0.8890851735015773), 'nmi': np.float64(0.7306653807193314), 'mAP': np.float64(0.32587402819482325), 'f1': np.float64(0.4391727964621299)}
+E111.pth: {'e_recall@1': np.float64(0.8982965299684542), 'nmi': np.float64(0.7343779450251625), 'mAP': np.float64(0.33121676949815887), 'f1': np.float64(0.44793326054830745)}
+E90.pth: {'e_recall@1': np.float64(0.8947634069400631), 'nmi': np.float64(0.7298777424662616), 'mAP': np.float64(0.32943527651851356), 'f1': np.float64(0.43692873342038346)}
+E121.pth: {'e_recall@1': np.float64(0.8976656151419559), 'nmi': np.float64(0.7323677157806187), 'mAP': np.float64(0.3280064513732952), 'f1': np.float64(0.438836800887816)}
+E124.pth: {'e_recall@1': np.float64(0.8974132492113565), 'nmi': np.float64(0.7364587392759185), 'mAP': np.float64(0.3301111475613637), 'f1': np.float64(0.44973903651765273)}
+E85.pth: {'e_recall@1': np.float64(0.8931230283911672), 'nmi': np.float64(0.730412550121857), 'mAP': np.float64(0.32796787786291637), 'f1': np.float64(0.4404142562632417)}
+E80.pth: {'e_recall@1': np.float64(0.8937539432176657), 'nmi': np.float64(0.7340584815544284), 'mAP': np.float64(0.3282731666862754), 'f1': np.float64(0.44428234590151083)}
+E125.pth: {'e_recall@1': np.float64(0.896782334384858), 'nmi': np.float64(0.7334198895466084), 'mAP': np.float64(0.3301253986054542), 'f1': np.float64(0.43518440513298673)}
+E122.pth: {'e_recall@1': np.float64(0.8958990536277602), 'nmi': np.float64(0.7292200860583908), 'mAP': np.float64(0.32835661729155347), 'f1': np.float64(0.43104958975013635)}
+E147.pth: {'e_recall@1': np.float64(0.8961514195583596), 'nmi': np.float64(0.7292821503592528), 'mAP': np.float64(0.33086185917821415), 'f1': np.float64(0.43311861312302)}
+E109.pth: {'e_recall@1': np.float64(0.8964037854889589), 'nmi': np.float64(0.7315801766644193), 'mAP': np.float64(0.33007304216072897), 'f1': np.float64(0.43435554418760175)}
+E81.pth: {'e_recall@1': np.float64(0.8938801261829653), 'nmi': np.float64(0.7337301703779414), 'mAP': np.float64(0.32773284010318443), 'f1': np.float64(0.4476489206586293)}
+E140.pth: {'e_recall@1': np.float64(0.8955205047318612), 'nmi': np.float64(0.7374925928091293), 'mAP': np.float64(0.3298249272860176), 'f1': np.float64(0.4483274871345164)}
+E108.pth: {'e_recall@1': np.float64(0.8936277602523659), 'nmi': np.float64(0.7319711416757125), 'mAP': np.float64(0.329392216320507), 'f1': np.float64(0.44048589515211906)}
+E103.pth: {'e_recall@1': np.float64(0.8961514195583596), 'nmi': np.float64(0.7404180223024801), 'mAP': np.float64(0.33084018751738986), 'f1': np.float64(0.4603849044994529)}
+E139.pth: {'e_recall@1': np.float64(0.8951419558359621), 'nmi': np.float64(0.7249275092136915), 'mAP': np.float64(0.32982105657075833), 'f1': np.float64(0.428392617373296)}
+E143.pth: {'e_recall@1': np.float64(0.8960252365930599), 'nmi': np.float64(0.7389791801511768), 'mAP': np.float64(0.32745266474017104), 'f1': np.float64(0.4483652587335492)}
+E116.pth: {'e_recall@1': np.float64(0.886435331230284), 'e_recall@2': np.float64(0.9307255520504731), 'nmi': np.float64(0.7346125731849636), 'mAP': np.float64(0.31717009025594806), 'f1': np.float64(0.44002656038720156)}
+E116.pth: {'e_recall@1': np.float64(0.9001892744479495), 'e_recall@2': np.float64(0.9384227129337539), 'nmi': np.float64(0.7318109685224283), 'mAP': np.float64(0.330245429354536), 'f1': np.float64(0.44016270115961764)}
+E116.pth: {'e_recall@1': np.float64(0.9001892744479495), 'e_recall@2': np.float64(0.9384227129337539), 'e_recall@4': np.float64(0.9627760252365931), 'e_recall@8': np.float64(0.9785488958990536), 'nmi': np.float64(0.7318109685224283), 'mAP': np.float64(0.330245429354536), 'f1': np.float64(0.44016270115961764)}
+E116.pth: {'e_recall@1': np.float64(0.886435331230284), 'e_recall@2': np.float64(0.9307255520504731), 'e_recall@4': np.float64(0.9606309148264984), 'e_recall@8': np.float64(0.9756466876971609), 'nmi': np.float64(0.7346125731849636), 'mAP': np.float64(0.31717009025594806), 'f1': np.float64(0.44002656038720156)}

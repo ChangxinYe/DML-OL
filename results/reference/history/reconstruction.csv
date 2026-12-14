@@ -1,0 +1,37 @@
+cars_train_pct,test,metric,run,line,original_line,checkpoint,source_sha256
+1,99% Cars,MSE,2025-07-18 06-39-36_train_pro=0.01_is_visualization=False,7,Eval MSE loss: 0.0024413617137254073,crnn/cars_1pct.pt,d8be264aaf8ab05b3ce24a61fa918ae5c839afa4c2e9411a74fb151f799420fa
+1,99% Cars,PSNR,2025-07-18 06-39-36_train_pro=0.01_is_visualization=False,8,Eval PSNR: 39.94200948828527,crnn/cars_1pct.pt,d8be264aaf8ab05b3ce24a61fa918ae5c839afa4c2e9411a74fb151f799420fa
+1,99% Cars,SSIM,2025-07-18 06-39-36_train_pro=0.01_is_visualization=False,9,Eval SSIM: 0.9833820691584232,crnn/cars_1pct.pt,d8be264aaf8ab05b3ce24a61fa918ae5c839afa4c2e9411a74fb151f799420fa
+1,99% Cars,CosSim,2025-07-18 06-39-36_train_pro=0.01_is_visualization=False,10,Eval CosSim: 0.9991186411081405,crnn/cars_1pct.pt,d8be264aaf8ab05b3ce24a61fa918ae5c839afa4c2e9411a74fb151f799420fa
+1,90% Cars,MSE,2025-07-15 01-31-00_train_pro=0.01_is_visualization=False test_train_pro=0.1,3,Eval MSE loss: 0.0024454994279465994,crnn/cars_1pct.pt,9f7bbb5ec3b14c0baf6661b1f9006138e181c1ae338543bfb7fe77f496562502
+1,90% Cars,PSNR,2025-07-15 01-31-00_train_pro=0.01_is_visualization=False test_train_pro=0.1,4,Eval PSNR: 39.937003966283825,crnn/cars_1pct.pt,9f7bbb5ec3b14c0baf6661b1f9006138e181c1ae338543bfb7fe77f496562502
+1,90% Cars,SSIM,2025-07-15 01-31-00_train_pro=0.01_is_visualization=False test_train_pro=0.1,5,Eval SSIM: 0.983384777365773,crnn/cars_1pct.pt,9f7bbb5ec3b14c0baf6661b1f9006138e181c1ae338543bfb7fe77f496562502
+1,90% Cars,CosSim,2025-07-15 01-31-00_train_pro=0.01_is_visualization=False test_train_pro=0.1,6,Eval CosSim: 0.9991185672495275,crnn/cars_1pct.pt,9f7bbb5ec3b14c0baf6661b1f9006138e181c1ae338543bfb7fe77f496562502
+1,70% Cars,MSE,2025-07-15 01-45-12_train_pro=0.01_is_visualization=False test_train_pro=0.3,3,Eval MSE loss: 0.0024394847089009622,crnn/cars_1pct.pt,24863bd4e6331f74e0808378c15035a52dfc4d33b856be562b04adbf0c586f4d
+1,70% Cars,PSNR,2025-07-15 01-45-12_train_pro=0.01_is_visualization=False test_train_pro=0.3,4,Eval PSNR: 39.94312603000193,crnn/cars_1pct.pt,24863bd4e6331f74e0808378c15035a52dfc4d33b856be562b04adbf0c586f4d
+1,70% Cars,SSIM,2025-07-15 01-45-12_train_pro=0.01_is_visualization=False test_train_pro=0.3,5,Eval SSIM: 0.9833960774296275,crnn/cars_1pct.pt,24863bd4e6331f74e0808378c15035a52dfc4d33b856be562b04adbf0c586f4d
+1,70% Cars,CosSim,2025-07-15 01-45-12_train_pro=0.01_is_visualization=False test_train_pro=0.3,6,Eval CosSim: 0.9991191133712102,crnn/cars_1pct.pt,24863bd4e6331f74e0808378c15035a52dfc4d33b856be562b04adbf0c586f4d
+1,100% CUB,MSE,2025-07-14 04-38-13,3,Eval MSE loss: 0.0012584389578623345,crnn/cars_1pct.pt,1adb4fe10c1b52353ede8816d62c5467bc43936168972aeedf5d7ece99a7ee77
+1,100% CUB,PSNR,2025-07-14 04-38-13,4,Eval PSNR: 42.99778301561328,crnn/cars_1pct.pt,1adb4fe10c1b52353ede8816d62c5467bc43936168972aeedf5d7ece99a7ee77
+1,100% CUB,SSIM,2025-07-14 04-38-13,5,Eval SSIM: 0.9883617846226345,crnn/cars_1pct.pt,1adb4fe10c1b52353ede8816d62c5467bc43936168972aeedf5d7ece99a7ee77
+1,100% CUB,CosSim,2025-07-14 04-38-13,6,Eval CosSim: 0.9991530600668497,crnn/cars_1pct.pt,1adb4fe10c1b52353ede8816d62c5467bc43936168972aeedf5d7ece99a7ee77
+10,90% Cars,MSE,2025-07-15 00-48-37_train_pro=0.1_is_visualization=False batch_size=2,3,Eval MSE loss: 0.003061596676350862,crnn/cars_10pct.pt,85b3078af7bf077888516471ffc227c7dfc4557d58cdd0616a09013e24743e00
+10,90% Cars,PSNR,2025-07-15 00-48-37_train_pro=0.1_is_visualization=False batch_size=2,4,Eval PSNR: 39.03360689059514,crnn/cars_10pct.pt,85b3078af7bf077888516471ffc227c7dfc4557d58cdd0616a09013e24743e00
+10,90% Cars,SSIM,2025-07-15 00-48-37_train_pro=0.1_is_visualization=False batch_size=2,5,Eval SSIM: 0.9799196067041647,crnn/cars_10pct.pt,85b3078af7bf077888516471ffc227c7dfc4557d58cdd0616a09013e24743e00
+10,90% Cars,CosSim,2025-07-15 00-48-37_train_pro=0.1_is_visualization=False batch_size=2,6,Eval CosSim: 0.9989122125161081,crnn/cars_10pct.pt,85b3078af7bf077888516471ffc227c7dfc4557d58cdd0616a09013e24743e00
+10,70% Cars,MSE,2025-07-15 02-01-38_train_pro=0.1_is_visualization=False test_train_pro=0.3,3,Eval MSE loss: 0.00305343668910244,crnn/cars_10pct.pt,d08a63f730659ec2147ea27f8b4bc8937de4442f6e4d72eaf355b583402c324f
+10,70% Cars,PSNR,2025-07-15 02-01-38_train_pro=0.1_is_visualization=False test_train_pro=0.3,4,Eval PSNR: 39.03707584168989,crnn/cars_10pct.pt,d08a63f730659ec2147ea27f8b4bc8937de4442f6e4d72eaf355b583402c324f
+10,70% Cars,SSIM,2025-07-15 02-01-38_train_pro=0.1_is_visualization=False test_train_pro=0.3,5,Eval SSIM: 0.9799375765952828,crnn/cars_10pct.pt,d08a63f730659ec2147ea27f8b4bc8937de4442f6e4d72eaf355b583402c324f
+10,70% Cars,CosSim,2025-07-15 02-01-38_train_pro=0.1_is_visualization=False test_train_pro=0.3,6,Eval CosSim: 0.9989142007987687,crnn/cars_10pct.pt,d08a63f730659ec2147ea27f8b4bc8937de4442f6e4d72eaf355b583402c324f
+10,100% CUB,MSE,2025-07-15 01-04-50_train_pro=0.1_is_visualization=False batch_size=2,3,Eval MSE loss: 0.001456936391461298,crnn/cars_10pct.pt,017ad813b02192d44de2299c09edd12f1e35ccc3c5f59f2ff5b551a2f7c82181
+10,100% CUB,PSNR,2025-07-15 01-04-50_train_pro=0.1_is_visualization=False batch_size=2,4,Eval PSNR: 42.601249220414125,crnn/cars_10pct.pt,017ad813b02192d44de2299c09edd12f1e35ccc3c5f59f2ff5b551a2f7c82181
+10,100% CUB,SSIM,2025-07-15 01-04-50_train_pro=0.1_is_visualization=False batch_size=2,5,Eval SSIM: 0.9868498838955077,crnn/cars_10pct.pt,017ad813b02192d44de2299c09edd12f1e35ccc3c5f59f2ff5b551a2f7c82181
+10,100% CUB,CosSim,2025-07-15 01-04-50_train_pro=0.1_is_visualization=False batch_size=2,6,Eval CosSim: 0.9990654914691403,crnn/cars_10pct.pt,017ad813b02192d44de2299c09edd12f1e35ccc3c5f59f2ff5b551a2f7c82181
+30,70% Cars,MSE,2025-07-14 18-54-25_train_pro=0.3_is_visualization=False,3,Eval MSE loss: 0.002336544519170793,crnn/cars_30pct.pt,d8fb97f424b328c780acf911817c66391f5c942ef2b94161599215f1757818d0
+30,70% Cars,PSNR,2025-07-14 18-54-25_train_pro=0.3_is_visualization=False,4,Eval PSNR: 39.924980298083995,crnn/cars_30pct.pt,d8fb97f424b328c780acf911817c66391f5c942ef2b94161599215f1757818d0
+30,70% Cars,SSIM,2025-07-14 18-54-25_train_pro=0.3_is_visualization=False,5,Eval SSIM: 0.9842884552327467,crnn/cars_30pct.pt,d8fb97f424b328c780acf911817c66391f5c942ef2b94161599215f1757818d0
+30,70% Cars,CosSim,2025-07-14 18-54-25_train_pro=0.3_is_visualization=False,6,Eval CosSim: 0.9991658009662279,crnn/cars_30pct.pt,d8fb97f424b328c780acf911817c66391f5c942ef2b94161599215f1757818d0
+30,100% CUB,MSE,2025-07-14 19-07-24_train_pro=0.3_is_visualization=False,3,Eval MSE loss: 0.0010689501911262745,crnn/cars_30pct.pt,9d5d26bac433410afb65bf29a4214f548ca26e05bfa511826fb265306938d22c
+30,100% CUB,PSNR,2025-07-14 19-07-24_train_pro=0.3_is_visualization=False,4,Eval PSNR: 43.435843085983876,crnn/cars_30pct.pt,9d5d26bac433410afb65bf29a4214f548ca26e05bfa511826fb265306938d22c
+30,100% CUB,SSIM,2025-07-14 19-07-24_train_pro=0.3_is_visualization=False,5,Eval SSIM: 0.990218522186357,crnn/cars_30pct.pt,9d5d26bac433410afb65bf29a4214f548ca26e05bfa511826fb265306938d22c
+30,100% CUB,CosSim,2025-07-14 19-07-24_train_pro=0.3_is_visualization=False,6,Eval CosSim: 0.9993202874747836,crnn/cars_30pct.pt,9d5d26bac433410afb65bf29a4214f548ca26e05bfa511826fb265306938d22c
