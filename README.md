@@ -275,4 +275,14 @@ The runner scores normalized RGB channels separately and averages batch metrics.
 }
 ```
 
-[MIT License](LICENSE) · [Questions and issues](https://github.com/ChangxinYe/DML-OL/issues)
+## Acknowledgments
+
+We thank the authors and contributors of the following projects for sharing the implementations behind our experiments:
+
+- [DGML](https://github.com/XinyiXuXD/DGML-master) provided the attentive grouping model used in our DGML experiments.
+- [Metric Learning Using Contextual Similarity](https://github.com/Chris210634/metric-learning-using-contextual-similarity) provided the Contextual baseline and its 224 × 224 training setup.
+- [Revisiting Deep Metric Learning in PyTorch](https://github.com/Confusezius/Revisiting_Deep_Metric_Learning_PyTorch) provided the training framework, sampling strategies and loss implementations for the other eight baselines.
+
+We also thank the authors of [Deep Metric Learning Baselines](https://github.com/Confusezius/Deep-Metric-Learning-Baselines), credited by both DGML and Revisiting, and [Proxy Anchor](https://github.com/sung-yeon-kim/Proxy-Anchor-CVPR2020), whose training setup informed the Contextual implementation.
+
+[MIT License](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [Questions and issues](https://github.com/ChangxinYe/DML-OL/issues)
