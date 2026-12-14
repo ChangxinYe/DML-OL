@@ -13,46 +13,20 @@
 </p>
 
 <p align="center">
-  <a href="#results">Results</a> &nbsp;·&nbsp;
   <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#pretrained-models">Pretrained models</a> &nbsp;·&nbsp;
   <a href="#train-a-baseline">Baseline training</a> &nbsp;·&nbsp;
   <a href="#train-a-locator">Locator training</a> &nbsp;·&nbsp;
   <a href="#crnn-reconstruction">CRNN reconstruction</a> &nbsp;·&nbsp;
+  <a href="#results">Results</a> &nbsp;·&nbsp;
   <a href="results/reference/history/README.md">Experiment records</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
 
 **DML-OL learns where to crop from class labels alone.** It brings objects to a more consistent scale before retrieval. Once trained, the locator can work with other pretrained retrieval models without fine-tuning them.
 
-<p align="center">
-  <img src="assets/retrieval-cub.png" width="412" alt="CUB query, class 118. Contextual retrieves class 130; adding DML-OL retrieves class 118.">
-  <img src="assets/retrieval-cars.png" width="412" alt="Cars query, class 100. Contextual retrieves class 172; adding DML-OL retrieves class 100.">
-</p>
-<p align="center"><sub>Top-1 retrieval on CUB and Cars. Red and green mark incorrect and correct matches. Blue outlines the predicted region.</sub></p>
-
-## Results
-
-The ICME paper studied DGML and Contextual. The extended manuscript compares **10 baselines on three datasets**. Joint training improved Recall@1 in **25 of 30** comparisons. Transferring a DGML locator improved Recall@1 in **27 of 27** reported comparisons, covering nine other models per dataset.
-
-**Selected Recall@1 (%) from the extended manuscript.** Each row uses the same retrieval network for all three evaluations. Parentheses show the change from baseline in percentage points.
-
-| Dataset | Retrieval model | Baseline | Joint training | Plug-and-play |
-|:--|:--|--:|--:|--:|
-| CUB-200-2011 | Contextual | 74.96 | **76.49** (+1.53) | 76.23 (+1.27) |
-| Cars196 | Contextual | 91.91 | **92.31** (+0.40) | 92.06 (+0.15) |
-| In-Shop | Margin | 89.78 | 90.64 (+0.86) | **90.65** (+0.87) |
-
-[All reported results](results/reference/retrieval.csv) · [Evaluation protocols](results/reference/README.md) · [Independent reruns](results/reference/validation.csv) · [Training logs](results/reference/history/README.md) · [Original plots](results/reference/history/plots/README.md)
-
 ## Method
-
-**Why crop?** In the CUB experiment below, cropping to the annotated box raised Recall@1 from 69.95% to 72.33%. Replacing the background with noise did not yield the same gain. Varying object size reduced recall further, suggesting that scale matters for retrieval.
-
-<p align="center">
-  <img src="assets/motivation.png" width="680" alt="CUB Recall@1: original 69.95%, ground-truth crop 72.33%, noise padding 67.48%, varied scale 65.90%.">
-</p>
 
 **Learning the crop.** [BBoxNN](dml_ol/bboxnn.py) predicts a box from the backbone's intermediate feature map. [CRNN](dml_ol/crnn.py) crops and resizes that map differentiably, so the retrieval loss can train the locator without annotated boxes.
 
@@ -61,6 +35,12 @@ The ICME paper studied DGML and Contextual. The extended manuscript compares **1
 </p>
 
 **Using the crop.** At inference, we map the predicted box back to the input image, crop and resize it, then run the frozen retrieval model. This step needs no CRNN checkpoint.
+
+**Why crop?** In the CUB experiment below, cropping to the annotated box raised Recall@1 from 69.95% to 72.33%. Replacing the background with noise did not yield the same gain. Varying object size reduced recall further, suggesting that scale matters for retrieval.
+
+<p align="center">
+  <img src="assets/motivation.png" width="680" alt="CUB Recall@1: original 69.95%, ground-truth crop 72.33%, noise padding 67.48%, varied scale 65.90%.">
+</p>
 
 ### BBoxNN and CRNN architectures
 
@@ -72,16 +52,6 @@ CRNN learns the sampling stride and interpolates neighboring feature values at e
 
 <p align="center"><img src="assets/crnn.png" width="720" alt="CRNN computes the sampling positions from the predicted box and resamples the input feature map."></p>
 
-[Reconstruction measurements](results/reference/reconstruction.csv) · [Original evaluation excerpts](results/reference/history/reconstruction.csv)
-
-### Localization examples
-
-Red boxes are predictions. Green boxes are ground-truth annotations for comparison on CUB and Cars. Click an image to inspect the full grid.
-
-| CUB-200-2011 | Cars196 | In-Shop |
-|:--:|:--:|:--:|
-| [![CUB predictions](assets/localization-cub.jpg)](assets/localization-cub.jpg) | [![Cars predictions](assets/localization-cars.jpg)](assets/localization-cars.jpg) | [![In-Shop predictions](assets/localization-inshop.jpg)](assets/localization-inshop.jpg) |
-
 ## Quick start
 
 Run from the repository root with Python 3.12. We tested evaluation with PyTorch 2.6 and CUDA 12.6.
@@ -91,47 +61,6 @@ python -m pip install -r requirements.txt
 ```
 
 To check the [archived results](results/reference/history/README.md) without datasets or weights, run `python -m unittest discover -s tests -p test_history.py`.
-
-### Pretrained models
-
-[**Download v1.0.0**](https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0) · [Evaluation checksums](results/reference/checkpoints.json) · [Training checksums](results/reference/training_checkpoints.json)
-
-The release includes 30 retrieval models, 30 locators and 3 CRNN checkpoints (3.74 GiB), plus four training initializers (105 MiB). Use `--download` to fetch only missing files, or omit it to run offline. Evaluation never needs the four extra files.
-
-**Evaluate Margin on CUB without training.** Place CUB-200-2011 under `datasets/cub200/CUB_200_2011/` as shown below. This command fetches only the Margin model and the Margin and DGML locators (about 161 MiB), verifies their checksums and runs all three protocols.
-
-```bash
-python evaluate.py cub margin --download
-```
-
-Recall@1 (%) on all 5,924 CUB test images, using the default batch size of 64:
-
-| Source | Baseline | Joint training | Plug-and-play |
-|:--|--:|--:|--:|
-| [Extended manuscript](results/reference/retrieval.csv) | 65.16 | 66.61 | 66.23 |
-| Example rerun | 65.16 | 66.56 | 66.19 |
-
-The summary compares your run with both the paper and the archived log. Small differences are possible; see the [evaluation notes](results/reference/README.md).
-
-### Download and verify weights
-
-Existing files are verified, not overwritten. Omit `--download` to check local files only.
-
-```bash
-python -m scripts.checkpoints --download --dataset cub --method margin
-python -m scripts.checkpoints --download                  # 63 evaluation files
-python -m scripts.checkpoints --training-only --download  # 4 extra training files
-```
-
-### Evaluation protocols
-
-| Protocol | Locator | Example |
-|:--|:--|:--|
-| `base` | None | `python evaluate.py cub margin --protocol base --download` |
-| `joint` | Trained with the target method | `python evaluate.py cars contextual --protocol joint --download` |
-| `fixed` | Trained with DGML on the same dataset | `python evaluate.py inshop margin --protocol fixed --download` |
-
-DGML is the source of the transferred locator, so it has only `base` and `joint` rows. Runs write `summary.txt` and `metrics.json` under `results/runs/`. Use `--max-samples 64` for a smoke test, not an accuracy comparison.
 
 ### Dataset layout and custom paths
 
@@ -152,6 +81,38 @@ Use the same checkpoint layout for `cars` and `inshop`. The [verification script
 ```bash
 python evaluate.py cub margin --data-root /path/to/datasets --checkpoint-root /path/to/checkpoints --device cuda:0
 ```
+
+### Pretrained models
+
+[**Download v1.0.0**](https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0) · [Evaluation checksums](results/reference/checkpoints.json) · [Training checksums](results/reference/training_checkpoints.json)
+
+The release includes 30 retrieval models, 30 locators and 3 CRNN checkpoints (3.74 GiB), plus four training initializers (105 MiB). Use `--download` to fetch only missing files, or omit it to run offline. Evaluation never needs the four extra files.
+
+**Evaluate Margin on CUB without training.** Place CUB-200-2011 under `datasets/cub200/CUB_200_2011/` as shown above. This command fetches only the Margin model and the Margin and DGML locators (about 161 MiB), verifies their checksums and runs all three protocols.
+
+```bash
+python evaluate.py cub margin --download
+```
+
+### Download and verify weights
+
+Existing files are verified, not overwritten. Omit `--download` to check local files only.
+
+```bash
+python -m scripts.checkpoints --download --dataset cub --method margin
+python -m scripts.checkpoints --download                  # 63 evaluation files
+python -m scripts.checkpoints --training-only --download  # 4 extra training files
+```
+
+### Evaluation protocols
+
+| Protocol | Locator | Example |
+|:--|:--|:--|
+| `base` | None | `python evaluate.py cub margin --protocol base --download` |
+| `joint` | Trained with the target method | `python evaluate.py cars contextual --protocol joint --download` |
+| `fixed` | Trained with DGML on the same dataset | `python evaluate.py inshop margin --protocol fixed --download` |
+
+DGML is the source of the transferred locator, so it has only `base` and `joint` rows. Runs write `summary.txt` and `metrics.json` under `results/runs/`. Use `--max-samples 64` for a smoke test, not an accuracy comparison.
 
 ### Reproduce the retrieval tables
 
@@ -255,8 +216,6 @@ For a short pipeline check, add `--epochs 1 --batch-size 8 --max-batches 2`. To 
 
 This separate experiment tests how accurately CRNN resamples a known crop. It uses 12 synthetic boxes per image, not object annotations or the class-disjoint retrieval splits.
 
-[All nine reruns](results/reference/reconstruction_validation.csv) · [Original evaluation excerpts](results/reference/history/reconstruction.csv)
-
 Install the extra evaluation dependency and test the **1% Cars** checkpoint on held-out Cars images or all of CUB:
 
 ```bash
@@ -284,6 +243,59 @@ python reconstruct.py eval cars --train-pct 10 --test-pct 70 --download
 Replace `RUN_ID` with the timestamp printed by training. Keep the same training fraction and seed when evaluating local weights. Cars tests use the tail of the shuffled image list; `--test-pct` defaults to the entire held-out portion. CUB uses all 11,788 images. Use `--max-samples 8` for a smoke test only.
 
 The runner scores normalized RGB channels separately and averages batch metrics. Results under `results/runs/crnn/` keep fresh measurements separate from the [paper and archived values](results/reference/reconstruction.csv). Two MSE entries for the 10% checkpoint differ between the paper and the logs; see the [reference notes](results/reference/README.md).
+
+## Results
+
+The ICME paper studied DGML and Contextual. The extended manuscript compares **10 baselines on three datasets**. Joint training improved Recall@1 in **25 of 30** comparisons. Transferring a DGML locator improved Recall@1 in **27 of 27** reported comparisons, covering nine other models per dataset.
+
+**Selected Recall@1 (%) from the extended manuscript.** Each row uses the same retrieval network for all three evaluations. Parentheses show the change from baseline in percentage points.
+
+| Dataset | Retrieval model | Baseline | Joint training | Plug-and-play |
+|:--|:--|--:|--:|--:|
+| CUB-200-2011 | Contextual | 74.96 | **76.49** (+1.53) | 76.23 (+1.27) |
+| Cars196 | Contextual | 91.91 | **92.31** (+0.40) | 92.06 (+0.15) |
+| In-Shop | Margin | 89.78 | 90.64 (+0.86) | **90.65** (+0.87) |
+
+[All reported results](results/reference/retrieval.csv) · [Evaluation protocols](results/reference/README.md) · [Independent reruns](results/reference/validation.csv) · [Training logs](results/reference/history/README.md) · [Original plots](results/reference/history/plots/README.md)
+
+### Retrieval examples
+
+<p align="center">
+  <img src="assets/retrieval-cub.png" width="412" alt="CUB query, class 118. Contextual retrieves class 130; adding DML-OL retrieves class 118.">
+  <img src="assets/retrieval-cars.png" width="412" alt="Cars query, class 100. Contextual retrieves class 172; adding DML-OL retrieves class 100.">
+</p>
+<p align="center"><sub>Top-1 retrieval on CUB and Cars. Red and green mark incorrect and correct matches. Blue outlines the predicted region.</sub></p>
+
+### Localization examples
+
+The released Contextual locators predict the **red** boxes. **Green** boxes show ground truth on CUB and Cars. We mapped predictions back to the original images to preserve their aspect ratios.
+
+**CUB-200-2011** · [Original 25-image grid](assets/localization-cub.jpg)
+
+<p align="center"><img src="assets/localization-cub-examples.jpg" width="820" alt="CUB-200-2011: four predicted boxes compared with ground truth at the original aspect ratios."></p>
+
+**Cars196** · [Original 25-image grid](assets/localization-cars.jpg)
+
+<p align="center"><img src="assets/localization-cars-examples.jpg" width="820" alt="Cars196: four predicted boxes compared with ground truth at the original aspect ratios."></p>
+
+**In-Shop** · [Original 25-image grid](assets/localization-inshop.jpg)
+
+<p align="center"><img src="assets/localization-inshop-examples.jpg" width="820" alt="In-Shop: six predicted clothing regions at the original aspect ratios."></p>
+
+### CUB Margin rerun
+
+Recall@1 (%) on all 5,924 CUB test images, using the default batch size of 64:
+
+| Source | Baseline | Joint training | Plug-and-play |
+|:--|--:|--:|--:|
+| [Extended manuscript](results/reference/retrieval.csv) | 65.16 | 66.61 | 66.23 |
+| Example rerun | 65.16 | 66.56 | 66.19 |
+
+The summary compares your run with both the paper and the archived log. Small differences are possible; see the [evaluation notes](results/reference/README.md).
+
+### CRNN reconstruction results
+
+[Paper and logged measurements](results/reference/reconstruction.csv) · [All nine reruns](results/reference/reconstruction_validation.csv) · [Original evaluation excerpts](results/reference/history/reconstruction.csv)
 
 ## Citation
 
