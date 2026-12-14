@@ -44,10 +44,7 @@ The ICME paper studied DGML and Contextual. The extended manuscript compares **1
 | Cars196 | Contextual | 91.91 | **92.31** (+0.40) | 92.06 (+0.15) |
 | In-Shop | Margin | 89.78 | 90.64 (+0.86) | **90.65** (+0.87) |
 
-> [!NOTE]
-> The archived Cars DGML run used a different class split, and the In-Shop DGML baseline cropped gallery images only. We report the original numbers separately from new measurements. See the [protocol notes](results/reference/README.md) before interpreting the gains.
-
-[All reported results](results/reference/retrieval.csv) · [Independent reruns](results/reference/validation.csv) · [Training logs](results/reference/history/README.md) · [Original plots](results/reference/history/plots/README.md)
+[All reported results](results/reference/retrieval.csv) · [Evaluation protocols](results/reference/README.md) · [Independent reruns](results/reference/validation.csv) · [Training logs](results/reference/history/README.md) · [Original plots](results/reference/history/plots/README.md)
 
 ## Method
 
@@ -65,8 +62,7 @@ The ICME paper studied DGML and Contextual. The extended manuscript compares **1
 
 **Using the crop.** At inference, we map the predicted box back to the input image, crop and resize it, then run the frozen retrieval model. This step needs no CRNN checkpoint.
 
-<details>
-<summary><strong>Inside BBoxNN and CRNN</strong></summary>
+### BBoxNN and CRNN architectures
 
 BBoxNN uses two branches to estimate the horizontal and vertical coordinates and extents of a box.
 
@@ -78,18 +74,13 @@ CRNN learns the sampling stride and interpolates neighboring feature values at e
 
 [Reconstruction measurements](results/reference/reconstruction.csv) · [Original evaluation excerpts](results/reference/history/reconstruction.csv)
 
-</details>
-
-<details>
-<summary><strong>Localization examples on all three datasets</strong></summary>
+### Localization examples
 
 Red boxes are predictions. Green boxes are ground-truth annotations for comparison on CUB and Cars. Click an image to inspect the full grid.
 
 | CUB-200-2011 | Cars196 | In-Shop |
 |:--:|:--:|:--:|
 | [![CUB predictions](assets/localization-cub.jpg)](assets/localization-cub.jpg) | [![Cars predictions](assets/localization-cars.jpg)](assets/localization-cars.jpg) | [![In-Shop predictions](assets/localization-inshop.jpg)](assets/localization-inshop.jpg) |
-
-</details>
 
 ## Quick start
 
@@ -122,8 +113,7 @@ Recall@1 (%) on all 5,924 CUB test images, using the default batch size of 64:
 
 The summary compares your run with both the paper and the archived log. Small differences are possible; see the [evaluation notes](results/reference/README.md).
 
-<details>
-<summary><strong>Download weights separately or verify an offline copy</strong></summary>
+### Download and verify weights
 
 Existing files are verified, not overwritten. Omit `--download` to check local files only.
 
@@ -132,8 +122,6 @@ python -m scripts.checkpoints --download --dataset cub --method margin
 python -m scripts.checkpoints --download                  # 63 evaluation files
 python -m scripts.checkpoints --training-only --download  # 4 extra training files
 ```
-
-</details>
 
 ### Evaluation protocols
 
@@ -145,8 +133,7 @@ python -m scripts.checkpoints --training-only --download  # 4 extra training fil
 
 DGML is the source of the transferred locator, so it has only `base` and `joint` rows. Runs write `summary.txt` and `metrics.json` under `results/runs/`. Use `--max-samples 64` for a smoke test, not an accuracy comparison.
 
-<details>
-<summary><strong>Dataset layout, weight files and custom paths</strong></summary>
+### Dataset layout and custom paths
 
 Use the original dataset annotations for class-disjoint retrieval. Do not use the classification train/test flags.
 
@@ -166,10 +153,7 @@ Use the same checkpoint layout for `cars` and `inshop`. The [verification script
 python evaluate.py cub margin --data-root /path/to/datasets --checkpoint-root /path/to/checkpoints --device cuda:0
 ```
 
-</details>
-
-<details>
-<summary><strong>Reproduce the retrieval tables</strong></summary>
+### Reproduce the retrieval tables
 
 ```bash
 python reproduce.py table1 --download  # CUB and Cars: baseline vs joint
@@ -185,10 +169,7 @@ Standard evaluation uses 8,131 Cars test images and an uncropped In-Shop baselin
 python reproduce.py all --download --batch-size 96 --cars-split historical --historical-gallery
 ```
 
-</details>
-
-<details>
-<summary><strong>Code and experiment archive</strong></summary>
+### Code and experiment archive
 
 | Directory | Contents |
 |:--|:--|
@@ -200,8 +181,6 @@ python reproduce.py all --download --batch-size 96 --cars-split historical --his
 | [tests](tests/) | Offline checks for inference components and archived data |
 
 Run offline checks with `python -m unittest discover -s tests -v`.
-
-</details>
 
 ## Train a baseline
 
@@ -215,8 +194,7 @@ python evaluate.py cub contextual --baseline "$BASE" --protocol base
 
 Replace `RUN_ID` with the timestamp printed by training. Each run writes its configuration, per-epoch loss and latest `baseline.pt`. Use `--save-every 10` for numbered snapshots. These are model weights, not optimizer snapshots. Add `--epochs 1 --batch-size 8 --max-batches 2` for a smoke test.
 
-<details>
-<summary><strong>Training settings and local baseline to locator workflow</strong></summary>
+### Training settings and locator initialization
 
 | Baseline | Epochs (CUB / Cars / In-Shop) | Batch size | Learning rate |
 |:--|:--|:--|:--|
@@ -235,8 +213,6 @@ python evaluate.py cub contextual --baseline "$BASE" --locator "$LOC" --protocol
 ```
 
 Replace `LOCATOR_RUN_ID` with the locator run timestamp. With a local baseline, this training command downloads only the CRNN if missing. Omit `--baseline` and `--locator` to evaluate the released models instead.
-
-</details>
 
 ## Train a locator
 
@@ -265,8 +241,7 @@ python train_locator.py cars contextual --download
 
 DGML Cars defaults to training classes 1-98; `--cars-split historical` selects classes 1-101. The DGML initializer may already have seen some standard test classes. See the [split notes](results/reference/README.md).
 
-<details>
-<summary><strong>Supported objectives, settings and outputs</strong></summary>
+### Other objectives and training outputs
 
 All ten methods support `cub`, `cars` and `inshop`. The other eight objectives (`margin`, `proxynca`, `multisimilarity`, `arcface`, `contrastive`, `snr`, `softmax` and `quadruplet`) start from torchvision's ImageNet-1K V1 ResNet50 weights, downloaded if not cached.
 
@@ -275,8 +250,6 @@ For these eight methods the defaults follow the [archived training records](resu
 Each run writes `config.json`, `loss.csv` and the latest inference-only `locator.pt`. Use `--save-every 10` to keep additional snapshots. The final epoch is not necessarily the epoch selected in the original experiments. Neither the class sampling sequence nor retraining accuracy is guaranteed to match historical training exactly.
 
 For a short pipeline check, add `--epochs 1 --batch-size 8 --max-batches 2`. To evaluate released weights instead, omit `--locator`.
-
-</details>
 
 ## CRNN reconstruction
 
@@ -292,8 +265,7 @@ python reconstruct.py eval cars --train-pct 1 --download
 python reconstruct.py eval cub --train-pct 1 --download
 ```
 
-<details>
-<summary><strong>Training, test splits and reconstruction metrics</strong></summary>
+### Training and test splits
 
 | Cars training fraction | Images | Default batch | Cars test fractions | Transfer |
 |:--|--:|--:|:--|:--|
@@ -312,8 +284,6 @@ python reconstruct.py eval cars --train-pct 10 --test-pct 70 --download
 Replace `RUN_ID` with the timestamp printed by training. Keep the same training fraction and seed when evaluating local weights. Cars tests use the tail of the shuffled image list; `--test-pct` defaults to the entire held-out portion. CUB uses all 11,788 images. Use `--max-samples 8` for a smoke test only.
 
 The runner scores normalized RGB channels separately and averages batch metrics. Results under `results/runs/crnn/` keep fresh measurements separate from the [paper and archived values](results/reference/reconstruction.csv). Two MSE entries for the 10% checkpoint differ between the paper and the logs; see the [reference notes](results/reference/README.md).
-
-</details>
 
 ## Citation
 
