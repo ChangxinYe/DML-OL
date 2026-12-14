@@ -88,9 +88,10 @@ DML-OL/
 
 ## Quick start
 
-Run from the repository root with Python 3.12. We tested evaluation with PyTorch 2.6 and CUDA 12.6.
+Run from the repository root with Python 3.12. We tested evaluation with PyTorch 2.6 and CUDA 12.6. Install that PyTorch build first to match the evaluation environment:
 
 ```bash
+python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu126
 python -m pip install -r requirements.txt
 ```
 
@@ -175,7 +176,7 @@ BASE=results/runs/baselines/cub/contextual/RUN_ID/baseline.pt
 python evaluate.py cub contextual --baseline "$BASE" --protocol base
 ```
 
-Replace `RUN_ID` with the timestamp printed by training. Each run writes its configuration, per-epoch loss and latest `baseline.pt`. Use `--save-every 10` for numbered snapshots. These are model weights, not optimizer snapshots. Add `--epochs 1 --batch-size 8 --max-batches 2` for a smoke test.
+Replace `RUN_ID` with the timestamp printed by training. Each run writes its configuration, per-epoch loss, learning rate, successful optimizer update count and latest `baseline.pt`. Use `--save-every 10` for numbered snapshots. These are model weights, not optimizer snapshots. Add `--epochs 1 --batch-size 8 --max-batches 2` for a smoke test.
 
 ### Training settings and locator initialization
 
@@ -230,7 +231,7 @@ All ten methods support `cub`, `cars` and `inshop`. The other eight objectives (
 
 For these eight methods the defaults follow the [archived training records](results/reference/history/localization/cub/margin.txt): 150 epochs, Adam, learning rate 1e-5, weight decay 4e-4, batch size 112, two images per class draw and seed 1. The backbone uses fixed batch normalization statistics. Training uses CUB classes 1-100, Cars classes 1-98 or the In-Shop training partition.
 
-Each run writes `config.json`, `loss.csv` and the latest inference-only `locator.pt`. Use `--save-every 10` to keep additional snapshots. The final epoch is not necessarily the epoch selected in the original experiments. Neither the class sampling sequence nor retraining accuracy is guaranteed to match historical training exactly.
+Each run writes `config.json`, `loss.csv` and the latest `locator.pt`, containing inference weights and the dataset, method, split, epoch and smoke-test status. Evaluation checks this metadata and marks evaluations of smoke-trained locators accordingly. Legacy locator state dicts remain supported. Use `--save-every 10` to keep additional snapshots. The final epoch is not necessarily the epoch selected in the original experiments. Neither the class sampling sequence nor retraining accuracy is guaranteed to match historical training exactly.
 
 For a short pipeline check, add `--epochs 1 --batch-size 8 --max-batches 2`. To evaluate released weights instead, omit `--locator`.
 

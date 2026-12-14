@@ -1,5 +1,8 @@
 # Reference results
 
+[Runtime acceptance checks](acceptance.md) cover installation in a fresh environment,
+short training and reload tests, public checkpoint downloads and a full CUB Margin run.
+
 ## Tracing a result
 
 Start with the [run index](history/README.md). Each retrieval row links to the training

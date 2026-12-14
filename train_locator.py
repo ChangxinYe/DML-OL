@@ -19,6 +19,7 @@ def build_model(args, crnn):
     if args.baseline:
         retrieval, state = load_baseline(args.baseline, args.dataset, args.method, args.cars_split)
         args.initialization = str(args.baseline)
+        args.initialization_smoke = state["smoke"]
     elif (args.method, args.dataset) == ("dgml", "cub"):
         source, args.initialization = training_initializer(root, args.dataset, args.method, args.download)
         retrieval = DGML()

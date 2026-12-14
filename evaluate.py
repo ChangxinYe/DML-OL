@@ -10,8 +10,8 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from data_loaders.retrieval import Images, test_samples
-from dml_ol.bboxnn import BBoxNN, crop_images
-from evaluation.checkpoints import load_baseline, load_model
+from dml_ol.bboxnn import crop_images
+from evaluation.checkpoints import load_baseline, load_locator, load_model
 from evaluation.metrics import retrieval_metrics
 from paths import DATA, DATASETS, METHODS, REFERENCE, RUNS, WEIGHTS, model_path
 
@@ -33,6 +33,8 @@ def add_options(parser):
 
 @torch.inference_mode()
 def evaluate(args):
+    if args.batch_size < 1 or args.workers < 0:
+        raise ValueError("Batch size must be positive and worker count nonnegative")
     dataset, method = args.dataset, args.method
     protocols = ["base", "joint"] + ([] if method == "dgml" else ["fixed"])
     if args.protocol != "all":
@@ -64,11 +66,11 @@ def evaluate(args):
         retrieval = load_model(args.checkpoint_root, model_path("baselines", dataset, method),
                                device, download=args.download)
     locators = {}
+    locator_metadata = {}
     for mode in dict.fromkeys(protocols + (["joint"] if asymmetric else [])):
         if mode == "joint" and custom:
-            locator = BBoxNN()
-            locator.load_state_dict(torch.load(custom, map_location="cpu", weights_only=True))
-            locators[mode] = locator.eval().to(device)
+            locator, locator_metadata = load_locator(custom, dataset, method, args.cars_split)
+            locators[mode] = locator.to(device)
         elif mode != "base":
             name = method if mode == "joint" else "dgml"
             locators[mode] = load_model(args.checkpoint_root, model_path("localization", dataset, name),
@@ -123,7 +125,11 @@ def evaluate(args):
             summary.append("SMOKE TEST ONLY: baseline trained with a batch limit")
     if custom:
         record["locator"] = str(custom)
+        record["locator_metadata"] = locator_metadata
         summary.append(f"Custom joint locator: {custom}")
+        if locator_metadata.get("smoke"):
+            record["smoke"] = True
+            summary.append("SMOKE TEST ONLY: locator trained with a batch-limited run or initializer")
     if asymmetric:
         summary.append("Historical protocol: base uses unmodified queries and cropped gallery.")
     if legacy:

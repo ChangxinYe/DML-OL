@@ -44,3 +44,21 @@ def load_model(root, relative, device, *, download=False):
             model = CRNN()
     model.load_state_dict(weights, strict=True, assign=True)
     return model.eval().to(device)
+
+
+def load_locator(path, dataset, method, cars_split):
+    """Load a local training checkpoint or a legacy inference state dict."""
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    if "locator" in state:
+        if (state.get("dataset"), state.get("method")) != (dataset, method):
+            raise ValueError(f"Expected a locator checkpoint for {dataset}/{method}: {path}")
+        if dataset == "cars" and state["cars_split"] != cars_split:
+            raise ValueError("Use the same --cars-split as the locator training run")
+        weights = state["locator"]
+        metadata = {key: state[key] for key in ("dataset", "method", "epoch", "cars_split", "smoke")}
+    else:
+        weights, metadata = state, {}
+    with torch.device("meta"):
+        model = BBoxNN()
+    model.load_state_dict(weights, strict=True, assign=True)
+    return model.eval(), metadata

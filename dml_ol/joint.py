@@ -52,3 +52,9 @@ class JointEmbedding(nn.Module):
         if self.method == "contextual":
             embedding = F.normalize(self.projector(embedding), dim=1)
         return embedding
+
+    def checkpoint(self, args, epoch):
+        return {"dataset": args.dataset, "method": args.method, "epoch": epoch,
+                "cars_split": args.cars_split,
+                "smoke": bool(args.max_batches) or getattr(args, "initialization_smoke", False),
+                "locator": self.locator.state_dict()}

@@ -1,3 +1,4 @@
+from argparse import Namespace
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,11 +14,33 @@ from baselines.retrieval import retrieval_model
 from data_loaders.retrieval import ClassPairs, test_samples as retrieval_splits, train_samples
 from dml_ol.crnn import CRNN
 from dml_ol.joint import JointEmbedding
+from evaluation.checkpoints import load_locator
 from scripts.checkpoints import training_initializer, training_manifest, training_path
 from training import defaults
 
 
 class LocatorTests(unittest.TestCase):
+    def test_locator_checkpoint_round_trip_and_legacy(self):
+        model = JointEmbedding(CRNN(), pretrained=False, method="margin")
+        args = Namespace(dataset="cars", method="margin", cars_split="historical", max_batches=0,
+                         initialization_smoke=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "locator.pt"
+            torch.save(model.checkpoint(args, 2), path)
+            restored, metadata = load_locator(path, "cars", "margin", "historical")
+            self.assertTrue(metadata["smoke"])
+            self.assertEqual(metadata["epoch"], 2)
+            for key, value in model.locator.state_dict().items():
+                torch.testing.assert_close(restored.state_dict()[key], value)
+            for dataset, method, split in [("cub", "margin", "standard"),
+                                            ("cars", "contextual", "historical"),
+                                            ("cars", "margin", "standard")]:
+                with self.assertRaises(ValueError):
+                    load_locator(path, dataset, method, split)
+            torch.save(model.locator.state_dict(), path)
+            _, metadata = load_locator(path, "cars", "margin", "historical")
+            self.assertEqual(metadata, {})
+
     def test_training_initializers(self):
         files = training_manifest()
         self.assertEqual(len(files), 4)

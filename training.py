@@ -137,16 +137,17 @@ def fit(args, model):
     out = args.output_dir / (kind + "s") / args.dataset / args.method / timestamp
     out.mkdir(parents=True)
     config = dict(vars(args), images=len(samples), classes=len(sampler.groups),
-                  steps=steps, smoke=bool(args.max_batches))
+                  steps=steps, smoke=bool(args.max_batches) or getattr(args, "initialization_smoke", False))
     (out / "config.json").write_text(json.dumps(config, indent=2, default=str) + "\n")
     print(out, flush=True)
     if args.max_batches:
         print("SMOKE TEST ONLY")
     with (out / "loss.csv").open("w", newline="") as file:
         writer = csv.writer(file)
-        writer.writerow(["epoch", "loss", "lr"])
+        writer.writerow(["epoch", "loss", "lr", "updates"])
         for epoch in range(1, args.epochs + 1):
             total = 0.
+            updates = 0
             for images, labels in islice(loader, steps):
                 optimizer.zero_grad(set_to_none=True)
                 embeddings = model(images.to(args.device))
@@ -154,17 +155,21 @@ def fit(args, model):
                 if not torch.isfinite(loss):
                     raise FloatingPointError(f"Non-finite loss at epoch {epoch}")
                 scaler.scale(loss).backward()
+                scale = scaler.get_scale()
                 scaler.step(optimizer)
                 scaler.update()
+                updates += int(scaler.get_scale() >= scale)
                 total += loss.item()
-            writer.writerow([epoch, total / steps, optimizer.param_groups[0]["lr"]])
+            writer.writerow([epoch, total / steps, optimizer.param_groups[0]["lr"], updates])
             file.flush()
-            scheduler.step()
-            state = model.checkpoint(args, epoch) if args.baseline_training else model.locator.state_dict()
+            if updates:
+                scheduler.step()
+            state = model.checkpoint(args, epoch)
             temporary = out / f"{kind}.tmp"
             torch.save(state, temporary)
             temporary.replace(out / f"{kind}.pt")
             if args.save_every and epoch % args.save_every == 0:
                 torch.save(state, out / f"{kind}_{epoch}.pt")
-            print(f"Epoch {epoch}/{args.epochs}: loss={total / steps:.6f}", flush=True)
+            print(f"Epoch {epoch}/{args.epochs}: loss={total / steps:.6f}, updates={updates}/{steps}",
+                  flush=True)
     return out
