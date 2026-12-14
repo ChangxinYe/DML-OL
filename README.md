@@ -203,21 +203,37 @@ Run offline checks with `python -m unittest discover -s tests -v`.
 
 ## Train a locator
 
-[Train BBoxNN](train_locator.py) using class labels only. A fixed CRNN resamples the predicted region in the layer-3 feature map. The metric loss trains the locator, backbone and 512-dimensional embedding head through that crop. At evaluation time, the exported locator crops **images** for the separately trained retrieval model.
+[Train BBoxNN](train_locator.py) using class labels only. A fixed CRNN resamples the predicted region in the layer-3 feature map. The metric loss trains the locator, backbone and embedding head through that crop. At evaluation time, the exported locator crops **images** for the separately trained retrieval model.
 
 ```bash
 python train_locator.py cub margin --download
 python evaluate.py cub margin --protocol joint --download --locator results/runs/locators/cub/margin/RUN_ID/locator.pt
 ```
 
-Replace `RUN_ID` with the timestamp printed by training. The first run uses torchvision's ImageNet-1K V1 ResNet50 weights (downloaded if not cached). The training flag `--download` fetches the released 1% Cars CRNN if missing. Evaluation downloads the retrieval baseline, not a replacement locator.
+Replace `RUN_ID` with the timestamp printed by training. All methods use the 1% Cars CRNN. The training flag `--download` fetches missing release assets. Evaluation downloads the retrieval baseline, not a replacement locator.
+
+### DGML and Contextual
+
+```bash
+python train_locator.py cub dgml --download
+python train_locator.py cars contextual --download
+```
+
+| Method | Training objective | Batch size (CUB / Cars / In-Shop) | Epochs | Learning rate |
+|:--|:--|:--|:--|:--|
+| [DGML](baselines/dgml/loss.py) | Three group-wise margins and diversity | 112 / 112 / 112 | 150 / 150 / 300 | 1e-5 backbone, 3e-5 locator heads and grouping |
+| [Contextual](baselines/contextual/loss.py) | Neighborhood similarity, contrastive margins and regularization | 128 / 64 / 128 | 160 / 150 / 150 | 1.4e-4 / 8e-5 / 4e-5 |
+
+**Training initialization differs from inference.** The v1.0.0 release contains the retrieval networks but not the original CUB DGML initializer or the three Contextual training projectors. Without these optional files, CUB DGML starts from the released CUB baseline and Contextual uses a randomly initialized projector. The runner reports this and records the initialization in `config.json`. No extra files are needed for pretrained evaluation.
+
+The [archive exporter](scripts/export_training_weights.py) extracts the original training tensors into `checkpoints/initialization/cub-dgml.pt` and `checkpoints/projectors/{cub,cars,inshop}.pt`. Training uses them automatically when present. DGML Cars defaults to training classes 1-98; `--cars-split historical` selects classes 1-101. The DGML initializer may already have seen some standard test classes. See the [split notes](results/reference/README.md).
 
 <details>
 <summary><strong>Supported objectives, settings and outputs</strong></summary>
 
-Use `cub`, `cars` or `inshop` with `margin`, `proxynca`, `multisimilarity`, `arcface`, `contrastive`, `snr`, `softmax` or `quadruplet`. DGML and Contextual have separate training procedures not covered by this entry point. All ten methods remain available for pretrained evaluation.
+All ten methods support `cub`, `cars` and `inshop`. The other eight objectives (`margin`, `proxynca`, `multisimilarity`, `arcface`, `contrastive`, `snr`, `softmax` and `quadruplet`) start from torchvision's ImageNet-1K V1 ResNet50 weights, downloaded if not cached.
 
-The defaults follow the [archived training records](results/reference/history/localization/cub/margin.txt): 150 epochs, Adam, learning rate 1e-5, weight decay 4e-4, batch size 112, two images per class draw and seed 1. The backbone uses fixed batch normalization statistics. Training uses CUB classes 1-100, Cars classes 1-98 or the In-Shop training partition.
+For these eight methods the defaults follow the [archived training records](results/reference/history/localization/cub/margin.txt): 150 epochs, Adam, learning rate 1e-5, weight decay 4e-4, batch size 112, two images per class draw and seed 1. The backbone uses fixed batch normalization statistics. Training uses CUB classes 1-100, Cars classes 1-98 or the In-Shop training partition.
 
 Each run writes `config.json`, `loss.csv` and the latest inference-only `locator.pt`. Use `--save-every 10` to keep additional snapshots. The final epoch is not necessarily the epoch selected in the original experiments. Neither the class sampling sequence nor retraining accuracy is guaranteed to match historical training exactly.
 

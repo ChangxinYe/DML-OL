@@ -5,13 +5,66 @@ import unittest
 import torch
 from torch.nn import functional as F
 
+from baselines.contextual.loss import HybridLoss
+from baselines.contextual.sampler import BalancedBatches
+from baselines.dgml.loss import GroupLoss, diversity
 from baselines.losses import METHODS, MetricLoss, mine_pairs
+from baselines.retrieval import retrieval_model
 from data_loaders.retrieval import ClassPairs, test_samples as retrieval_splits, train_samples
 from dml_ol.crnn import CRNN
 from dml_ol.joint import JointEmbedding
+from train_locator import defaults
 
 
 class LocatorTests(unittest.TestCase):
+    def test_method_defaults(self):
+        self.assertEqual(defaults("dgml", "inshop")["epochs"], 300)
+        self.assertEqual(defaults("dgml", "cub")["seed"], 4)
+        self.assertEqual(defaults("contextual", "cars")["batch_size"], 64)
+        self.assertEqual(defaults("contextual", "cub")["lr"], 1.4e-4)
+        self.assertEqual(defaults("margin", "cub")["min_scale"], 0.08)
+
+    def test_contextual_sampler(self):
+        samples = [(i, i // 4) for i in range(16)]
+        sampler = BalancedBatches(samples, 8)
+        for indices in sampler:
+            self.assertEqual(len(set(indices)), 8)
+            labels = [samples[i][1] for i in indices]
+            self.assertEqual(len(set(labels)), 2)
+            self.assertEqual(labels.count(labels[0]), 4)
+        with self.assertRaises(ValueError):
+            BalancedBatches(samples, 6)
+        small = [(i, i // 2) for i in range(8)]
+        self.assertEqual(len(next(iter(BalancedBatches(small, 8, inshop=True)))), 8)
+
+    def test_contextual_dense_neighborhoods(self):
+        # When all four nearest neighbors tie, even the complement can be empty.
+        x = torch.ones(8, 16, requires_grad=True)
+        loss = HybridLoss(0.05, 0.04)(x, torch.arange(8) // 4)
+        loss.backward()
+        self.assertTrue(torch.isfinite(loss))
+        self.assertTrue(torch.isfinite(x.grad).all())
+
+    def test_independent_dgml_groups(self):
+        x = torch.randn(8, 3, 170, requires_grad=True)
+        groups = F.normalize(x, dim=-1)
+        objective = GroupLoss(4)
+        objective(groups, torch.arange(8) // 2).backward()
+        self.assertTrue(torch.isfinite(x.grad).all())
+        for margin in objective.margins:
+            self.assertIsNotNone(margin.beta.grad)
+        self.assertGreater(diversity(groups[:, :1].expand_as(groups)), diversity(groups))
+
+    def test_specialized_joint_heads(self):
+        for method, shape in [("dgml", (2, 3, 170)), ("contextual", (2, 2048))]:
+            with self.subTest(method=method), torch.no_grad():
+                model = JointEmbedding(CRNN(), method=method, retrieval=retrieval_model(method))
+                output = model(torch.randn(2, 3, 224, 224))
+                self.assertEqual(output.shape, shape)
+                torch.testing.assert_close(output.norm(dim=-1), torch.ones(shape[:-1]))
+                self.assertEqual(model.locator.backbone1[1].weight.requires_grad, method == "dgml")
+                self.assertTrue(model.locator.h_nn.model[1].training)
+
     def test_cub_class_boundary(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

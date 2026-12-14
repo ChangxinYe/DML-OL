@@ -11,8 +11,8 @@ def test_samples(root, dataset, legacy_cars=False):
     return _splits(root, dataset, legacy_cars=legacy_cars)
 
 
-def train_samples(root, dataset):
-    samples = _splits(root, dataset, training=True)["train"]
+def train_samples(root, dataset, *, legacy_cars=False):
+    samples = _splits(root, dataset, training=True, legacy_cars=legacy_cars)["train"]
     labels = sorted({label for _, label in samples})
     mapping = {label: i for i, label in enumerate(labels)}
     return [(path, mapping[label]) for path, label in samples]
@@ -51,9 +51,10 @@ def _splits(root, dataset, *, training=False, legacy_cars=False):
 
 
 class Images(Dataset):
-    def __init__(self, samples, *, training=False):
+    def __init__(self, samples, *, training=False, min_scale=0.08):
         self.samples = samples
-        spatial = ([transforms.RandomResizedCrop(224), transforms.RandomHorizontalFlip()]
+        spatial = ([transforms.RandomResizedCrop(224, scale=(min_scale, 1.0)),
+                    transforms.RandomHorizontalFlip()]
                    if training else [transforms.Resize(256), transforms.CenterCrop(224)])
         self.transform = transforms.Compose([
             *spatial, transforms.ToTensor(),

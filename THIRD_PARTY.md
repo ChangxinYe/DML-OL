@@ -4,8 +4,8 @@
 
 | Experiment | Original implementation | DML-OL module |
 |:--|:--|:--|
-| DGML | [XinyiXuXD/DGML-master](https://github.com/XinyiXuXD/DGML-master) | [Attentive grouping](baselines/dgml/model.py) |
-| Contextual | [Chris210634/metric-learning-using-contextual-similarity](https://github.com/Chris210634/metric-learning-using-contextual-similarity) | [Retrieval model](baselines/contextual/model.py) |
+| DGML | [XinyiXuXD/DGML-master](https://github.com/XinyiXuXD/DGML-master) | [Attentive grouping](baselines/dgml/model.py), [group loss](baselines/dgml/loss.py) |
+| Contextual | [Chris210634/metric-learning-using-contextual-similarity](https://github.com/Chris210634/metric-learning-using-contextual-similarity) | [Retrieval model](baselines/contextual/model.py), [hybrid loss](baselines/contextual/loss.py), [sampler](baselines/contextual/sampler.py) |
 | Eight other baselines | [Confusezius/Revisiting_Deep_Metric_Learning_PyTorch](https://github.com/Confusezius/Revisiting_Deep_Metric_Learning_PyTorch) | [Metric objectives](baselines/losses.py) |
 
 Additional references from the original experiments:
