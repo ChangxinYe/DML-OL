@@ -1,0 +1,610 @@
+Run: resnet50_frozen_normalize-margin-LearnQ_fen-dirdiv_bd0.02-k3-cn25_7-23-14_1
+Candidate: baselines/cub/dgml.pt
+Association: checkpoint directory
+
+=== Parameter_Info.txt | source sha256: 0a39ceaa8456889e09bdc40226f0b1d1e005209e183dbd5e11bd18264c4324f2 ===
+seed
+	4
+
+dataset
+	cub200
+
+arch
+	resnet50_frozen_normalize
+
+full_dim
+	512
+
+batch_mining
+	distance
+
+n_epochs
+	100
+
+kernels
+	0
+
+bs
+	112
+
+pretrained
+	True
+
+source_path
+	<local>
+
+k
+	3
+
+lam_div
+	0.02
+
+reduction
+	8
+
+group_name
+	LearnQ_fen
+
+diversity
+	dirdiv_bd
+
+lam_emb
+	0.2
+
+decay
+	0.003
+
+key_val_decay
+	0.003
+
+que_decay
+	0.001
+
+ft_params_lr
+	1e-05
+
+new_params_lr
+	1e-05
+
+scheduler
+	step
+
+tau
+	[55]
+
+gamma
+	0.3
+
+optim
+	adam
+
+eval_begin
+	49
+
+eval_every
+	1
+
+eval_group
+	False
+
+eval_train
+	False
+
+att_vis
+	False
+
+loss
+	margin
+
+dirdiv_bier_l2
+	1
+
+cn
+	25
+
+loss_margin_beta_lr
+	5e-05
+
+save_path
+	<local>
+
+savename
+	recover_best
+
+use_tv_split
+	False
+
+tv_split_by_samples
+	False
+
+tv_split_perc
+	0.8
+
+augmentation
+	base
+
+no_train_metrics
+	False
+
+evaluate_on_gpu
+	False
+
+evaluation_metrics
+	['e_recall@1']
+
+storage_metrics
+	['e_recall@1']
+
+evaltypes
+	['discriminative']
+
+data_sampler
+	class_random
+
+samples_per_class
+	2
+
+data_batchmatch_bigbs
+	512
+
+data_batchmatch_ncomps
+	10
+
+data_storage_no_update
+	False
+
+data_d2_coreset_lambda
+	1
+
+data_gc_coreset_lim
+	1e-09
+
+data_sampler_lowproj_dim
+	-1
+
+data_sim_measure
+	euclidean
+
+data_gc_softened
+	False
+
+data_idx_full_prec
+	False
+
+data_mb_mom
+	-1
+
+data_mb_lr
+	1
+
+miner_distance_lower_cutoff
+	0.5
+
+miner_distance_upper_cutoff
+	1.4
+
+miner_rho_distance_lower_cutoff
+	0.5
+
+miner_rho_distance_upper_cutoff
+	1.4
+
+miner_rho_distance_cp
+	0.2
+
+loss_contrastive_pos_margin
+	0
+
+loss_contrastive_neg_margin
+	1
+
+loss_triplet_margin
+	0.2
+
+loss_margin_margin
+	0.2
+
+loss_margin_beta
+	1.2
+
+loss_margin_nu
+	0
+
+loss_margin_beta_constant
+	False
+
+loss_proxynca_lrmulti
+	50
+
+loss_npair_l2
+	0.005
+
+loss_angular_alpha
+	45
+
+loss_angular_npair_ang_weight
+	2
+
+loss_angular_npair_l2
+	0.005
+
+loss_multisimilarity_pos_weight
+	2
+
+loss_multisimilarity_neg_weight
+	40
+
+loss_multisimilarity_margin
+	0.1
+
+loss_multisimilarity_thresh
+	0.5
+
+loss_lifted_neg_margin
+	1
+
+loss_lifted_l2
+	0.005
+
+loss_quadruplet_margin_alpha_1
+	0.2
+
+loss_quadruplet_margin_alpha_2
+	0.2
+
+loss_softtriplet_n_centroids
+	2
+
+loss_softtriplet_margin_delta
+	0.01
+
+loss_softtriplet_gamma
+	0.1
+
+loss_softtriplet_lambda
+	8
+
+loss_softtriplet_reg_weight
+	0.2
+
+loss_softtriplet_lrmulti
+	1
+
+loss_softmax_lr
+	1e-05
+
+loss_softmax_temperature
+	0.05
+
+loss_histogram_nbins
+	65
+
+loss_snr_margin
+	0.2
+
+loss_snr_reg_lambda
+	0.005
+
+loss_arcface_lr
+	0.0005
+
+loss_arcface_angular_margin
+	0.5
+
+loss_arcface_feature_scale
+	16
+
+mixup_no_manifold
+	False
+
+mixup_alpha
+	2.0
+
+loss_mixupmargin_margin
+	0.2
+
+loss_mixupmargin_beta_lr
+	0.0005
+
+loss_mixupmargin_beta
+	1.2
+
+loss_mixupmargin_nu
+	0
+
+loss_mixupmargin_beta_constant
+	False
+
+loss_mixuptriplet_margin
+	0.2
+
+log_online
+	False
+
+online_backend
+	wandb
+
+wandb_key: <redacted>
+
+comet_api_key: <redacted>
+
+project
+	Sample_Project
+
+group
+	Sample_Group
+
+device
+	cuda
+
+dim
+	170
+
+rho_spectrum_embed_dim
+	510
+
+n_classes
+	100
+
+num_model_weights
+	24381248
+
+=== Data_Train_loss.csv | source sha256: 664dd9a2ddfeb4b10040ea0502818d678631bfe46c7f6ef2960a06826da1169c ===
+loss
+0.9123783638844123
+0.5941590254123394
+0.5569078876422002
+0.5393563176576908
+0.5336495259633431
+0.5250819955880826
+0.5209971007246238
+0.5154768916276785
+0.5084865735127375
+0.5052429741391768
+0.5026256986535512
+0.4988708616449283
+0.4985049945803789
+0.4928366788304769
+0.49170804539552104
+0.4846759226459723
+0.48327755526854443
+0.4798180890771059
+0.4806030083161134
+0.47323404481777775
+0.47181865057119954
+0.4710362685414461
+0.4656052807202706
+0.4597151136169067
+0.46093947153825027
+0.45244272626363313
+0.44884595160300916
+0.4433217037182588
+0.4436720208479808
+0.4396248505665706
+0.43146080007919896
+0.4283589181991724
+0.4262835778869115
+0.42359103377048785
+0.4161088260320517
+0.4204121186183049
+0.41721823754218906
+0.41409081048690355
+0.41855696646066815
+0.4105819813334025
+0.4099416262828387
+0.4059865686755914
+0.4012477816297458
+0.39991537710795033
+0.39846271276474
+0.39315463029421294
+0.3895983644402944
+0.3864038368830314
+0.3828333679300088
+0.3862892205898578
+0.3808767967499219
+0.37959936605050015
+0.3746662403528507
+0.37484043550032836
+0.373042742220255
+0.36684539512946057
+0.36077024730352253
+0.36239228684168595
+0.3587886691093445
+0.3601963405425732
+0.3561434963574776
+0.36342277893653285
+0.3585686179307791
+0.35581305852303136
+0.35517234469835574
+0.35468954879503983
+0.3574482701145686
+0.3541756604726498
+0.354735118838457
+0.34983336810882276
+0.35295292333914685
+0.35548693056289965
+0.34981608620056737
+0.34703271893354565
+0.350154656630296
+0.3500917370502765
+0.34676078248482484
+0.348182928103667
+0.34408204830609834
+0.34577353642537045
+0.3471425198591672
+0.3499907593314464
+0.3459703005277194
+0.34732887836603016
+0.34073309714977557
+0.34148619037408096
+0.34604645749697316
+0.34137652069330215
+0.33933666291145176
+0.34195033002358216
+0.3397946157134496
+0.3374856630196938
+0.3394782164922127
+0.3414131924510002
+0.33943049666973263
+0.3391601500602869
+0.337709228006693
+0.3365203755406233
+0.3354832191879933
+0.33447997443951094
+
+=== Data_Train_epochs.csv | source sha256: d997971f61aefd193bad4cbaad70e031bc2f8073b8b9058b8edd3b8f0a560d93 ===
+epochs
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+
+=== Data_Test_discriminative_e_recall.csv | source sha256: 3b04bd8eefded0eb126c7cfa8c5930c169a6ba494dd34aa186de56da49184b3c ===
+e_recall@1
+0.6863605671843349
+0.6882174206617151
+0.6880486158001351
+0.6861917623227549
+0.6882174206617151
+0.6818028359216746
+0.6905806887238353
+0.6863605671843349
+0.6882174206617151
+0.6897366644159352
+0.6910871033085753
+0.6902430790006753
+0.6939567859554355
+0.6915935178933154
+0.6900742741390952
+0.6868669817690749
+0.6953072248480756
+0.6924375422012155
+0.699696151249156
+0.6899054692775152
+0.6885550303848751
+0.6912559081701553
+0.6920999324780553
+0.6931127616475354
+0.6988521269412559
+0.6949696151249156
+0.6941255908170155
+0.6910871033085753
+0.6905806887238353
+0.6922687373396353
+0.6941255908170155
+0.6893990546927752
+0.6893990546927752
+0.6929439567859554
+0.6946320054017556
+0.6922687373396353
+0.6900742741390952
+0.6882174206617151
+0.6882174206617151
+0.6915935178933154
+0.6880486158001351
+0.6885550303848751
+0.687879810938555
+0.6904118838622553
+0.687035786630655
+0.6895678595543552
+0.6829844699527347
+0.687711006076975
+0.687542201215395
+0.6910871033085753
+0.6892302498311952
