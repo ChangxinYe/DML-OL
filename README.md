@@ -1,10 +1,10 @@
 # DML-OL: Deep Metric Learning via Unsupervised Object Location
 
-> 🎉 **Our paper has been officially published at IEEE ICME 2025!** An extended version of DML-OL is currently **under review at IEEE Transactions on Image Processing (TIP)**.
+> Our paper was published at **IEEE ICME 2025**. The extended version is **under review at Pattern Recognition (PR)**.
 
 [![ICME 2025](https://img.shields.io/badge/ICME-2025-00629B.svg)](https://ieeexplore.ieee.org/document/11208917)
 [![DOI](https://img.shields.io/badge/DOI-10.1109%2FICME59968.2025.11208917-blue.svg)](https://doi.org/10.1109/ICME59968.2025.11208917)
-![TIP extension](https://img.shields.io/badge/TIP_Extension-Under_Review-orange.svg)
+![Pattern Recognition: Under Review](https://img.shields.io/badge/Pattern_Recognition-Under_Review-orange.svg)
 ![Code](https://img.shields.io/badge/Code-Preparing-lightgrey.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -31,7 +31,7 @@ Our analysis suggests that the benefit of cropping primarily comes from reducing
 
 An input image is processed by the early backbone layers to obtain intermediate feature maps. BBoxNN predicts the target location, CRNN differentiably crops and resizes the feature maps, and the remaining backbone layers produce the final embedding. Semantic consistency provides the supervision for learning object localization.
 
-## From ICME to the TIP Extension
+## Journal Extension
 
 The ICME paper establishes the core DML-OL framework and evaluates it with two strong baselines. The extended journal manuscript further includes:
 
@@ -42,7 +42,7 @@ The ICME paper establishes the core DML-OL framework and evaluates it with two s
 
 ## Main Results from the Extended Manuscript
 
-Representative Recall@1 results are shown below. All values are percentages. These results belong to the TIP extension currently under review.
+The table shows selected Recall@1 results from the extended study. Scores are percentages, and gains are in percentage points.
 
 | Protocol | Dataset | Baseline | Baseline R@1 | + DML-OL R@1 | Gain |
 |:--|:--|:--|--:|--:|--:|
