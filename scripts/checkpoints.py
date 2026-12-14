@@ -21,6 +21,27 @@ def asset_name(relative):
     return "-".join(relative.parts)
 
 
+def training_path(dataset, method):
+    if method == "contextual":
+        return Path("projectors") / f"{dataset}.pt"
+    if (dataset, method) == ("cub", "dgml"):
+        return Path("initialization/cub-dgml.pt")
+    return None
+
+
+def training_manifest():
+    return json.loads((REFERENCE / "training_checkpoints.json").read_text())
+
+
+def training_initializer(root, dataset, method, download):
+    relative = training_path(dataset, method)
+    if relative is None:
+        raise ValueError(f"No separate training initializer for {dataset}/{method}")
+    entry = training_manifest()[relative.as_posix()]
+    ensure(root, relative, entry, RELEASE_URL if download else None)
+    return root / relative, f"{relative} sha256:{entry['sha256']}"
+
+
 def ensure(root, relative, entry, source):
     dest = root / relative
     if dest.is_file():
@@ -48,12 +69,22 @@ def main():
                         help="Download missing weights from the v1.0.0 release")
     source.add_argument("--source", help="Use a custom directory URL instead of GitHub")
     parser.add_argument("--checkpoint-root", type=Path, default=WEIGHTS)
+    parser.add_argument("--training-only", action="store_true",
+                        help="Select the four extra training initializers instead of inference weights")
     parser.add_argument("--dataset", choices=DATASETS)
     parser.add_argument("--method", choices=METHODS)
     parser.add_argument("--protocol", choices=["all", "base", "joint", "fixed"], default="all")
     args = parser.parse_args()
-    manifest = json.loads((REFERENCE / "checkpoints.json").read_text())
-    if args.dataset and args.method:
+    manifest = (training_manifest() if args.training_only else
+                json.loads((REFERENCE / "checkpoints.json").read_text()))
+    if args.training_only and args.protocol != "all":
+        parser.error("--protocol does not apply to training initializers")
+    if args.training_only and args.dataset and args.method:
+        relative = training_path(args.dataset, args.method)
+        if relative is None:
+            parser.error("No extra training initializer for this dataset and method")
+        selected = {relative}
+    elif args.dataset and args.method:
         selected = {model_path("baselines", args.dataset, args.method)}
         if args.protocol in ("all", "joint"):
             selected.add(model_path("localization", args.dataset, args.method))

@@ -13,10 +13,31 @@ from baselines.retrieval import retrieval_model
 from data_loaders.retrieval import ClassPairs, test_samples as retrieval_splits, train_samples
 from dml_ol.crnn import CRNN
 from dml_ol.joint import JointEmbedding
+from scripts.checkpoints import training_initializer, training_manifest, training_path
 from train_locator import defaults
 
 
 class LocatorTests(unittest.TestCase):
+    def test_training_initializers(self):
+        files = training_manifest()
+        self.assertEqual(len(files), 4)
+        for dataset in ("cub", "cars", "inshop"):
+            path = training_path(dataset, "contextual")
+            self.assertEqual(path.as_posix(), f"projectors/{dataset}.pt")
+            self.assertIn(path.as_posix(), files)
+        self.assertIsNone(training_path("cars", "dgml"))
+        self.assertIsNone(training_path("cub", "margin"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaises(FileNotFoundError):
+                training_initializer(root, "cub", "dgml", False)
+            path = root / "initialization/cub-dgml.pt"
+            path.parent.mkdir()
+            path.write_bytes(b"bad")
+            with self.assertRaisesRegex(ValueError, "Checksum mismatch"):
+                training_initializer(root, "cub", "dgml", True)
+            self.assertEqual(path.read_bytes(), b"bad")
+
     def test_method_defaults(self):
         self.assertEqual(defaults("dgml", "inshop")["epochs"], 300)
         self.assertEqual(defaults("dgml", "cub")["seed"], 4)

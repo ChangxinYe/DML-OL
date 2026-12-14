@@ -1,0 +1,22 @@
+{
+  "initialization/cub-dgml.pt": {
+    "bytes": 97834867,
+    "sha256": "c0eb4bf8ed92204e3af51ccc469885b433c8154e36323c81fb15e45392f3cfb9",
+    "source_sha256": "f6b3f7a77f99a672f609db9fcc94f3ac80a9119415fc87d27d1b593a10a1cf26"
+  },
+  "projectors/cars.pt": {
+    "bytes": 4195405,
+    "sha256": "b5f81b7044be016d54796c409a01565a713fd69f471b7a8492b32968c57cb119",
+    "source_sha256": "a2c15d7b95e6f929661a21590135e4ec094d5e918824a772be2091d2630f6f52"
+  },
+  "projectors/cub.pt": {
+    "bytes": 4195400,
+    "sha256": "2b127c2a120e723e7e4ffa08ace418e83ba2bcc995e842f64845626ea35e25d6",
+    "source_sha256": "81e8f453ec935d15c183fb96665bf06245c29b13c345932e0387805ce15b7507"
+  },
+  "projectors/inshop.pt": {
+    "bytes": 4195415,
+    "sha256": "ef0fe427a1716038cc6ef693869ace449eaeac3b4fb6534d6c0a8a71cb708fad",
+    "source_sha256": "ddedce38c6c505e063c83f5627f05416960b6637b1d80f85bca25a498c2d93a0"
+  }
+}

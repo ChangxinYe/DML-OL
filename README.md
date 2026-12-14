@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://ieeexplore.ieee.org/document/11208917"><img alt="IEEE ICME 2025 paper" src="https://img.shields.io/badge/IEEE_ICME-2025-00629B?style=flat-square"></a>
   <a href="https://doi.org/10.1109/ICME59968.2025.11208917"><img alt="DOI: 10.1109/ICME59968.2025.11208917" src="https://img.shields.io/badge/DOI-10.1109%2FICME59968.2025.11208917-3D5068?style=flat-square"></a>
-  <a href="https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0"><img alt="Download 63 pretrained models" src="https://img.shields.io/badge/Checkpoints-v1.0.0-147D67?style=flat-square"></a>
+  <a href="https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0"><img alt="Download evaluation and training checkpoints" src="https://img.shields.io/badge/Checkpoints-v1.0.0-147D67?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-147D67?style=flat-square"></a>
 </p>
 
@@ -102,9 +102,9 @@ To check the [archived results](results/reference/history/README.md) without dat
 
 ### Pretrained models
 
-[**Download v1.0.0**](https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0) · [File sizes and SHA-256 checksums](results/reference/checkpoints.json)
+[**Download v1.0.0**](https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0) · [Evaluation checksums](results/reference/checkpoints.json) · [Training checksums](results/reference/training_checkpoints.json)
 
-The release includes 30 retrieval models, 30 locators and 3 CRNN checkpoints (3.74 GiB). Use `--download` to fetch only missing files, or omit it to run offline.
+The release includes 30 retrieval models, 30 locators and 3 CRNN checkpoints (3.74 GiB), plus four training initializers (105 MiB). Use `--download` to fetch only missing files, or omit it to run offline. Evaluation never needs the four extra files.
 
 **Evaluate Margin on CUB without training.** Place CUB-200-2011 under `datasets/cub200/CUB_200_2011/` as shown below. This command fetches only the Margin model and the Margin and DGML locators (about 161 MiB), verifies their checksums and runs all three protocols.
 
@@ -128,7 +128,8 @@ Existing files are verified, not overwritten. Omit `--download` to check local f
 
 ```bash
 python -m scripts.checkpoints --download --dataset cub --method margin
-python -m scripts.checkpoints --download  # All 63 files, including CRNN
+python -m scripts.checkpoints --download                  # 63 evaluation files
+python -m scripts.checkpoints --training-only --download  # 4 extra training files
 ```
 
 </details>
@@ -224,9 +225,9 @@ python train_locator.py cars contextual --download
 | [DGML](baselines/dgml/loss.py) | Three group-wise margins and diversity | 112 / 112 / 112 | 150 / 150 / 300 | 1e-5 backbone, 3e-5 locator heads and grouping |
 | [Contextual](baselines/contextual/loss.py) | Neighborhood similarity, contrastive margins and regularization | 128 / 64 / 128 | 160 / 150 / 150 | 1.4e-4 / 8e-5 / 4e-5 |
 
-**Training initialization differs from inference.** The v1.0.0 release contains the retrieval networks but not the original CUB DGML initializer or the three Contextual training projectors. Without these optional files, CUB DGML starts from the released CUB baseline and Contextual uses a randomly initialized projector. The runner reports this and records the initialization in `config.json`. No extra files are needed for pretrained evaluation.
+**Use the current master branch for training.** The v1.0.0 code tag predates the training entry point. With `--download`, CUB DGML fetches its original training initializer instead of the evaluation baseline. Contextual fetches the retrieval model and the dataset-specific 512-to-2048 projector. The runner verifies the checksums before loading and records the initialization in `config.json`.
 
-The [archive exporter](scripts/export_training_weights.py) extracts the original training tensors into `checkpoints/initialization/cub-dgml.pt` and `checkpoints/projectors/{cub,cars,inshop}.pt`. Training uses them automatically when present. DGML Cars defaults to training classes 1-98; `--cars-split historical` selects classes 1-101. The DGML initializer may already have seen some standard test classes. See the [split notes](results/reference/README.md).
+DGML Cars defaults to training classes 1-98; `--cars-split historical` selects classes 1-101. The DGML initializer may already have seen some standard test classes. See the [split notes](results/reference/README.md).
 
 <details>
 <summary><strong>Supported objectives, settings and outputs</strong></summary>

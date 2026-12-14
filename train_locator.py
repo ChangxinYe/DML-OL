@@ -20,7 +20,7 @@ from data_loaders.retrieval import ClassPairs, Images, train_samples
 from dml_ol.joint import JointEmbedding
 from evaluation.checkpoints import load_model
 from paths import DATA, DATASETS, METHODS, RUNS, WEIGHTS, model_path
-from scripts.checkpoints import sha256
+from scripts.checkpoints import training_initializer
 
 
 def defaults(method, dataset):
@@ -42,27 +42,18 @@ def build_model(args, crnn):
     retrieval = None
     args.initialization = "ImageNet V1"
     root = args.checkpoint_root
-    if args.method in ("contextual", "dgml"):
-        source = root / "initialization/cub-dgml.pt"
-        if (args.method, args.dataset) == ("dgml", "cub") and source.is_file():
-            retrieval = DGML()
-            retrieval.load_state_dict(torch.load(source, map_location="cpu", weights_only=True))
-            args.initialization = f"{source} sha256:{sha256(source)}"
-        else:
-            relative = model_path("baselines", args.dataset, args.method)
-            retrieval = load_model(root, relative, "cpu", download=args.download)
-            args.initialization = str(relative)
-            if (args.method, args.dataset) == ("dgml", "cub"):
-                print("Caution: using released CUB DGML weights, not the historical initializer.")
+    if (args.method, args.dataset) == ("dgml", "cub"):
+        source, args.initialization = training_initializer(root, args.dataset, args.method, args.download)
+        retrieval = DGML()
+        retrieval.load_state_dict(torch.load(source, map_location="cpu", weights_only=True))
+    elif args.method in ("contextual", "dgml"):
+        relative = model_path("baselines", args.dataset, args.method)
+        retrieval = load_model(root, relative, "cpu", download=args.download)
+        args.initialization = str(relative)
     model = JointEmbedding(crnn, retrieval=retrieval, method=args.method)
     if args.method == "contextual":
-        source = root / "projectors" / f"{args.dataset}.pt"
-        if source.is_file():
-            model.projector.load_state_dict(torch.load(source, map_location="cpu", weights_only=True))
-            args.projector = f"{source} sha256:{sha256(source)}"
-        else:
-            args.projector = "random"
-            print("Caution: training-only Contextual projector unavailable; initializing randomly.")
+        source, args.projector = training_initializer(root, args.dataset, args.method, args.download)
+        model.projector.load_state_dict(torch.load(source, map_location="cpu", weights_only=True))
     return model.to(args.device)
 
 

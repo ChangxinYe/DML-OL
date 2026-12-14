@@ -31,6 +31,7 @@ private provenance CSVs under `archive/`. It preserves local byte copies under
 - [retrieval.csv](retrieval.csv): manuscript and archived measurements in percent, for 30 baselines, 30 same-method locators and 27 transfers from DGML. Duplicate rows across tables appear once.
 - [validation.csv](validation.csv): full test runs of the converted weights, not a copy of the archived logs. Differences are measured minus reference, in percentage points. This snapshot uses the historical protocols described below. Out of 87 Recall@1 values, 79 differ from the manuscript by at most 0.10 pp; the largest absolute difference is 0.241 pp (CUB Contextual joint).
 - [checkpoints.json](checkpoints.json): size in bytes, SHA-256 of the inference file, and SHA-256 of its source. Release asset names replace path separators with hyphens.
+- [training_checkpoints.json](training_checkpoints.json): the separate CUB DGML training initializer and the three Contextual projectors. The [archive exporter](../../scripts/export_training_weights.py) extracts these from the original runs. They are not required for evaluation.
 - [reconstruction.csv](reconstruction.csv): transcribed CRNN paper and log records, not new validation runs. For 10% Cars training, the reported MSE for 90% Cars and CUB differs from the runs matching PSNR and SSIM.
 - [reconstruction_validation.csv](reconstruction_validation.csv): all nine reconstruction
   evaluations with the v1.0.0 checkpoints, seed 1 and TorchMetrics 1.6.1 on CUDA.
