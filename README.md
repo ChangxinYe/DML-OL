@@ -17,6 +17,7 @@
   <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#pretrained-models">Pretrained models</a> &nbsp;·&nbsp;
+  <a href="#train-a-locator">Locator training</a> &nbsp;·&nbsp;
   <a href="#crnn-reconstruction">CRNN reconstruction</a> &nbsp;·&nbsp;
   <a href="results/reference/history/README.md">Experiment records</a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
@@ -196,7 +197,31 @@ python reproduce.py all --download --batch-size 96 --cars-split historical --his
 | [results/reference](results/reference/) | Manuscript results, reruns and [original records](results/reference/history/README.md) |
 | [tests](tests/) | Offline checks for inference components and archived data |
 
-Run offline checks with `python -m unittest discover -s tests -v`. Training for the retrieval baselines and joint locator models is not included yet.
+Run offline checks with `python -m unittest discover -s tests -v`.
+
+</details>
+
+## Train a locator
+
+[Train BBoxNN](train_locator.py) using class labels only. A fixed CRNN resamples the predicted region in the layer-3 feature map. The metric loss trains the locator, backbone and 512-dimensional embedding head through that crop. At evaluation time, the exported locator crops **images** for the separately trained retrieval model.
+
+```bash
+python train_locator.py cub margin --download
+python evaluate.py cub margin --protocol joint --download --locator results/runs/locators/cub/margin/RUN_ID/locator.pt
+```
+
+Replace `RUN_ID` with the timestamp printed by training. The first run uses torchvision's ImageNet-1K V1 ResNet50 weights (downloaded if not cached). The training flag `--download` fetches the released 1% Cars CRNN if missing. Evaluation downloads the retrieval baseline, not a replacement locator.
+
+<details>
+<summary><strong>Supported objectives, settings and outputs</strong></summary>
+
+Use `cub`, `cars` or `inshop` with `margin`, `proxynca`, `multisimilarity`, `arcface`, `contrastive`, `snr`, `softmax` or `quadruplet`. DGML and Contextual have separate training procedures not covered by this entry point. All ten methods remain available for pretrained evaluation.
+
+The defaults follow the [archived training records](results/reference/history/localization/cub/margin.txt): 150 epochs, Adam, learning rate 1e-5, weight decay 4e-4, batch size 112, two images per class draw and seed 1. The backbone uses fixed batch normalization statistics. Training uses CUB classes 1-100, Cars classes 1-98 or the In-Shop training partition.
+
+Each run writes `config.json`, `loss.csv` and the latest inference-only `locator.pt`. Use `--save-every 10` to keep additional snapshots. The final epoch is not necessarily the epoch selected in the original experiments. Neither the class sampling sequence nor retraining accuracy is guaranteed to match historical training exactly.
+
+For a short pipeline check, add `--epochs 1 --batch-size 8 --max-batches 2`. To evaluate released weights instead, omit `--locator`.
 
 </details>
 

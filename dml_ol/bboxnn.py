@@ -32,9 +32,11 @@ class AxisHead(nn.Module):
 
 
 class BBoxNN(nn.Module):
-    def __init__(self):
+    def __init__(self, backbone=None):
         super().__init__()
-        self.backbone1 = nn.Sequential(*list(resnet50(weights=None).children())[:7])
+        if backbone is None:
+            backbone = resnet50(weights=None)
+        self.backbone1 = nn.Sequential(*list(backbone.children())[:7])
         self.h_nn = AxisHead(True)
         self.w_nn = AxisHead(False)
 

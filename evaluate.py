@@ -10,7 +10,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from data_loaders.retrieval import Images, test_samples
-from dml_ol.bboxnn import crop_images
+from dml_ol.bboxnn import BBoxNN, crop_images
 from evaluation.checkpoints import load_model
 from evaluation.metrics import retrieval_metrics
 from paths import DATA, DATASETS, METHODS, REFERENCE, RUNS, WEIGHTS, model_path
@@ -49,6 +49,9 @@ def evaluate(args):
         raise ValueError("Historical split applies only to DGML on Cars")
     if args.max_samples < 0 or args.max_samples == 1:
         raise ValueError("Use 0 for full evaluation or at least two samples")
+    custom = getattr(args, "locator", None)
+    if custom and "joint" not in protocols:
+        raise ValueError("--locator replaces the joint locator; use --protocol joint or all")
     if dataset == "cars" and ("fixed" in protocols or method == "dgml"):
         print("Caution: DGML Cars used a historical class split. See results/reference.")
     device = torch.device(args.device)
@@ -56,7 +59,11 @@ def evaluate(args):
                            device, download=args.download)
     locators = {}
     for mode in dict.fromkeys(protocols + (["joint"] if asymmetric else [])):
-        if mode != "base":
+        if mode == "joint" and custom:
+            locator = BBoxNN()
+            locator.load_state_dict(torch.load(custom, map_location="cpu", weights_only=True))
+            locators[mode] = locator.eval().to(device)
+        elif mode != "base":
             name = method if mode == "joint" else "dgml"
             locators[mode] = load_model(args.checkpoint_root, model_path("localization", dataset, name),
                                         device, download=args.download)
@@ -102,6 +109,9 @@ def evaluate(args):
               "counts": {k: len(v) for k, v in labels.items()}, "smoke": bool(args.max_samples),
               "cars_split": args.cars_split if dataset == "cars" else None, "metrics": values}
     summary = ["SMOKE TEST ONLY" if args.max_samples else f"{dataset} / {method}"]
+    if custom:
+        record["locator"] = str(custom)
+        summary.append(f"Custom joint locator: {custom}")
     if asymmetric:
         summary.append("Historical protocol: base uses unmodified queries and cropped gallery.")
     if legacy:
@@ -137,6 +147,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", choices=DATASETS)
     parser.add_argument("method", choices=METHODS)
+    parser.add_argument("--locator", type=Path, help="Local BBoxNN state dict for the joint protocol")
     parser.add_argument("--protocol", choices=["all", "base", "joint", "fixed"], default="all")
     add_options(parser)
     evaluate(parser.parse_args())
