@@ -72,11 +72,120 @@ DML-OL/
 ├── assets/                  Paper figures and visual examples
 ├── tests/                   Offline tests for models, training and records
 ├── datasets/                Local datasets (ignored by Git)
+│   ├── cub200/
+│   │   └── CUB_200_2011/
+│   │       ├── images/
+│   │       ├── images.txt
+│   │       └── image_class_labels.txt
+│   ├── cars/
+│   │   ├── car_ims/
+│   │   └── cars_annos.mat
+│   └── Inshop_Clothes/
+│       ├── Img/
+│       │   └── img/
+│       └── Eval/
+│           └── list_eval_partition.txt
 ├── checkpoints/             Downloaded weights (ignored by Git)
+│   ├── baselines/           Retrieval models: 30 files
+│   │   ├── cub/
+│   │   │   ├── arcface.pt
+│   │   │   ├── contextual.pt
+│   │   │   ├── contrastive.pt
+│   │   │   ├── dgml.pt
+│   │   │   ├── margin.pt
+│   │   │   ├── multisimilarity.pt
+│   │   │   ├── proxynca.pt
+│   │   │   ├── quadruplet.pt
+│   │   │   ├── snr.pt
+│   │   │   └── softmax.pt
+│   │   ├── cars/
+│   │   │   ├── arcface.pt
+│   │   │   ├── contextual.pt
+│   │   │   ├── contrastive.pt
+│   │   │   ├── dgml.pt
+│   │   │   ├── margin.pt
+│   │   │   ├── multisimilarity.pt
+│   │   │   ├── proxynca.pt
+│   │   │   ├── quadruplet.pt
+│   │   │   ├── snr.pt
+│   │   │   └── softmax.pt
+│   │   └── inshop/
+│   │       ├── arcface.pt
+│   │       ├── contextual.pt
+│   │       ├── contrastive.pt
+│   │       ├── dgml.pt
+│   │       ├── margin.pt
+│   │       ├── multisimilarity.pt
+│   │       ├── proxynca.pt
+│   │       ├── quadruplet.pt
+│   │       ├── snr.pt
+│   │       └── softmax.pt
+│   ├── localization/        BBoxNN locators: 30 files
+│   │   ├── cub/
+│   │   │   ├── arcface.pt
+│   │   │   ├── contextual.pt
+│   │   │   ├── contrastive.pt
+│   │   │   ├── dgml.pt
+│   │   │   ├── margin.pt
+│   │   │   ├── multisimilarity.pt
+│   │   │   ├── proxynca.pt
+│   │   │   ├── quadruplet.pt
+│   │   │   ├── snr.pt
+│   │   │   └── softmax.pt
+│   │   ├── cars/
+│   │   │   ├── arcface.pt
+│   │   │   ├── contextual.pt
+│   │   │   ├── contrastive.pt
+│   │   │   ├── dgml.pt
+│   │   │   ├── margin.pt
+│   │   │   ├── multisimilarity.pt
+│   │   │   ├── proxynca.pt
+│   │   │   ├── quadruplet.pt
+│   │   │   ├── snr.pt
+│   │   │   └── softmax.pt
+│   │   └── inshop/
+│   │       ├── arcface.pt
+│   │       ├── contextual.pt
+│   │       ├── contrastive.pt
+│   │       ├── dgml.pt
+│   │       ├── margin.pt
+│   │       ├── multisimilarity.pt
+│   │       ├── proxynca.pt
+│   │       ├── quadruplet.pt
+│   │       ├── snr.pt
+│   │       └── softmax.pt
+│   ├── crnn/                Reconstruction models
+│   │   ├── cars_1pct.pt
+│   │   ├── cars_10pct.pt
+│   │   └── cars_30pct.pt
+│   ├── initialization/      Training only
+│   │   └── cub-dgml.pt
+│   └── projectors/          Contextual training only
+│       ├── cub.pt
+│       ├── cars.pt
+│       └── inshop.pt
 ├── results/
 │   ├── reference/           Paper results, reruns and checkpoint manifests
 │   │   └── history/         Archived experiment logs and plots
 │   └── runs/                Local training and evaluation outputs (ignored by Git)
+│       ├── cub/margin/RUN_ID/
+│       │   ├── metrics.json
+│       │   └── summary.txt
+│       ├── baselines/cub/margin/RUN_ID/
+│       │   ├── config.json
+│       │   ├── loss.csv
+│       │   └── baseline.pt
+│       ├── locators/cub/margin/RUN_ID/
+│       │   ├── config.json
+│       │   ├── loss.csv
+│       │   └── locator.pt
+│       ├── crnn/train/RUN_ID/
+│       │   ├── config.json
+│       │   ├── loss.csv
+│       │   └── epoch_1.pt
+│       └── crnn/eval/RUN_ID/
+│           ├── config.json
+│           └── metrics.json
 ├── paths.py                 Default paths, datasets and method names
 ├── train.py                 Train a standalone retrieval baseline
 ├── train_locator.py         Train a BBoxNN locator
@@ -85,6 +194,25 @@ DML-OL/
 ├── reproduce.py             Reproduce the retrieval tables
 └── reconstruct.py           Train and evaluate CRNN on crop reconstruction
 ```
+
+`datasets/`, `checkpoints/` and `results/runs/` are local directories excluded from Git. A fresh clone does not contain them. The dataset tree lists the required images and annotations; extract the datasets at those paths, preserving the capitalization shown above. Additional files from the dataset archives can remain in place.
+
+The checkpoint tree lists all **63 evaluation files and four training-only initializers**. You only need the weights used by your command: `python evaluate.py cub margin --download`, for example, creates the directories and downloads `baselines/cub/margin.pt`, `localization/cub/margin.pt` and `localization/cub/dgml.pt` under `checkpoints/`. See [download and verification commands](#download-and-verify-weights) for other selections.
+
+For manual downloads from [GitHub Releases](https://github.com/ChangxinYe/DML-OL/releases/tag/v1.0.0), rename each asset and place it at the corresponding local path. Release names join the path components with hyphens:
+
+| Release asset | Local path from the repository root |
+|:--|:--|
+| `baselines-cub-margin.pt` | `checkpoints/baselines/cub/margin.pt` |
+| `localization-cub-margin.pt` | `checkpoints/localization/cub/margin.pt` |
+| `localization-cub-dgml.pt` | `checkpoints/localization/cub/dgml.pt` |
+| `crnn-cars_1pct.pt` | `checkpoints/crnn/cars_1pct.pt` |
+| `initialization-cub-dgml.pt` | `checkpoints/initialization/cub-dgml.pt` |
+| `projectors-cub.pt` | `checkpoints/projectors/cub.pt` |
+
+The [evaluation manifest](results/reference/checkpoints.json) and [training manifest](results/reference/training_checkpoints.json) contain every relative checkpoint path and its checksum. Run the [verification script](#download-and-verify-weights) after placing files manually.
+
+The `results/runs/` branches show generated output examples. Training and evaluation create them automatically. `RUN_ID` is the timestamp printed by the command; replace `cub/margin` with the selected dataset and method. CRNN training writes one `epoch_N.pt` per epoch; baseline and locator training can save extra numbered snapshots with `--save-every`.
 
 ## Quick start
 
@@ -102,21 +230,13 @@ Run all offline checks with `python -m unittest discover -s tests -v`.
 
 Use the original dataset annotations for class-disjoint retrieval. Do not use the classification train/test flags.
 
-```text
-datasets/
-  cub200/CUB_200_2011/   images/, images.txt, image_class_labels.txt
-  cars/                  car_ims/, cars_annos.mat
-  Inshop_Clothes/        Img/img/, Eval/list_eval_partition.txt
-checkpoints/
-  baselines/cub/         margin.pt
-  localization/cub/      margin.pt, dgml.pt
-```
-
-Use the same checkpoint layout for `cars` and `inshop`. The [verification script](scripts/checkpoints.py) also accepts `--source` for a directory URL containing the release assets.
+See [Code Layout](#code-layout) for the complete local dataset and checkpoint paths. To keep datasets and weights outside the repository, pass their root directories explicitly:
 
 ```bash
 python evaluate.py cub margin --data-root /path/to/datasets --checkpoint-root /path/to/checkpoints --device cuda:0
 ```
+
+The [verification script](scripts/checkpoints.py) also accepts `--source` for a directory URL containing the release assets.
 
 ### Pretrained models
 
