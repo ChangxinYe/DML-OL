@@ -271,15 +271,65 @@ The runner scores normalized RGB channels separately and averages batch metrics.
 
 The ICME paper studied DGML and Contextual. The extended manuscript compares **10 baselines on three datasets**. Joint training improved Recall@1 in **25 of 30** comparisons. Transferring a DGML locator improved Recall@1 in **27 of 27** reported comparisons, covering nine other models per dataset.
 
-**Selected Recall@1 (%) from the extended manuscript.** Each row uses the same retrieval network for all three evaluations. Parentheses show the change from baseline in percentage points.
+The full retest with the released checkpoints reproduced the improvement or decline direction in **all 57 comparisons**, including the same **25/30** joint-training improvements and **27/27** DGML locator transfers.
 
-| Dataset | Retrieval model | Baseline | Joint training | Plug-and-play |
-|:--|:--|--:|--:|--:|
-| CUB-200-2011 | Contextual | 74.96 | **76.49** (+1.53) | 76.23 (+1.27) |
-| Cars196 | Contextual | 91.91 | **92.31** (+0.40) | 92.06 (+0.15) |
-| In-Shop | Margin | 89.78 | 90.64 (+0.86) | **90.65** (+0.87) |
+[**Reproduction records**](results/reference/) · [Gain table](results/reference/module_gains.csv) · [Complete retest metrics](results/reference/module_gains.json) · [Test setup](results/reference/acceptance.md#full-retrieval-retest)
 
-[All reported results](results/reference/retrieval.csv) · [Evaluation protocols](results/reference/README.md) · [Independent reruns](results/reference/validation.csv) · [Training logs](results/reference/history/README.md) · [Original plots](results/reference/history/plots/README.md)
+Each numeric cell below shows **paper / reproduced**. Recall@1 is in percent; gains are percentage points relative to the baseline in the same row. Each row uses the same retrieval network for baseline, joint and plug-and-play evaluation. The retest uses batch size 96 and the full test sets.
+
+### CUB-200-2011
+
+| Method | Baseline | Joint training | Joint gain | Plug-and-play | Transfer gain |
+|:--|--:|--:|--:|--:|--:|
+| DGML | 69.95 / 69.97 | 71.40 / 71.39 | +1.45 / +1.42 | - | - |
+| Contextual | 74.96 / 74.95 | 76.49 / 76.25 | +1.53 / +1.30 | 76.23 / 76.16 | +1.27 / +1.22 |
+| Margin | 65.16 / 65.18 | 66.61 / 66.56 | +1.45 / +1.38 | 66.23 / 66.22 | +1.07 / +1.05 |
+| ProxyNCA | 63.96 / 63.96 | 66.12 / 66.09 | +2.16 / +2.13 | 65.53 / 65.56 | +1.57 / +1.60 |
+| MultiSimilarity | 65.58 / 65.56 | 66.29 / 66.24 | +0.71 / +0.68 | 67.09 / 67.13 | +1.51 / +1.57 |
+| ArcFace | 64.58 / 64.60 | 65.85 / 65.82 | +1.27 / +1.22 | 65.41 / 65.41 | +0.83 / +0.81 |
+| Contrastive | 63.82 / 63.84 | 65.42 / 65.36 | +1.60 / +1.52 | 64.97 / 65.01 | +1.15 / +1.16 |
+| SNR | 65.10 / 65.06 | 65.07 / 65.04 | **-0.03 / -0.02** | 65.31 / 65.31 | +0.21 / +0.25 |
+| Softmax | 63.85 / 63.86 | 65.07 / 65.04 | +1.22 / +1.18 | 64.51 / 64.50 | +0.66 / +0.64 |
+| Quadruplet | 63.28 / 63.32 | 64.44 / 64.53 | +1.16 / +1.22 | 64.56 / 64.57 | +1.28 / +1.25 |
+
+### Cars196
+
+| Method | Baseline | Joint training | Joint gain | Plug-and-play | Transfer gain |
+|:--|--:|--:|--:|--:|--:|
+| DGML | 88.64 / 88.56 | 90.01 / 89.92 | +1.37 / +1.36 | - | - |
+| Contextual | 91.91 / 91.72 | 92.31 / 92.19 | +0.40 / +0.47 | 92.06 / 91.96 | +0.15 / +0.23 |
+| Margin | 81.50 / 81.39 | 82.01 / 81.91 | +0.51 / +0.52 | 83.06 / 82.98 | +1.56 / +1.59 |
+| ProxyNCA | 80.70 / 80.63 | 81.00 / 80.91 | +0.30 / +0.28 | 82.04 / 81.96 | +1.34 / +1.33 |
+| MultiSimilarity | 84.21 / 84.12 | 84.47 / 84.39 | +0.26 / +0.27 | 85.78 / 85.66 | +1.57 / +1.54 |
+| ArcFace | 78.90 / 78.81 | 78.09 / 78.03 | **-0.81 / -0.77** | 80.24 / 80.15 | +1.34 / +1.34 |
+| Contrastive | 77.96 / 77.86 | 78.37 / 78.27 | +0.41 / +0.41 | 79.64 / 79.56 | +1.68 / +1.70 |
+| SNR | 80.87 / 80.79 | 81.25 / 81.16 | +0.38 / +0.37 | 82.38 / 82.33 | +1.51 / +1.54 |
+| Softmax | 81.99 / 81.90 | 81.30 / 81.23 | **-0.69 / -0.66** | 83.70 / 83.61 | +1.71 / +1.71 |
+| Quadruplet | 77.59 / 77.52 | 76.80 / 76.78 | **-0.79 / -0.74** | 78.52 / 78.45 | +0.93 / +0.93 |
+
+### In-Shop
+
+| Method | Baseline | Joint training | Joint gain | Plug-and-play | Transfer gain |
+|:--|--:|--:|--:|--:|--:|
+| DGML | 87.06 / 87.06 | 89.89 / 89.90 | +2.83 / +2.84 | - | - |
+| Contextual | 89.92 / 89.92 | 89.23 / 89.24 | **-0.69 / -0.68** | 90.60 / 90.59 | +0.68 / +0.67 |
+| Margin | 89.78 / 89.79 | 90.64 / 90.63 | +0.86 / +0.84 | 90.65 / 90.65 | +0.87 / +0.87 |
+| ProxyNCA | 86.23 / 86.23 | 87.98 / 87.99 | +1.75 / +1.76 | 87.50 / 87.51 | +1.27 / +1.28 |
+| MultiSimilarity | 88.15 / 88.16 | 89.26 / 89.29 | +1.11 / +1.13 | 89.82 / 89.82 | +1.67 / +1.67 |
+| ArcFace | 88.31 / 88.31 | 89.63 / 89.63 | +1.32 / +1.32 | 89.65 / 89.66 | +1.34 / +1.35 |
+| Contrastive | 84.27 / 84.27 | 85.55 / 85.55 | +1.28 / +1.28 | 85.33 / 85.34 | +1.06 / +1.06 |
+| SNR | 89.07 / 89.08 | 90.09 / 90.10 | +1.02 / +1.02 | 90.13 / 90.13 | +1.06 / +1.06 |
+| Softmax | 81.34 / 81.35 | 83.67 / 83.70 | +2.33 / +2.34 | 83.88 / 83.89 | +2.54 / +2.53 |
+| Quadruplet | 88.84 / 88.84 | 89.25 / 89.26 | +0.41 / +0.42 | 89.50 / 89.53 | +0.66 / +0.69 |
+
+The Cars and In-Shop DGML rows above use the historical settings corresponding to the manuscript. The same released DGML weights also improve Recall@1 under standard evaluation:
+
+| Standard DGML evaluation | Baseline | With locator | Gain (pp) |
+|:--|--:|--:|--:|
+| Cars196 | 88.57 | 89.89 | +1.32 |
+| In-Shop | 88.86 | 89.90 | +1.04 |
+
+[All reported results](results/reference/retrieval.csv) · [Evaluation protocols](results/reference/README.md) · [Earlier validation](results/reference/validation.csv) · [Training logs](results/reference/history/README.md) · [Original plots](results/reference/history/plots/README.md)
 
 ### Retrieval examples
 
@@ -304,17 +354,6 @@ The released Contextual locators predict the **red** boxes. **Green** boxes show
 **In-Shop** · [Original 25-image grid](assets/localization-inshop.jpg)
 
 <p align="center"><img src="assets/localization-inshop-examples.jpg" width="820" alt="In-Shop: six predicted clothing regions at the original aspect ratios."></p>
-
-### CUB Margin rerun
-
-Recall@1 (%) on all 5,924 CUB test images, using the default batch size of 64:
-
-| Source | Baseline | Joint training | Plug-and-play |
-|:--|--:|--:|--:|
-| [Extended manuscript](results/reference/retrieval.csv) | 65.16 | 66.61 | 66.23 |
-| Example rerun | 65.16 | 66.56 | 66.19 |
-
-The summary compares your run with both the paper and the archived log. Small differences are possible; see the [evaluation notes](results/reference/README.md).
 
 ### CRNN reconstruction results
 
