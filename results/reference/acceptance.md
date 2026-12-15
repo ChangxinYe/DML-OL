@@ -52,6 +52,36 @@ installation and evaluation pipeline; it does not establish numerical equivalenc
 with the archived runtime. Neither run replaces the manuscript values or the
 [earlier validation snapshot](validation.csv).
 
+## Full retrieval retest
+
+The published checkpoints were tested again on 2026-12-14 at code commit
+`e2231be`, using the existing CUDA 12.6 environment, batch size 96 and two
+data-loading workers. All 87 standard protocol evaluations completed on the
+full test sets. Four additional evaluations cover the historical DGML Cars
+split and In-Shop gallery preprocessing.
+
+| Dataset | Same-method locator improves | DGML locator transfer improves |
+|---|---:|---:|
+| CUB | 9 / 10 | 9 / 9 |
+| Cars | 7 / 10 | 9 / 9 |
+| In-Shop | 9 / 10 | 9 / 9 |
+| Total | 25 / 30 | 27 / 27 |
+
+The gain or decline direction matches the manuscript in all 57 comparisons.
+The five same-method declines are CUB SNR, Cars ArcFace, Cars Quadruplet,
+Cars Softmax and In-Shop Contextual. The two additional historical DGML
+comparisons also retain positive gains and are excluded from the table above.
+
+The [gain table](module_gains.csv) records each baseline, cropped Recall@1 and
+gain in percentage points. The [complete evaluation records](module_gains.json)
+preserve all metrics, image counts, environment versions and local run paths.
+Use these commands with the released weights:
+
+```bash
+python reproduce.py all --download --data-root /path/to/datasets --batch-size 96 --workers 2
+python reproduce.py all --datasets cars inshop --methods dgml --download --data-root /path/to/datasets --batch-size 96 --workers 2 --cars-split historical --historical-gallery
+```
+
 ## Additional weight tracing
 
 The CUB Contextual locator in the training run `2024-12-23-07-26-26`, whose

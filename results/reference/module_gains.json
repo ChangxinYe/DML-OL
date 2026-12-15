@@ -1,0 +1,4896 @@
+{
+  "date_utc": "2026-12-14T12:22:48.925411+00:00",
+  "commit": "e2231be045757d26259b09c1692210f231efb65d",
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.6.0+cu126",
+    "torchvision": "0.21.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "batch_size": 96,
+  "workers": 2,
+  "max_samples": 0,
+  "records": [
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/arcface/20261214T121829.425566Z/metrics.json",
+      "dataset": "cars",
+      "method": "arcface",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 78.80949452711843,
+          "R@2": 86.26245234288525,
+          "R@4": 91.51395892264175,
+          "R@8": 94.7484934202435,
+          "mAP": 33.26063089273378
+        },
+        "joint": {
+          "R@1": 78.03468208092485,
+          "R@2": 85.75820932234657,
+          "R@4": 90.56696593284958,
+          "R@8": 94.40413233304636,
+          "mAP": 30.99300669298417
+        },
+        "fixed": {
+          "R@1": 80.1500430451359,
+          "R@2": 87.0249661788218,
+          "R@4": 91.56315336366991,
+          "R@8": 94.78538925101464,
+          "mAP": 33.74721295806318
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 78.80949452711843,
+          "paper": 78.9,
+          "log": 78.907883,
+          "delta_paper": -0.09050547288157418,
+          "delta_log": -0.09838847288156671
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 86.26245234288525,
+          "paper": 86.28,
+          "log": 86.28705,
+          "delta_paper": -0.01754765711474704,
+          "delta_log": -0.02459765711473949
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 91.51395892264175,
+          "paper": 91.52,
+          "log": 91.526258,
+          "delta_paper": -0.0060410773582475485,
+          "delta_log": -0.012299077358250088
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 94.7484934202435,
+          "paper": 94.76,
+          "log": 94.760792,
+          "delta_paper": -0.011506579756499491,
+          "delta_log": -0.012298579756489403
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.26063089273378,
+          "paper": 33.26,
+          "log": 33.263935,
+          "delta_paper": 0.000630892733781252,
+          "delta_log": -0.0033041072662172155
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 78.03468208092485,
+          "paper": 78.09,
+          "log": 78.096175,
+          "delta_paper": -0.05531791907515071,
+          "delta_log": -0.061492919075149644
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 85.75820932234657,
+          "paper": 85.75,
+          "log": 85.758209,
+          "delta_paper": 0.008209322346573344,
+          "delta_log": 3.2234657965091174e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 90.56696593284958,
+          "paper": 90.59,
+          "log": 90.591563,
+          "delta_paper": -0.023034067150419446,
+          "delta_log": -0.024597067150409657
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 94.40413233304636,
+          "paper": 94.44,
+          "log": 94.441028,
+          "delta_paper": -0.03586766695363508,
+          "delta_log": -0.036895666953640216
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 30.99300669298417,
+          "paper": 30.99,
+          "log": 30.997502,
+          "delta_paper": 0.0030066929841723322,
+          "delta_log": -0.004495307015830008
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 80.1500430451359,
+          "paper": 80.24,
+          "log": 80.248432,
+          "delta_paper": -0.08995695486409261,
+          "delta_log": -0.09838895486409172
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 87.0249661788218,
+          "paper": 87.07,
+          "log": 87.074161,
+          "delta_paper": -0.04503382117819399,
+          "delta_log": -0.049194821178204506
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 91.56315336366991,
+          "paper": 91.57,
+          "log": 91.575452,
+          "delta_paper": -0.006846636330081424,
+          "delta_log": -0.012298636330086765
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 94.78538925101464,
+          "paper": 94.79,
+          "log": 94.797688,
+          "delta_paper": -0.00461074898537106,
+          "delta_log": -0.012298748985358543
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 33.74721295806318,
+          "paper": 33.74,
+          "log": 33.746892,
+          "delta_paper": 0.007212958063178121,
+          "delta_log": 0.0003209580631775566
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/contextual/20261214T121510.322425Z/metrics.json",
+      "dataset": "cars",
+      "method": "contextual",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 91.72303529701144,
+          "R@2": 95.5847989177223,
+          "R@4": 97.36809740499324,
+          "R@8": 98.53646537941212,
+          "mAP": 43.98192777623111
+        },
+        "joint": {
+          "R@1": 92.190382486779,
+          "R@2": 95.57250030746526,
+          "R@4": 97.46648628704956,
+          "R@8": 98.47497232812692,
+          "mAP": 42.46428117528054
+        },
+        "fixed": {
+          "R@1": 91.95670889189522,
+          "R@2": 95.33882671258148,
+          "R@4": 97.39269462550732,
+          "R@8": 98.59795843069733,
+          "mAP": 44.07881118761278
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 91.72303529701144,
+          "paper": 91.91,
+          "log": 91.919813,
+          "delta_paper": -0.18696470298856127,
+          "delta_log": -0.19677770298856956
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 95.5847989177223,
+          "paper": 95.65,
+          "log": 95.658591,
+          "delta_paper": -0.06520108227771004,
+          "delta_log": -0.07379208227770562
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 97.36809740499324,
+          "paper": 97.42,
+          "log": 97.42959,
+          "delta_paper": -0.05190259500676575,
+          "delta_log": -0.061492595006768624
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 98.53646537941212,
+          "paper": 98.56,
+          "log": 98.561063,
+          "delta_paper": -0.02353462058788125,
+          "delta_log": -0.024597620587883284
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 43.98192777623111,
+          "paper": 43.98,
+          "log": 43.980685,
+          "delta_paper": 0.0019277762311133984,
+          "delta_log": 0.0012427762311091328
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 92.190382486779,
+          "paper": 92.31,
+          "log": 92.313369,
+          "delta_paper": -0.11961751322100156,
+          "delta_log": -0.12298651322099374
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 95.57250030746526,
+          "paper": 95.64,
+          "log": 95.646292,
+          "delta_paper": -0.06749969253473864,
+          "delta_log": -0.0737916925347406
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 97.46648628704956,
+          "paper": 97.5,
+          "log": 97.503382,
+          "delta_paper": -0.03351371295043748,
+          "delta_log": -0.036895712950439474
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 98.47497232812692,
+          "paper": 98.48,
+          "log": 98.487271,
+          "delta_paper": -0.005027671873079953,
+          "delta_log": -0.012298671873082867
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 42.46428117528054,
+          "paper": 42.47,
+          "log": 42.47618,
+          "delta_paper": -0.005718824719458837,
+          "delta_log": -0.011898824719459355
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 91.95670889189522,
+          "paper": 92.06,
+          "log": 92.067396,
+          "delta_paper": -0.10329110810478426,
+          "delta_log": -0.11068710810478422
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 95.33882671258148,
+          "paper": 95.4,
+          "log": 95.40032,
+          "delta_paper": -0.061173287418526456,
+          "delta_log": -0.06149328741851434
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 97.39269462550732,
+          "paper": 97.4,
+          "log": 97.404993,
+          "delta_paper": -0.007305374492688088,
+          "delta_log": -0.012298374492687003
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 98.59795843069733,
+          "paper": 98.61,
+          "log": 98.610257,
+          "delta_paper": -0.012041569302667199,
+          "delta_log": -0.012298569302672036
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 44.07881118761278,
+          "paper": 44.07,
+          "log": 44.078174,
+          "delta_paper": 0.008811187612778326,
+          "delta_log": 0.0006371876127815312
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/contrastive/20261214T121914.879514Z/metrics.json",
+      "dataset": "cars",
+      "method": "contrastive",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 77.86250153732628,
+          "R@2": 86.10257040954372,
+          "R@4": 91.51395892264175,
+          "R@8": 94.93297257409913,
+          "mAP": 31.444551530996822
+        },
+        "joint": {
+          "R@1": 78.26835567580864,
+          "R@2": 85.93038986594514,
+          "R@4": 91.09580617390235,
+          "R@8": 94.80998647152872,
+          "mAP": 29.552809987732616
+        },
+        "fixed": {
+          "R@1": 79.55970975279793,
+          "R@2": 87.16025089164924,
+          "R@4": 91.55085475341286,
+          "R@8": 94.98216701512729,
+          "mAP": 31.855135499998557
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 77.86250153732628,
+          "paper": 77.96,
+          "log": 77.96089,
+          "delta_paper": -0.09749846267371254,
+          "delta_log": -0.09838846267372503
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 86.10257040954372,
+          "paper": 86.12,
+          "log": 86.127168,
+          "delta_paper": -0.017429590456288224,
+          "delta_log": -0.024597590456281182
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 91.51395892264175,
+          "paper": 91.52,
+          "log": 91.526258,
+          "delta_paper": -0.0060410773582475485,
+          "delta_log": -0.012299077358250088
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 94.93297257409913,
+          "paper": 94.94,
+          "log": 94.945271,
+          "delta_paper": -0.007027425900872686,
+          "delta_log": -0.012298425900880261
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 31.444551530996822,
+          "paper": 31.44,
+          "log": 31.447512,
+          "delta_paper": 0.004551530996820929,
+          "delta_log": -0.0029604690031774794
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 78.26835567580864,
+          "paper": 78.37,
+          "log": 78.379043,
+          "delta_paper": -0.10164432419136915,
+          "delta_log": -0.1106873241913604
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 85.93038986594514,
+          "paper": 85.96,
+          "log": 85.967286,
+          "delta_paper": -0.029610134054848913,
+          "delta_log": -0.03689613405485659
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 91.09580617390235,
+          "paper": 94.25,
+          "log": 91.095806,
+          "delta_paper": -3.1541938260976536,
+          "delta_log": 1.7390235029779433e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 94.80998647152872,
+          "paper": 94.8,
+          "log": 94.809986,
+          "delta_paper": 0.009986471528719676,
+          "delta_log": 4.715287218459707e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 29.552809987732616,
+          "paper": 31.8,
+          "log": 29.555272,
+          "delta_paper": -2.247190012267385,
+          "delta_log": -0.0024620122673830735
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 79.55970975279793,
+          "paper": 79.64,
+          "log": 79.6458,
+          "delta_paper": -0.0802902472020719,
+          "delta_log": -0.08609024720206548
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 87.16025089164924,
+          "paper": 87.18,
+          "log": 87.184848,
+          "delta_paper": -0.01974910835076571,
+          "delta_log": -0.024597108350761232
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 91.55085475341286,
+          "paper": 91.6,
+          "log": 91.600049,
+          "delta_paper": -0.04914524658713049,
+          "delta_log": -0.04919424658713467
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 94.98216701512729,
+          "paper": 94.98,
+          "log": 94.982167,
+          "delta_paper": 0.002167015127284344,
+          "delta_log": 1.512728431407595e-08
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 31.855135499998557,
+          "paper": 31.85,
+          "log": 31.859256,
+          "delta_paper": 0.005135499998555559,
+          "delta_log": -0.004120500001441485
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/dgml/20261214T121421.558262Z/metrics.json",
+      "dataset": "cars",
+      "method": "dgml",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 88.57459107120896,
+          "R@2": 93.0020907637437,
+          "R@4": 96.03984749723281,
+          "R@8": 97.51568072807773,
+          "mAP": 31.418061458731678
+        },
+        "joint": {
+          "R@1": 89.89054236871233,
+          "R@2": 93.8137990407084,
+          "R@4": 96.23662526134547,
+          "R@8": 97.78625015373262,
+          "mAP": 32.70683452778381
+        }
+      }
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/margin/20261214T121604.866489Z/metrics.json",
+      "dataset": "cars",
+      "method": "margin",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 81.39220268109703,
+          "R@2": 87.92276472758579,
+          "R@4": 92.44865330217685,
+          "R@8": 95.54790308695118,
+          "mAP": 33.386605557971976
+        },
+        "joint": {
+          "R@1": 81.90874431189276,
+          "R@2": 88.50079940966671,
+          "R@4": 92.53474357397614,
+          "R@8": 95.3757225433526,
+          "mAP": 31.755407181133307
+        },
+        "fixed": {
+          "R@1": 82.97872340425532,
+          "R@2": 89.25101463534621,
+          "R@4": 93.3341532406838,
+          "R@8": 95.9783544459476,
+          "mAP": 34.317931406407936
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 81.39220268109703,
+          "paper": 81.5,
+          "log": 81.50289,
+          "delta_paper": -0.10779731890296773,
+          "delta_log": -0.11068731890296135
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 87.92276472758579,
+          "paper": 87.95,
+          "log": 87.947362,
+          "delta_paper": -0.027235272414216638,
+          "delta_log": -0.024597272414212057
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 92.44865330217685,
+          "paper": 92.47,
+          "log": 92.473251,
+          "delta_paper": -0.02134669782314802,
+          "delta_log": -0.024597697823153908
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 95.54790308695118,
+          "paper": 95.54,
+          "log": 95.547903,
+          "delta_paper": 0.007903086951174032,
+          "delta_log": 8.695117514889716e-08
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.386605557971976,
+          "paper": 33.39,
+          "log": 33.389866,
+          "delta_paper": -0.0033944420280249687,
+          "delta_log": -0.0032604420280222257
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 81.90874431189276,
+          "paper": 82.01,
+          "log": 82.007133,
+          "delta_paper": -0.10125568810724417,
+          "delta_log": -0.09838868810723511
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 88.50079940966671,
+          "paper": 88.5,
+          "log": 88.500799,
+          "delta_paper": 0.0007994096667118811,
+          "delta_log": 4.096667112207797e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 92.53474357397614,
+          "paper": 92.57,
+          "log": 92.571639,
+          "delta_paper": -0.035256426023849485,
+          "delta_log": -0.03689542602386098
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 95.3757225433526,
+          "paper": 95.38,
+          "log": 95.388021,
+          "delta_paper": -0.004277456647400868,
+          "delta_log": -0.012298456647400258
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 31.755407181133307,
+          "paper": 31.76,
+          "log": 31.758102,
+          "delta_paper": -0.004592818866694159,
+          "delta_log": -0.002694818866693538
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 82.97872340425532,
+          "paper": 83.06,
+          "log": 83.064814,
+          "delta_paper": -0.08127659574468282,
+          "delta_log": -0.08609059574467892
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 89.25101463534621,
+          "paper": 89.36,
+          "log": 89.361702,
+          "delta_paper": -0.10898536465379038,
+          "delta_log": -0.11068736465378493
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 93.3341532406838,
+          "paper": 93.42,
+          "log": 93.420244,
+          "delta_paper": -0.08584675931619756,
+          "delta_log": -0.08609075931619259
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 95.9783544459476,
+          "paper": 95.96,
+          "log": 95.966056,
+          "delta_paper": 0.018354445947608156,
+          "delta_log": 0.012298445947607206
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 34.317931406407936,
+          "paper": 34.31,
+          "log": 34.316345,
+          "delta_paper": 0.007931406407934105,
+          "delta_log": 0.0015864064079380569
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/multisimilarity/20261214T121744.312432Z/metrics.json",
+      "dataset": "cars",
+      "method": "multisimilarity",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 84.12249415816012,
+          "R@2": 90.05042430205387,
+          "R@4": 94.02287541507809,
+          "R@8": 96.48259746648628,
+          "mAP": 33.2978594949685
+        },
+        "joint": {
+          "R@1": 84.39306358381504,
+          "R@2": 90.64075759439183,
+          "R@4": 94.21965317919076,
+          "R@8": 96.63018078957077,
+          "mAP": 31.801287559928703
+        },
+        "fixed": {
+          "R@1": 85.65982044029025,
+          "R@2": 91.45246587135654,
+          "R@4": 94.87147952281393,
+          "R@8": 97.04833353831017,
+          "mAP": 34.68418438017346
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 84.12249415816012,
+          "paper": 84.21,
+          "log": 84.208584,
+          "delta_paper": -0.08750584183987087,
+          "delta_log": -0.086089841839879
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 90.05042430205387,
+          "paper": 90.08,
+          "log": 90.075022,
+          "delta_paper": -0.0295756979461288,
+          "delta_log": -0.024597697946134645
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 94.02287541507809,
+          "paper": 94.05,
+          "log": 94.047473,
+          "delta_paper": -0.027124584921907058,
+          "delta_log": -0.024597584921906446
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 96.48259746648628,
+          "paper": 96.49,
+          "log": 96.494896,
+          "delta_paper": -0.007402533513712228,
+          "delta_log": -0.01229853351371446
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.2978594949685,
+          "paper": 33.3,
+          "log": 33.301098,
+          "delta_paper": -0.0021405050314982077,
+          "delta_log": -0.0032385050315042463
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 84.39306358381504,
+          "paper": 84.47,
+          "log": 84.466855,
+          "delta_paper": -0.07693641618496372,
+          "delta_log": -0.07379141618496021
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 90.64075759439183,
+          "paper": 90.67,
+          "log": 90.665355,
+          "delta_paper": -0.029242405608172817,
+          "delta_log": -0.02459740560817636
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 94.21965317919076,
+          "paper": 94.26,
+          "log": 94.256549,
+          "delta_paper": -0.040346820809247674,
+          "delta_log": -0.03689582080924936
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 96.63018078957077,
+          "paper": 96.6,
+          "log": 96.605584,
+          "delta_paper": 0.030180789570778188,
+          "delta_log": 0.024596789570779265
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 31.801287559928703,
+          "paper": 31.8,
+          "log": 31.802575,
+          "delta_paper": 0.0012875599287021089,
+          "delta_log": -0.0012874400712981071
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 85.65982044029025,
+          "paper": 85.78,
+          "log": 85.782807,
+          "delta_paper": -0.12017955970975436,
+          "delta_log": -0.12298655970975858
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 91.45246587135654,
+          "paper": 91.53,
+          "log": 91.538556,
+          "delta_paper": -0.07753412864346387,
+          "delta_log": -0.08609012864346255
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 94.87147952281393,
+          "paper": 94.94,
+          "log": 94.945271,
+          "delta_paper": -0.06852047718606968,
+          "delta_log": -0.07379147718607726
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 97.04833353831017,
+          "paper": 97.04,
+          "log": 97.048334,
+          "delta_paper": 0.008333538310168365,
+          "delta_log": -4.616898223730459e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 34.68418438017346,
+          "paper": 34.68,
+          "log": 34.685914,
+          "delta_paper": 0.004184380173462898,
+          "delta_log": -0.00172961982653419
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/proxynca/20261214T121658.209751Z/metrics.json",
+      "dataset": "cars",
+      "method": "proxynca",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 80.6296888451605,
+          "R@2": 87.63989669167384,
+          "R@4": 92.09199360472266,
+          "R@8": 95.08055589718361,
+          "mAP": 33.50206191447986
+        },
+        "joint": {
+          "R@1": 80.91255688107243,
+          "R@2": 87.59070225064568,
+          "R@4": 91.89521584061,
+          "R@8": 94.96986840487025,
+          "mAP": 32.05393527416473
+        },
+        "fixed": {
+          "R@1": 81.95793875292092,
+          "R@2": 88.21793137375477,
+          "R@4": 92.59623662526134,
+          "R@8": 95.67088918952159,
+          "mAP": 33.97653406359234
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 80.6296888451605,
+          "paper": 80.7,
+          "log": 80.703481,
+          "delta_paper": -0.07031115483950146,
+          "delta_log": -0.07379215483949508
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 87.63989669167384,
+          "paper": 87.66,
+          "log": 87.664494,
+          "delta_paper": -0.020103308326156366,
+          "delta_log": -0.02459730832616458
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 92.09199360472266,
+          "paper": 92.09,
+          "log": 92.091994,
+          "delta_paper": 0.001993604722656528,
+          "delta_log": -3.952773397486453e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 95.08055589718361,
+          "paper": 95.08,
+          "log": 95.080556,
+          "delta_paper": 0.0005558971836165938,
+          "delta_log": -1.0281638651576941e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.50206191447986,
+          "paper": 33.5,
+          "log": 33.504922,
+          "delta_paper": 0.0020619144798601496,
+          "delta_log": -0.0028600855201403874
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 80.91255688107243,
+          "paper": 81.0,
+          "log": 80.998647,
+          "delta_paper": -0.08744311892756684,
+          "delta_log": -0.08609011892757223
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 87.59070225064568,
+          "paper": 87.58,
+          "log": 87.578404,
+          "delta_paper": 0.010702250645678646,
+          "delta_log": 0.012298250645670805
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 91.89521584061,
+          "paper": 91.93,
+          "log": 91.932112,
+          "delta_paper": -0.03478415939000001,
+          "delta_log": -0.0368961593899968
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 94.96986840487025,
+          "paper": 94.96,
+          "log": 94.969868,
+          "delta_paper": 0.00986840487026086,
+          "delta_log": 4.0487024932645e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 32.05393527416473,
+          "paper": 32.05,
+          "log": 32.052573,
+          "delta_paper": 0.00393527416473205,
+          "delta_log": 0.0013622741647267844
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 81.95793875292092,
+          "paper": 82.04,
+          "log": 82.044029,
+          "delta_paper": -0.08206124707908202,
+          "delta_log": -0.08609024707907054
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 88.21793137375477,
+          "paper": 88.25,
+          "log": 88.254827,
+          "delta_paper": -0.0320686262452341,
+          "delta_log": -0.03689562624524001
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 92.59623662526134,
+          "paper": 92.6,
+          "log": 92.608535,
+          "delta_paper": -0.0037633747386536243,
+          "delta_log": -0.012298374738662687
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 95.67088918952159,
+          "paper": 95.65,
+          "log": 95.658591,
+          "delta_paper": 0.020889189521582807,
+          "delta_log": 0.012298189521587233
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 33.97653406359234,
+          "paper": 33.97,
+          "log": 33.976095,
+          "delta_paper": 0.006534063592340544,
+          "delta_log": 0.0004390635923385844
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/quadruplet/20261214T122138.199190Z/metrics.json",
+      "dataset": "cars",
+      "method": "quadruplet",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 77.51814045012914,
+          "R@2": 85.00799409666708,
+          "R@4": 90.87443118927561,
+          "R@8": 94.33034067150412,
+          "mAP": 32.76831824288951
+        },
+        "joint": {
+          "R@1": 76.78022383470667,
+          "R@2": 84.52834829664248,
+          "R@4": 90.33329233796582,
+          "R@8": 93.89988931250768,
+          "mAP": 30.211900441999322
+        },
+        "fixed": {
+          "R@1": 78.45283482966425,
+          "R@2": 86.48382732751199,
+          "R@4": 91.37867420981429,
+          "R@8": 94.69929897921534,
+          "mAP": 33.08667305019887
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 77.51814045012914,
+          "paper": 77.59,
+          "log": 77.591932,
+          "delta_paper": -0.07185954987086518,
+          "delta_log": -0.07379154987086167
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 85.00799409666708,
+          "paper": 85.04,
+          "log": 85.04489,
+          "delta_paper": -0.032005903332930075,
+          "delta_log": -0.03689590333291903
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 90.87443118927561,
+          "paper": 90.89,
+          "log": 90.899028,
+          "delta_paper": -0.015568810724388982,
+          "delta_log": -0.024596810724389684
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 94.33034067150412,
+          "paper": 94.33,
+          "log": 94.330341,
+          "delta_paper": 0.0003406715041194275,
+          "delta_log": -3.2849588649241923e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 32.76831824288951,
+          "paper": 32.77,
+          "log": 32.7713,
+          "delta_paper": -0.0016817571104965623,
+          "delta_log": -0.00298175711048998
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 76.78022383470667,
+          "paper": 76.8,
+          "log": 76.804821,
+          "delta_paper": -0.01977616529332238,
+          "delta_log": -0.024597165293329226
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 84.52834829664248,
+          "paper": 84.62,
+          "log": 84.626737,
+          "delta_paper": -0.09165170335752748,
+          "delta_log": -0.09838870335752858
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 90.33329233796582,
+          "paper": 90.33,
+          "log": 90.333292,
+          "delta_paper": 0.0032923379658171825,
+          "delta_log": 3.3796581533351855e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 93.89988931250768,
+          "paper": 93.96,
+          "log": 93.961382,
+          "delta_paper": -0.060110687492311854,
+          "delta_log": -0.06149268749231851
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 30.211900441999322,
+          "paper": 30.21,
+          "log": 30.219219,
+          "delta_paper": 0.0019004419993216004,
+          "delta_log": -0.007318558000676489
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 78.45283482966425,
+          "paper": 78.52,
+          "log": 78.526626,
+          "delta_paper": -0.06716517033574121,
+          "delta_log": -0.07379117033573834
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 86.48382732751199,
+          "paper": 86.48,
+          "log": 86.483827,
+          "delta_paper": 0.0038273275119848904,
+          "delta_log": 3.275119837553575e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 91.37867420981429,
+          "paper": 91.41,
+          "log": 91.41557,
+          "delta_paper": -0.03132579018570425,
+          "delta_log": -0.0368957901857101
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 94.69929897921534,
+          "paper": 94.74,
+          "log": 94.748493,
+          "delta_paper": -0.04070102078465254,
+          "delta_log": -0.04919402078465396
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 33.08667305019887,
+          "paper": 33.09,
+          "log": 33.090241,
+          "delta_paper": -0.003326949801135015,
+          "delta_log": -0.00356794980113051
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/snr/20261214T122001.473139Z/metrics.json",
+      "dataset": "cars",
+      "method": "snr",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 80.78957077850202,
+          "R@2": 87.59070225064568,
+          "R@4": 91.79682695855368,
+          "R@8": 94.84688230229985,
+          "mAP": 32.875229555542155
+        },
+        "joint": {
+          "R@1": 81.15852908621326,
+          "R@2": 87.65219530193089,
+          "R@4": 92.06739638420858,
+          "R@8": 94.90837535358504,
+          "mAP": 31.30568566613789
+        },
+        "fixed": {
+          "R@1": 82.32689706063215,
+          "R@2": 88.86975771737794,
+          "R@4": 93.03898659451482,
+          "R@8": 95.89226417414832,
+          "mAP": 33.86169764817003
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 80.78957077850202,
+          "paper": 80.87,
+          "log": 80.875661,
+          "delta_paper": -0.0804292214979796,
+          "delta_log": -0.08609022149796886
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 87.59070225064568,
+          "paper": 87.62,
+          "log": 87.627598,
+          "delta_paper": -0.029297749354327607,
+          "delta_log": -0.036895749354329155
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 91.79682695855368,
+          "paper": 91.8,
+          "log": 91.809126,
+          "delta_paper": -0.0031730414463169154,
+          "delta_log": -0.012299041446325987
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 94.84688230229985,
+          "paper": 94.83,
+          "log": 94.834584,
+          "delta_paper": 0.016882302299848106,
+          "delta_log": 0.012298302299839747
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 32.875229555542155,
+          "paper": 32.87,
+          "log": 32.877765,
+          "delta_paper": 0.005229555542157982,
+          "delta_log": -0.0025354444578411517
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 81.15852908621326,
+          "paper": 81.25,
+          "log": 81.256918,
+          "delta_paper": -0.09147091378673622,
+          "delta_log": -0.09838891378673509
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 87.65219530193089,
+          "paper": 87.7,
+          "log": 87.70139,
+          "delta_paper": -0.04780469806911469,
+          "delta_log": -0.04919469806911536
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 92.06739638420858,
+          "paper": 92.1,
+          "log": 92.104292,
+          "delta_paper": -0.03260361579141602,
+          "delta_log": -0.03689561579142264
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 94.90837535358504,
+          "paper": 94.92,
+          "log": 94.920674,
+          "delta_paper": -0.011624646414958306,
+          "delta_log": -0.012298646414961922
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 31.30568566613789,
+          "paper": 31.3,
+          "log": 31.309306,
+          "delta_paper": 0.005685666137889456,
+          "delta_log": -0.0036203338621092485
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 82.32689706063215,
+          "paper": 82.38,
+          "log": 82.38839,
+          "delta_paper": -0.0531029393678466,
+          "delta_log": -0.06149293936785227
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 88.86975771737794,
+          "paper": 88.89,
+          "log": 88.894355,
+          "delta_paper": -0.020242282622064067,
+          "delta_log": -0.02459728262206795
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 93.03898659451482,
+          "paper": 93.03,
+          "log": 93.038987,
+          "delta_paper": 0.00898659451482331,
+          "delta_log": -4.054851814316862e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 95.89226417414832,
+          "paper": 95.9,
+          "log": 95.904563,
+          "delta_paper": -0.007735825851682421,
+          "delta_log": -0.012298825851672746
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 33.86169764817003,
+          "paper": 33.86,
+          "log": 33.86332,
+          "delta_paper": 0.0016976481700297086,
+          "delta_log": -0.0016223518299725015
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cars/softmax/20261214T122049.596430Z/metrics.json",
+      "dataset": "cars",
+      "method": "softmax",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 8131
+      },
+      "smoke": false,
+      "cars_split": "standard",
+      "metrics": {
+        "base": {
+          "R@1": 81.89644570163571,
+          "R@2": 89.30020907637437,
+          "R@4": 93.46943795351126,
+          "R@8": 96.26122248185955,
+          "mAP": 33.795137444100774
+        },
+        "joint": {
+          "R@1": 81.23232074775551,
+          "R@2": 88.19333415324068,
+          "R@4": 92.90370188168737,
+          "R@8": 96.0644447177469,
+          "mAP": 29.97690200101932
+        },
+        "fixed": {
+          "R@1": 83.60595252736441,
+          "R@2": 90.0012298610257,
+          "R@4": 94.15816012790555,
+          "R@8": 96.7531668921412,
+          "mAP": 34.586099885718404
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 81.89644570163571,
+          "paper": 81.99,
+          "log": 81.994835,
+          "delta_paper": -0.09355429836428186,
+          "delta_log": -0.09838929836428179
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 89.30020907637437,
+          "paper": 89.32,
+          "log": 89.324806,
+          "delta_paper": -0.01979092362562085,
+          "delta_log": -0.024596923625622935
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 93.46943795351126,
+          "paper": 93.49,
+          "log": 93.494035,
+          "delta_paper": -0.02056204648873461,
+          "delta_log": -0.024597046488736396
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 96.26122248185955,
+          "paper": 96.28,
+          "log": 96.28582,
+          "delta_paper": -0.018777518140453253,
+          "delta_log": -0.02459751814045319
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.795137444100774,
+          "paper": 33.79,
+          "log": 33.798217,
+          "delta_paper": 0.0051374441007752125,
+          "delta_log": -0.0030795558992267047
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 81.23232074775551,
+          "paper": 81.3,
+          "log": 81.306112,
+          "delta_paper": -0.06767925224448845,
+          "delta_log": -0.07379125224449012
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 88.19333415324068,
+          "paper": 88.16,
+          "log": 88.168737,
+          "delta_paper": 0.03333415324068767,
+          "delta_log": 0.024597153240691227
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 92.90370188168737,
+          "paper": 92.91,
+          "log": 92.916,
+          "delta_paper": -0.006298118312628276,
+          "delta_log": -0.012298118312628503
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 96.0644447177469,
+          "paper": 96.08,
+          "log": 96.089042,
+          "delta_paper": -0.015555282253103542,
+          "delta_log": -0.02459728225311153
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 29.97690200101932,
+          "paper": 29.97,
+          "log": 29.978639,
+          "delta_paper": 0.0069020010193199255,
+          "delta_log": -0.0017369989806823583
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 83.60595252736441,
+          "paper": 83.7,
+          "log": 83.704341,
+          "delta_paper": -0.09404747263559443,
+          "delta_log": -0.09838847263559103
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 90.0012298610257,
+          "paper": 90.03,
+          "log": 90.038126,
+          "delta_paper": -0.028770138974294923,
+          "delta_log": -0.03689613897429922
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 94.15816012790555,
+          "paper": 94.18,
+          "log": 94.182757,
+          "delta_paper": -0.02183987209446059,
+          "delta_log": -0.02459687209444894
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 96.7531668921412,
+          "paper": 96.76,
+          "log": 96.765466,
+          "delta_paper": -0.0068331078588101946,
+          "delta_log": -0.012299107858808611
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 34.586099885718404,
+          "paper": 34.58,
+          "log": 34.588645,
+          "delta_paper": 0.0060998857184060284,
+          "delta_log": -0.0025451142815953176
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/arcface/20261214T121545.087510Z/metrics.json",
+      "dataset": "cub",
+      "method": "arcface",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 64.60162052667117,
+          "R@2": 75.70898041863606,
+          "R@4": 84.33490884537474,
+          "R@8": 90.19243754220122,
+          "mAP": 34.919562458911514
+        },
+        "joint": {
+          "R@1": 65.81701553004727,
+          "R@2": 76.29979743416611,
+          "R@4": 84.75692099932478,
+          "R@8": 89.9392302498312,
+          "mAP": 34.017482856735036
+        },
+        "fixed": {
+          "R@1": 65.41188386225524,
+          "R@2": 76.80621201890614,
+          "R@4": 84.82444294395678,
+          "R@8": 90.39500337609724,
+          "mAP": 35.77282195313407
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 64.60162052667117,
+          "paper": 64.58,
+          "log": 64.58474,
+          "delta_paper": 0.021620526671171092,
+          "delta_log": 0.016880526671172902
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 75.70898041863606,
+          "paper": 75.74,
+          "log": 75.742741,
+          "delta_paper": -0.031019581363935345,
+          "delta_log": -0.03376058136393567
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 84.33490884537474,
+          "paper": 84.16,
+          "log": 84.334909,
+          "delta_paper": 0.17490884537474471,
+          "delta_log": -1.5462525482234923e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 90.19243754220122,
+          "paper": 90.19,
+          "log": 90.192438,
+          "delta_paper": 0.0024375422012212766,
+          "delta_log": -4.5779877666518587e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 34.919562458911514,
+          "paper": 34.91,
+          "log": 34.919678,
+          "delta_paper": 0.009562458911517524,
+          "delta_log": -0.00011554108848343958
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 65.81701553004727,
+          "paper": 65.85,
+          "log": 65.850777,
+          "delta_paper": -0.03298446995272286,
+          "delta_log": -0.03376146995272222
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 76.29979743416611,
+          "paper": 76.36,
+          "log": 76.367319,
+          "delta_paper": -0.060202565833890276,
+          "delta_log": -0.06752156583388569
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 84.75692099932478,
+          "paper": 84.75,
+          "log": 84.756921,
+          "delta_paper": 0.006920999324776744,
+          "delta_log": -6.752287617928232e-10
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 89.9392302498312,
+          "paper": 89.95,
+          "log": 89.956111,
+          "delta_paper": -0.010769750168805103,
+          "delta_log": -0.0168807501688093
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 34.017482856735036,
+          "paper": 34.01,
+          "log": 34.015738,
+          "delta_paper": 0.007482856735038013,
+          "delta_log": 0.0017448567350371036
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 65.41188386225524,
+          "paper": 65.41,
+          "log": 65.411884,
+          "delta_paper": 0.0018838622552408424,
+          "delta_log": -1.377447631512041e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 76.80621201890614,
+          "paper": 76.78,
+          "log": 76.789332,
+          "delta_paper": 0.026212018906136336,
+          "delta_log": 0.016880018906135774
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 84.82444294395678,
+          "paper": 84.79,
+          "log": 84.790682,
+          "delta_paper": 0.03444294395677616,
+          "delta_log": 0.03376094395677853
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 90.39500337609724,
+          "paper": 90.41,
+          "log": 90.411884,
+          "delta_paper": -0.014996623902760575,
+          "delta_log": -0.01688062390276457
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 35.77282195313407,
+          "paper": 35.77,
+          "log": 35.777408,
+          "delta_paper": 0.002821953134066746,
+          "delta_log": -0.004586046865931337
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/contextual/20261214T121416.091750Z/metrics.json",
+      "dataset": "cub",
+      "method": "contextual",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 74.949358541526,
+          "R@2": 84.25050641458473,
+          "R@4": 90.76637407157327,
+          "R@8": 94.66576637407157,
+          "mAP": 44.3640678658186
+        },
+        "joint": {
+          "R@1": 76.2491559756921,
+          "R@2": 85.24645509790682,
+          "R@4": 90.39500337609724,
+          "R@8": 94.04118838622553,
+          "mAP": 44.52125435339125
+        },
+        "fixed": {
+          "R@1": 76.1647535449021,
+          "R@2": 84.9763673193788,
+          "R@4": 90.83389601620527,
+          "R@8": 94.42943956785956,
+          "mAP": 45.83435332268014
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 74.949358541526,
+          "paper": 74.96,
+          "log": 74.966239,
+          "delta_paper": -0.010641458473998,
+          "delta_log": -0.016880458474005877
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 84.25050641458473,
+          "paper": 84.23,
+          "log": 84.233626,
+          "delta_paper": 0.020506414584730237,
+          "delta_log": 0.016880414584733217
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 90.76637407157327,
+          "paper": 90.8,
+          "log": 90.800135,
+          "delta_paper": -0.033625928426729956,
+          "delta_log": -0.033760928426730175
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 94.66576637407157,
+          "paper": 94.64,
+          "log": 94.648886,
+          "delta_paper": 0.02576637407156568,
+          "delta_log": 0.016880374071561732
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 44.3640678658186,
+          "paper": 44.36,
+          "log": 44.362709,
+          "delta_paper": 0.004067865818598193,
+          "delta_log": 0.001358865818595234
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 76.2491559756921,
+          "paper": 76.49,
+          "log": 76.485483,
+          "delta_paper": -0.24084402430788998,
+          "delta_log": -0.2363270243078972
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 85.24645509790682,
+          "paper": 85.26,
+          "log": 85.263336,
+          "delta_paper": -0.013544902093187261,
+          "delta_log": -0.016880902093177497
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 90.39500337609724,
+          "paper": 90.36,
+          "log": 90.361242,
+          "delta_paper": 0.03500337609723658,
+          "delta_log": 0.03376137609723173
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 94.04118838622553,
+          "paper": 94.05,
+          "log": 94.058069,
+          "delta_paper": -0.008811613774469151,
+          "delta_log": -0.01688061377447525
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 44.52125435339125,
+          "paper": 44.54,
+          "log": 44.539967,
+          "delta_paper": -0.018745646608749666,
+          "delta_log": -0.01871264660874772
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 76.1647535449021,
+          "paper": 76.23,
+          "log": 76.232275,
+          "delta_paper": -0.06524645509790616,
+          "delta_log": -0.06752145509790353
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 84.9763673193788,
+          "paper": 84.99,
+          "log": 84.993248,
+          "delta_paper": -0.013632680621199711,
+          "delta_log": -0.016880680621198962
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 90.83389601620527,
+          "paper": 90.83,
+          "log": 90.833896,
+          "delta_paper": 0.0038960162052745773,
+          "delta_log": 1.620527712020703e-08
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 94.42943956785956,
+          "paper": 94.44,
+          "log": 94.44632,
+          "delta_paper": -0.010560432140437115,
+          "delta_log": -0.01688043214043944
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 45.83435332268014,
+          "paper": 45.83,
+          "log": 45.834902,
+          "delta_paper": 0.00435332268013866,
+          "delta_log": -0.0005486773198626338
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/contrastive/20261214T121609.432130Z/metrics.json",
+      "dataset": "cub",
+      "method": "contrastive",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 63.841998649561106,
+          "R@2": 74.74679270762998,
+          "R@4": 83.6090479405807,
+          "R@8": 90.32748143146523,
+          "mAP": 32.98060613898793
+        },
+        "joint": {
+          "R@1": 65.36124240378123,
+          "R@2": 75.82714382174207,
+          "R@4": 84.23362592842673,
+          "R@8": 90.78325455773127,
+          "mAP": 33.03791763491119
+        },
+        "fixed": {
+          "R@1": 65.0067521944632,
+          "R@2": 76.31667792032411,
+          "R@4": 84.90884537474679,
+          "R@8": 90.78325455773127,
+          "mAP": 33.90436848621768
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 63.841998649561106,
+          "paper": 63.82,
+          "log": 63.825118,
+          "delta_paper": 0.02199864956110531,
+          "delta_log": 0.016880649561102246
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 74.74679270762998,
+          "paper": 74.72,
+          "log": 74.729912,
+          "delta_paper": 0.026792707629979873,
+          "delta_log": 0.016880707629979952
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 83.6090479405807,
+          "paper": 83.6,
+          "log": 83.609048,
+          "delta_paper": 0.009047940580700242,
+          "delta_log": -5.941930680819496e-08
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 90.32748143146523,
+          "paper": 90.32,
+          "log": 90.327481,
+          "delta_paper": 0.007481431465237165,
+          "delta_log": 4.3146522443748836e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 32.98060613898793,
+          "paper": 32.97,
+          "log": 32.979964,
+          "delta_paper": 0.010606138987931502,
+          "delta_log": 0.000642138987927865
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 65.36124240378123,
+          "paper": 65.42,
+          "log": 65.428764,
+          "delta_paper": -0.058757596218768526,
+          "delta_log": -0.06752159621876785
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 75.82714382174207,
+          "paper": 75.87,
+          "log": 75.877785,
+          "delta_paper": -0.042856178257935085,
+          "delta_log": -0.05064117825793346
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 84.23362592842673,
+          "paper": 84.25,
+          "log": 84.250506,
+          "delta_paper": -0.0163740715732672,
+          "delta_log": -0.01688007157326865
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 90.78325455773127,
+          "paper": 90.81,
+          "log": 90.817016,
+          "delta_paper": -0.026745442268733655,
+          "delta_log": -0.03376144226872668
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 33.03791763491119,
+          "paper": 33.04,
+          "log": 33.047006,
+          "delta_paper": -0.002082365088810434,
+          "delta_log": -0.009088365088814498
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 65.0067521944632,
+          "paper": 64.97,
+          "log": 64.972991,
+          "delta_paper": 0.036752194463204546,
+          "delta_log": 0.03376119446321013
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 76.31667792032411,
+          "paper": 76.23,
+          "log": 76.232275,
+          "delta_paper": 0.0866779203241066,
+          "delta_log": 0.08440292032410923
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 84.90884537474679,
+          "paper": 84.89,
+          "log": 84.891965,
+          "delta_paper": 0.018845374746788934,
+          "delta_log": 0.016880374746790494
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 90.78325455773127,
+          "paper": 90.78,
+          "log": 90.783255,
+          "delta_paper": 0.0032545577312674823,
+          "delta_log": -4.4226872830677166e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 33.90436848621768,
+          "paper": 33.9,
+          "log": 33.904252,
+          "delta_paper": 0.004368486217678935,
+          "delta_log": 0.00011648621767790246
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/dgml/20261214T121356.471313Z/metrics.json",
+      "dataset": "cub",
+      "method": "dgml",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 69.96961512491559,
+          "R@2": 79.76029709655639,
+          "R@4": 86.81634031060095,
+          "R@8": 92.15057393652937,
+          "mAP": 27.360109764526698
+        },
+        "joint": {
+          "R@1": 71.38757596218771,
+          "R@2": 80.97569209993247,
+          "R@4": 87.91357191087103,
+          "R@8": 92.5050641458474,
+          "mAP": 28.244400056611035
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 69.96961512491559,
+          "paper": 69.95,
+          "log": 69.952735,
+          "delta_paper": 0.019615124915588922,
+          "delta_log": 0.016880124915587658
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 79.76029709655639,
+          "paper": 79.74,
+          "log": 79.743417,
+          "delta_paper": 0.02029709655639067,
+          "delta_log": 0.016880096556391777
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 86.81634031060095,
+          "paper": 86.79,
+          "log": 86.79946,
+          "delta_paper": 0.02634031060094344,
+          "delta_log": 0.016880310600953408
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 92.15057393652937,
+          "paper": 92.13,
+          "log": 92.133693,
+          "delta_paper": 0.020573936529373782,
+          "delta_log": 0.01688093652937539
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 27.360109764526698,
+          "paper": 27.35,
+          "log": 27.359125,
+          "delta_paper": 0.010109764526696097,
+          "delta_log": 0.0009847645266987115
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 71.38757596218771,
+          "paper": 71.4,
+          "log": 71.404456,
+          "delta_paper": -0.012424037812294841,
+          "delta_log": -0.01688003781228531
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 80.97569209993247,
+          "paper": 80.96,
+          "log": 80.958812,
+          "delta_paper": 0.015692099932479664,
+          "delta_log": 0.016880099932478743
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 87.91357191087103,
+          "paper": 87.93,
+          "log": 87.930452,
+          "delta_paper": -0.016428089128979195,
+          "delta_log": -0.016880089128974873
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 92.5050641458474,
+          "paper": 92.47,
+          "log": 92.471303,
+          "delta_paper": 0.03506414584740014,
+          "delta_log": 0.03376114584739298
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 28.244400056611035,
+          "paper": 28.24,
+          "log": 28.243433,
+          "delta_paper": 0.004400056611036263,
+          "delta_log": 0.0009670566110351331
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/margin/20261214T121440.036308Z/metrics.json",
+      "dataset": "cub",
+      "method": "margin",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 65.17555705604322,
+          "R@2": 75.82714382174207,
+          "R@4": 84.33490884537474,
+          "R@8": 90.32748143146523,
+          "mAP": 33.58743437072218
+        },
+        "joint": {
+          "R@1": 66.55975692099932,
+          "R@2": 76.68804861580014,
+          "R@4": 84.79068197164078,
+          "R@8": 90.58068872383525,
+          "mAP": 33.57173689791353
+        },
+        "fixed": {
+          "R@1": 66.22214719783929,
+          "R@2": 77.65023632680621,
+          "R@4": 85.33085752869682,
+          "R@8": 90.96893990546928,
+          "mAP": 34.85351751818197
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 65.17555705604322,
+          "paper": 65.16,
+          "log": 65.158677,
+          "delta_paper": 0.015557056043220996,
+          "delta_log": 0.016880056043220293
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 75.82714382174207,
+          "paper": 75.84,
+          "log": 75.844024,
+          "delta_paper": -0.012856178257933948,
+          "delta_log": -0.016880178257935086
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 84.33490884537474,
+          "paper": 84.33,
+          "log": 84.334909,
+          "delta_paper": 0.004908845374743009,
+          "delta_log": -1.5462525482234923e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 90.32748143146523,
+          "paper": 90.34,
+          "log": 90.344362,
+          "delta_paper": -0.012518568534773067,
+          "delta_log": -0.016880568534773488
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.58743437072218,
+          "paper": 33.59,
+          "log": 33.586876,
+          "delta_paper": -0.00256562927782511,
+          "delta_log": 0.000558370722181678
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 66.55975692099932,
+          "paper": 66.61,
+          "log": 66.610398,
+          "delta_paper": -0.05024307900067981,
+          "delta_log": -0.05064107900068393
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 76.68804861580014,
+          "paper": 76.67,
+          "log": 76.671168,
+          "delta_paper": 0.018048615800140055,
+          "delta_log": 0.016880615800147325
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 84.79068197164078,
+          "paper": 84.79,
+          "log": 84.790682,
+          "delta_paper": 0.0006819716407733267,
+          "delta_log": -2.8359224302221264e-08
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 90.58068872383525,
+          "paper": 90.63,
+          "log": 90.63133,
+          "delta_paper": -0.049311276164743845,
+          "delta_log": -0.05064127616475389
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 33.57173689791353,
+          "paper": 33.57,
+          "log": 33.578026,
+          "delta_paper": 0.0017368979135312657,
+          "delta_log": -0.006289102086469711
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 66.22214719783929,
+          "paper": 66.23,
+          "log": 66.239028,
+          "delta_paper": -0.007852802160712713,
+          "delta_log": -0.016880802160713415
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 77.65023632680621,
+          "paper": 77.63,
+          "log": 77.633356,
+          "delta_paper": 0.0202363268062129,
+          "delta_log": 0.016880326806202106
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 85.33085752869682,
+          "paper": 85.36,
+          "log": 85.364619,
+          "delta_paper": -0.02914247130317449,
+          "delta_log": -0.033761471303179746
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 90.96893990546928,
+          "paper": 91.0,
+          "log": 91.002701,
+          "delta_paper": -0.031060094530715787,
+          "delta_log": -0.03376109453071763
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 34.85351751818197,
+          "paper": 34.86,
+          "log": 34.861956,
+          "delta_paper": -0.0064824818180326815,
+          "delta_log": -0.008438481818032528
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/multisimilarity/20261214T121522.894169Z/metrics.json",
+      "dataset": "cub",
+      "method": "multisimilarity",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 65.56380823767725,
+          "R@2": 76.2491559756921,
+          "R@4": 85.19581363943281,
+          "R@8": 90.96893990546928,
+          "mAP": 33.14249816575137
+        },
+        "joint": {
+          "R@1": 66.23902768399729,
+          "R@2": 76.87373396353814,
+          "R@4": 85.56718433490884,
+          "R@8": 91.3571910871033,
+          "mAP": 32.74977881710405
+        },
+        "fixed": {
+          "R@1": 67.13369345037137,
+          "R@2": 77.65023632680621,
+          "R@4": 85.58406482106685,
+          "R@8": 91.50911546252532,
+          "mAP": 34.071175396885124
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 65.56380823767725,
+          "paper": 65.58,
+          "log": 65.580689,
+          "delta_paper": -0.016191762322748104,
+          "delta_log": -0.016880762322756482
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 76.2491559756921,
+          "paper": 76.23,
+          "log": 76.232275,
+          "delta_paper": 0.019155975692100924,
+          "delta_log": 0.01688097569210356
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 85.19581363943281,
+          "paper": 85.2,
+          "log": 85.195814,
+          "delta_paper": -0.00418636056718924,
+          "delta_log": -3.6056718499821727e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 90.96893990546928,
+          "paper": 90.96,
+          "log": 90.96894,
+          "delta_paper": 0.008939905469290466,
+          "delta_log": -9.453071925236145e-08
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.14249816575137,
+          "paper": 33.14,
+          "log": 33.142832,
+          "delta_paper": 0.0024981657513691857,
+          "delta_log": -0.00033383424862876154
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 66.23902768399729,
+          "paper": 66.29,
+          "log": 66.289669,
+          "delta_paper": -0.05097231600271357,
+          "delta_log": -0.05064131600271082
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 76.87373396353814,
+          "paper": 76.92,
+          "log": 76.924375,
+          "delta_paper": -0.04626603646185856,
+          "delta_log": -0.05064103646185458
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 85.56718433490884,
+          "paper": 85.62,
+          "log": 85.617826,
+          "delta_paper": -0.05281566509115976,
+          "delta_log": -0.05064166509114898
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 91.3571910871033,
+          "paper": 91.45,
+          "log": 91.458474,
+          "delta_paper": -0.09280891289670024,
+          "delta_log": -0.10128291289669278
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 32.74977881710405,
+          "paper": 32.74,
+          "log": 32.740516,
+          "delta_paper": 0.009778817104049153,
+          "delta_log": 0.009262817104051635
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 67.13369345037137,
+          "paper": 67.09,
+          "log": 67.099932,
+          "delta_paper": 0.043693450371364406,
+          "delta_log": 0.03376145037137235
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 77.65023632680621,
+          "paper": 77.68,
+          "log": 77.683997,
+          "delta_paper": -0.029763673193798468,
+          "delta_log": -0.03376067319379672
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 85.58406482106685,
+          "paper": 85.58,
+          "log": 85.584065,
+          "delta_paper": 0.004064821066847912,
+          "delta_log": -1.789331491863777e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 91.50911546252532,
+          "paper": 91.54,
+          "log": 91.542876,
+          "delta_paper": -0.030884537474690887,
+          "delta_log": -0.03376053747469143
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 34.071175396885124,
+          "paper": 34.07,
+          "log": 34.076914,
+          "delta_paper": 0.0011753968851238028,
+          "delta_log": -0.00573860311487806
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/proxynca/20261214T121502.228952Z/metrics.json",
+      "dataset": "cub",
+      "method": "proxynca",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 63.960162052667116,
+          "R@2": 74.59486833220797,
+          "R@4": 83.01823092505064,
+          "R@8": 90.05739365293721,
+          "mAP": 34.64476954365485
+        },
+        "joint": {
+          "R@1": 66.08710330857528,
+          "R@2": 76.48548278190412,
+          "R@4": 84.82444294395678,
+          "R@8": 90.10803511141121,
+          "mAP": 35.09984232138171
+        },
+        "fixed": {
+          "R@1": 65.56380823767725,
+          "R@2": 76.04659014179609,
+          "R@4": 84.01417960837271,
+          "R@8": 90.10803511141121,
+          "mAP": 35.36310643460765
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 63.960162052667116,
+          "paper": 63.96,
+          "log": 63.960162,
+          "delta_paper": 0.00016205266711466493,
+          "delta_log": 5.2667118666249735e-08
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 74.59486833220797,
+          "paper": 74.59,
+          "log": 74.594868,
+          "delta_paper": 0.004868332207962567,
+          "delta_log": 3.32207960695996e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 83.01823092505064,
+          "paper": 83.0,
+          "log": 83.00135,
+          "delta_paper": 0.01823092505064494,
+          "delta_log": 0.01688092505064276
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 90.05739365293721,
+          "paper": 90.04,
+          "log": 90.040513,
+          "delta_paper": 0.01739365293720141,
+          "delta_log": 0.016880652937203422
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 34.64476954365485,
+          "paper": 34.64,
+          "log": 34.644581,
+          "delta_paper": 0.004769543654852271,
+          "delta_log": 0.00018854365485054814
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 66.08710330857528,
+          "paper": 66.12,
+          "log": 66.120864,
+          "delta_paper": -0.03289669142472462,
+          "delta_log": -0.03376069142471749
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 76.48548278190412,
+          "paper": 76.46,
+          "log": 76.468602,
+          "delta_paper": 0.025482781904131002,
+          "delta_log": 0.016880781904120568
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 84.82444294395678,
+          "paper": 84.79,
+          "log": 84.790682,
+          "delta_paper": 0.03444294395677616,
+          "delta_log": 0.03376094395677853
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 90.10803511141121,
+          "paper": 90.1,
+          "log": 90.108035,
+          "delta_paper": 0.0080351114112176,
+          "delta_log": 1.1141121092350659e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 35.09984232138171,
+          "paper": 35.1,
+          "log": 35.100264,
+          "delta_paper": -0.00015767861829374397,
+          "delta_log": -0.0004216786182951182
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 65.56380823767725,
+          "paper": 65.53,
+          "log": 65.530047,
+          "delta_paper": 0.03380823767724905,
+          "delta_log": 0.03376123767725403
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 76.04659014179609,
+          "paper": 75.99,
+          "log": 75.995949,
+          "delta_paper": 0.05659014179609301,
+          "delta_log": 0.050641141796091915
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 84.01417960837271,
+          "paper": 84.03,
+          "log": 84.03106,
+          "delta_paper": -0.015820391627286767,
+          "delta_log": -0.016880391627282165
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 90.10803511141121,
+          "paper": 90.05,
+          "log": 90.057394,
+          "delta_paper": 0.05803511141121476,
+          "delta_log": 0.05064111141120975
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 35.36310643460765,
+          "paper": 35.36,
+          "log": 35.369691,
+          "delta_paper": 0.00310643460765192,
+          "delta_log": -0.006584565392351749
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/quadruplet/20261214T121714.623284Z/metrics.json",
+      "dataset": "cub",
+      "method": "quadruplet",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 63.31870357866307,
+          "R@2": 74.18973666441593,
+          "R@4": 82.91694800810264,
+          "R@8": 89.53409858203916,
+          "mAP": 32.91949781511862
+        },
+        "joint": {
+          "R@1": 64.53409858203916,
+          "R@2": 75.96218771100608,
+          "R@4": 83.55840648210669,
+          "R@8": 89.46657663740716,
+          "mAP": 32.81324877278536
+        },
+        "fixed": {
+          "R@1": 64.56785955435517,
+          "R@2": 75.72586090479406,
+          "R@4": 83.5921674544227,
+          "R@8": 89.48345712356516,
+          "mAP": 33.78745477639043
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 63.31870357866307,
+          "paper": 63.28,
+          "log": 63.284943,
+          "delta_paper": 0.03870357866306762,
+          "delta_log": 0.03376057866307036
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 74.18973666441593,
+          "paper": 74.17,
+          "log": 74.172856,
+          "delta_paper": 0.01973666441593025,
+          "delta_log": 0.016880664415936053
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 82.91694800810264,
+          "paper": 82.93,
+          "log": 82.933828,
+          "delta_paper": -0.013051991897370385,
+          "delta_log": -0.016879991897368996
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 89.53409858203916,
+          "paper": 89.53,
+          "log": 89.534099,
+          "delta_paper": 0.004098582039162579,
+          "delta_log": -4.179608339427432e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 32.91949781511862,
+          "paper": 32.91,
+          "log": 32.919249,
+          "delta_paper": 0.009497815118621133,
+          "delta_log": 0.00024881511861707395
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 64.53409858203916,
+          "paper": 64.44,
+          "log": 64.449696,
+          "delta_paper": 0.09409858203916599,
+          "delta_log": 0.08440258203916073
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 75.96218771100608,
+          "paper": 75.97,
+          "log": 75.979068,
+          "delta_paper": -0.0078122889939180595,
+          "delta_log": -0.016880288993917247
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 83.55840648210669,
+          "paper": 83.54,
+          "log": 83.541526,
+          "delta_paper": 0.018406482106684052,
+          "delta_log": 0.01688048210668569
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 89.46657663740716,
+          "paper": 89.46,
+          "log": 89.466577,
+          "delta_paper": 0.0065766374071642986,
+          "delta_log": -3.625928428618863e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 32.81324877278536,
+          "paper": 32.8,
+          "log": 32.808384,
+          "delta_paper": 0.013248772785360075,
+          "delta_log": 0.0048647727853605716
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 64.56785955435517,
+          "paper": 64.56,
+          "log": 64.56786,
+          "delta_paper": 0.007859554355164278,
+          "delta_log": -4.4564482948317163e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 75.72586090479406,
+          "paper": 75.79,
+          "log": 75.793383,
+          "delta_paper": -0.0641390952059453,
+          "delta_log": -0.06752209520594477
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 83.5921674544227,
+          "paper": 83.6,
+          "log": 83.609048,
+          "delta_paper": -0.007832545577301175,
+          "delta_log": -0.016880545577308226
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 89.48345712356516,
+          "paper": 89.47,
+          "log": 89.466577,
+          "delta_paper": 0.0134571235651606,
+          "delta_log": 0.016880123565158556
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 33.78745477639043,
+          "paper": 33.78,
+          "log": 33.789587,
+          "delta_paper": 0.007454776390432016,
+          "delta_log": -0.002132223609564221
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/snr/20261214T121631.534317Z/metrics.json",
+      "dataset": "cub",
+      "method": "snr",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 65.05739365293721,
+          "R@2": 75.65833896016206,
+          "R@4": 84.03106009453072,
+          "R@8": 90.51316677920325,
+          "mAP": 33.204328168653944
+        },
+        "joint": {
+          "R@1": 65.0405131667792,
+          "R@2": 75.70898041863606,
+          "R@4": 84.35178933153274,
+          "R@8": 90.41188386225524,
+          "mAP": 32.668693640359265
+        },
+        "fixed": {
+          "R@1": 65.31060094530723,
+          "R@2": 76.04659014179609,
+          "R@4": 84.11546252532072,
+          "R@8": 90.12491559756921,
+          "mAP": 33.907464675851806
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 65.05739365293721,
+          "paper": 65.1,
+          "log": 65.108035,
+          "delta_paper": -0.042606347062786654,
+          "delta_log": -0.05064134706279333
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 75.65833896016206,
+          "paper": 75.67,
+          "log": 75.675219,
+          "delta_paper": -0.011661039837946419,
+          "delta_log": -0.016880039837943173
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 84.03106009453072,
+          "paper": 84.04,
+          "log": 84.047941,
+          "delta_paper": -0.008939905469290466,
+          "delta_log": -0.016880905469278673
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 90.51316677920325,
+          "paper": 90.51,
+          "log": 90.513167,
+          "delta_paper": 0.0031667792032408215,
+          "delta_log": -2.2079674977248942e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.204328168653944,
+          "paper": 33.2,
+          "log": 33.204961,
+          "delta_paper": 0.004328168653941589,
+          "delta_log": -0.0006328313460528534
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 65.0405131667792,
+          "paper": 65.07,
+          "log": 65.074274,
+          "delta_paper": -0.029486833220786934,
+          "delta_log": -0.03376083322079637
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 75.70898041863606,
+          "paper": 75.67,
+          "log": 75.675219,
+          "delta_paper": 0.038980418636057834,
+          "delta_log": 0.03376141863606108
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 84.35178933153274,
+          "paper": 84.33,
+          "log": 84.334909,
+          "delta_paper": 0.021789331532744427,
+          "delta_log": 0.016880331532746595
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 90.41188386225524,
+          "paper": 90.39,
+          "log": 90.395003,
+          "delta_paper": 0.021883862255236863,
+          "delta_log": 0.016880862255234774
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 32.668693640359265,
+          "paper": 32.67,
+          "log": 32.670804,
+          "delta_paper": -0.001306359640736332,
+          "delta_log": -0.002110359640731474
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 65.31060094530723,
+          "paper": 65.31,
+          "log": 65.310601,
+          "delta_paper": 0.0006009453072266524,
+          "delta_log": -5.4692776529918774e-08
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 76.04659014179609,
+          "paper": 76.06,
+          "log": 76.063471,
+          "delta_paper": -0.013409858203914382,
+          "delta_log": -0.016880858203919047
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 84.11546252532072,
+          "paper": 84.14,
+          "log": 84.149223,
+          "delta_paper": -0.024537474679277693,
+          "delta_log": -0.03376047467928345
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 90.12491559756921,
+          "paper": 90.09,
+          "log": 90.091155,
+          "delta_paper": 0.03491559756920992,
+          "delta_log": 0.03376059756921279
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 33.907464675851806,
+          "paper": 33.91,
+          "log": 33.913788,
+          "delta_paper": -0.0025353241481909095,
+          "delta_log": -0.006323324148191034
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/cub/softmax/20261214T121652.588265Z/metrics.json",
+      "dataset": "cub",
+      "method": "softmax",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 5924
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 63.85887913571911,
+          "R@2": 74.72991222147198,
+          "R@4": 83.94665766374071,
+          "R@8": 90.39500337609724,
+          "mAP": 33.50858614301456
+        },
+        "joint": {
+          "R@1": 65.0405131667792,
+          "R@2": 75.54017555705605,
+          "R@4": 84.04794058068872,
+          "R@8": 90.42876434841324,
+          "mAP": 33.089012797018874
+        },
+        "fixed": {
+          "R@1": 64.50033760972316,
+          "R@2": 75.87778528021607,
+          "R@4": 84.80756245779878,
+          "R@8": 90.80013504388927,
+          "mAP": 34.44918330499725
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 63.85887913571911,
+          "paper": 63.85,
+          "log": 63.858879,
+          "delta_paper": 0.00887913571910559,
+          "delta_log": 1.3571910528753506e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 74.72991222147198,
+          "paper": 74.72,
+          "log": 74.729912,
+          "delta_paper": 0.009912221471978455,
+          "delta_log": 2.2147197853428224e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 83.94665766374071,
+          "paper": 83.94,
+          "log": 83.946658,
+          "delta_paper": 0.006657663740710973,
+          "delta_log": -3.362592906341888e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 90.39500337609724,
+          "paper": 90.37,
+          "log": 90.378123,
+          "delta_paper": 0.025003376097231467,
+          "delta_log": 0.016880376097233807
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 33.50858614301456,
+          "paper": 33.5,
+          "log": 33.508598,
+          "delta_paper": 0.008586143014561287,
+          "delta_log": -1.1856985437930234e-05
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 65.0405131667792,
+          "paper": 65.07,
+          "log": 65.074274,
+          "delta_paper": -0.029486833220786934,
+          "delta_log": -0.03376083322079637
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 75.54017555705605,
+          "paper": 75.5,
+          "log": 75.506415,
+          "delta_paper": 0.04017555705604536,
+          "delta_log": 0.03376055705604131
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 84.04794058068872,
+          "paper": 84.04,
+          "log": 84.047941,
+          "delta_paper": 0.007940580688710952,
+          "delta_log": -4.193112772554741e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 90.42876434841324,
+          "paper": 90.46,
+          "log": 90.462525,
+          "delta_paper": -0.031235651586754898,
+          "delta_log": -0.03376065158676056
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 33.089012797018874,
+          "paper": 33.08,
+          "log": 33.085923,
+          "delta_paper": 0.009012797018876029,
+          "delta_log": 0.0030897970188732415
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 64.50033760972316,
+          "paper": 64.51,
+          "log": 64.517218,
+          "delta_paper": -0.009662390276844235,
+          "delta_log": -0.016880390276838853
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@2",
+          "measured": 75.87778528021607,
+          "paper": 75.91,
+          "log": 75.911546,
+          "delta_paper": -0.032214719783922874,
+          "delta_log": -0.033760719783927584
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@4",
+          "measured": 84.80756245779878,
+          "paper": 84.8,
+          "log": 84.807562,
+          "delta_paper": 0.007562457798783839,
+          "delta_log": 4.5779877666518587e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@8",
+          "measured": 90.80013504388927,
+          "paper": 90.78,
+          "log": 90.783255,
+          "delta_paper": 0.0201350438892689,
+          "delta_log": 0.01688004388927311
+        },
+        {
+          "protocol": "fixed",
+          "metric": "mAP",
+          "measured": 34.44918330499725,
+          "paper": 34.45,
+          "log": 34.451575,
+          "delta_paper": -0.0008166950027543862,
+          "delta_log": -0.0023916950027498274
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/arcface/20261214T121839.737376Z/metrics.json",
+      "dataset": "inshop",
+      "method": "arcface",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 88.31059220706148,
+          "R@10": 96.35673090448726,
+          "R@20": 97.54536503024336,
+          "R@40": 98.25573217048812
+        },
+        "joint": {
+          "R@1": 89.62582641721761,
+          "R@10": 96.85609790406527,
+          "R@20": 97.82669855113237,
+          "R@40": 98.50893233928822
+        },
+        "fixed": {
+          "R@1": 89.66099310732874,
+          "R@10": 96.92643128428752,
+          "R@20": 97.8899985933324,
+          "R@40": 98.52299901533267
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 88.31059220706148,
+          "paper": 88.31,
+          "log": 88.310592,
+          "delta_paper": 0.0005922070614730046,
+          "delta_log": 2.0706147552118637e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 96.35673090448726,
+          "paper": 96.35,
+          "log": 96.356731,
+          "delta_paper": 0.006730904487270095,
+          "delta_log": -9.551273194574605e-08
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 97.54536503024336,
+          "paper": 97.54,
+          "log": 97.545365,
+          "delta_paper": 0.0053650302433538855,
+          "delta_log": 3.0243356263781607e-08
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 98.25573217048812,
+          "paper": 98.25,
+          "log": 98.255732,
+          "delta_paper": 0.0057321704881161395,
+          "delta_log": 1.7048812139819347e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 89.62582641721761,
+          "paper": 89.63,
+          "log": 89.639893,
+          "delta_paper": -0.004173582782385665,
+          "delta_log": -0.014066582782390924
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 96.85609790406527,
+          "paper": 96.85,
+          "log": 96.856098,
+          "delta_paper": 0.006097904065271109,
+          "delta_log": -9.593473748736869e-08
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 97.82669855113237,
+          "paper": 97.82,
+          "log": 97.826699,
+          "delta_paper": 0.006698551132373609,
+          "delta_log": -4.488676381697587e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 98.50893233928822,
+          "paper": 98.5,
+          "log": 98.508932,
+          "delta_paper": 0.008932339288222124,
+          "delta_log": 3.392882206298964e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 89.66099310732874,
+          "paper": 89.65,
+          "log": 89.65396,
+          "delta_paper": 0.010993107328729934,
+          "delta_log": 0.007033107328737742
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 96.92643128428752,
+          "paper": 96.92,
+          "log": 96.926431,
+          "delta_paper": 0.006431284287515382,
+          "delta_log": 2.842875233000086e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 97.8899985933324,
+          "paper": 97.88,
+          "log": 97.889999,
+          "delta_paper": 0.009998593332397832,
+          "delta_log": -4.066676098091193e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 98.52299901533267,
+          "paper": 98.51,
+          "log": 98.515966,
+          "delta_paper": 0.01299901533266734,
+          "delta_log": 0.007033015332666537
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/contextual/20261214T121446.528139Z/metrics.json",
+      "dataset": "inshop",
+      "method": "contextual",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 89.92122661415108,
+          "R@10": 97.66493177662119,
+          "R@20": 98.4174989449993,
+          "R@40": 98.96609931073287
+        },
+        "joint": {
+          "R@1": 89.23899282599521,
+          "R@10": 97.56646504431004,
+          "R@20": 98.49486566324377,
+          "R@40": 98.99423266282177
+        },
+        "fixed": {
+          "R@1": 90.58939372626249,
+          "R@10": 97.86186524124349,
+          "R@20": 98.57926571951047,
+          "R@40": 99.04346602897735
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 89.92122661415108,
+          "paper": 89.92,
+          "log": 89.921227,
+          "delta_paper": 0.001226614151079275,
+          "delta_log": -3.858489208141691e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 97.66493177662119,
+          "paper": 97.66,
+          "log": 97.664932,
+          "delta_paper": 0.004931776621191375,
+          "delta_log": -2.2337880523082276e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 98.4174989449993,
+          "paper": 98.41,
+          "log": 98.417499,
+          "delta_paper": 0.007498944999298374,
+          "delta_log": -5.5000711540742486e-08
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 98.96609931073287,
+          "paper": 98.96,
+          "log": 98.966099,
+          "delta_paper": 0.0060993107328783935,
+          "delta_log": 3.107328723217506e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 89.23899282599521,
+          "paper": 89.23,
+          "log": 89.238993,
+          "delta_paper": 0.008992825995207454,
+          "delta_log": -1.740047821385815e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 97.56646504431004,
+          "paper": 97.58,
+          "log": 97.580532,
+          "delta_paper": -0.013534955689962658,
+          "delta_log": -0.014066955689969518
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 98.49486566324377,
+          "paper": 98.47,
+          "log": 98.473766,
+          "delta_paper": 0.02486566324377293,
+          "delta_log": 0.021099663243774103
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 98.99423266282177,
+          "paper": 98.99,
+          "log": 98.994233,
+          "delta_paper": 0.004232662821777922,
+          "delta_log": -3.371782213434926e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 90.58939372626249,
+          "paper": 90.6,
+          "log": 90.60346,
+          "delta_paper": -0.010606273737508332,
+          "delta_log": -0.014066273737512347
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 97.86186524124349,
+          "paper": 97.9,
+          "log": 97.868899,
+          "delta_paper": -0.038134758756513065,
+          "delta_log": -0.007033758756506359
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 98.57926571951047,
+          "paper": 98.57,
+          "log": 98.579266,
+          "delta_paper": 0.009265719510480608,
+          "delta_log": -2.8048953026882373e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 99.04346602897735,
+          "paper": 99.04,
+          "log": 99.043466,
+          "delta_paper": 0.0034660289773427166,
+          "delta_log": 2.8977353849768406e-08
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/contrastive/20261214T121937.829125Z/metrics.json",
+      "dataset": "inshop",
+      "method": "contrastive",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 84.27345618230412,
+          "R@10": 93.726262484175,
+          "R@20": 95.30173020115346,
+          "R@40": 96.72246448164299
+        },
+        "joint": {
+          "R@1": 85.55352370234914,
+          "R@10": 93.9513293008862,
+          "R@20": 95.57603038402026,
+          "R@40": 97.06709804473203
+        },
+        "fixed": {
+          "R@1": 85.33549022366014,
+          "R@10": 94.00056266704178,
+          "R@20": 95.51976367984246,
+          "R@40": 97.01083134055423
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 84.27345618230412,
+          "paper": 84.27,
+          "log": 84.273456,
+          "delta_paper": 0.003456182304120148,
+          "delta_log": 1.823041202442255e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 93.726262484175,
+          "paper": 93.73,
+          "log": 93.733296,
+          "delta_paper": -0.003737515825008586,
+          "delta_log": -0.007033515825000336
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 95.30173020115346,
+          "paper": 95.3,
+          "log": 95.30173,
+          "delta_paper": 0.001730201153463895,
+          "delta_log": 2.0115345478188829e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 96.72246448164299,
+          "paper": 96.72,
+          "log": 96.722464,
+          "delta_paper": 0.002464481642988403,
+          "delta_log": 4.81642985050712e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 85.55352370234914,
+          "paper": 85.55,
+          "log": 85.553524,
+          "delta_paper": 0.0035237023491418995,
+          "delta_log": -2.976508568508507e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 93.9513293008862,
+          "paper": 93.95,
+          "log": 93.951329,
+          "delta_paper": 0.0013293008861978706,
+          "delta_log": 3.008861995112966e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 95.57603038402026,
+          "paper": 95.58,
+          "log": 95.583064,
+          "delta_paper": -0.0039696159797415476,
+          "delta_log": -0.007033615979736396
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 97.06709804473203,
+          "paper": 97.07,
+          "log": 97.074131,
+          "delta_paper": -0.002901955267958556,
+          "delta_log": -0.007032955267959551
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 85.33549022366014,
+          "paper": 85.33,
+          "log": 85.33549,
+          "delta_paper": 0.005490223660146398,
+          "delta_log": 2.2366015173247433e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 94.00056266704178,
+          "paper": 94.0,
+          "log": 94.000563,
+          "delta_paper": 0.0005626670417768764,
+          "delta_log": -3.329582227706851e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 95.51976367984246,
+          "paper": 95.51,
+          "log": 95.51273,
+          "delta_paper": 0.009763679842450301,
+          "delta_log": 0.007033679842450624
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 97.01083134055423,
+          "paper": 97.01,
+          "log": 97.010831,
+          "delta_paper": 0.0008313405542281771,
+          "delta_log": 3.405542372547643e-07
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/dgml/20261214T121410.405902Z/metrics.json",
+      "dataset": "inshop",
+      "method": "dgml",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 88.85919257279505,
+          "R@10": 97.18666479110986,
+          "R@20": 98.09396539597694,
+          "R@40": 98.69179912786609
+        },
+        "joint": {
+          "R@1": 89.9001266000844,
+          "R@10": 97.55943170628781,
+          "R@20": 98.34716556477704,
+          "R@40": 98.93796595864397
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 89.9001266000844,
+          "paper": 89.89,
+          "log": 89.893093,
+          "delta_paper": 0.010126600084404913,
+          "delta_log": 0.007033600084412228
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 97.55943170628781,
+          "paper": 97.55,
+          "log": 97.552398,
+          "delta_paper": 0.009431706287813313,
+          "delta_log": 0.007033706287813857
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 98.34716556477704,
+          "paper": 98.35,
+          "log": 98.347166,
+          "delta_paper": -0.002834435222951015,
+          "delta_log": -4.352229581172651e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 98.93796595864397,
+          "paper": 98.94,
+          "log": 98.937966,
+          "delta_paper": -0.0020340413560262505,
+          "delta_log": -4.1356031488248846e-08
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/margin/20261214T121544.817413Z/metrics.json",
+      "dataset": "inshop",
+      "method": "margin",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 89.78759319172879,
+          "R@10": 97.32029821353214,
+          "R@20": 98.01659867773245,
+          "R@40": 98.65663243775496
+        },
+        "joint": {
+          "R@1": 90.63159375439584,
+          "R@10": 97.55239836826559,
+          "R@20": 98.28386552257702,
+          "R@40": 98.8887325924884
+        },
+        "fixed": {
+          "R@1": 90.65269376846251,
+          "R@10": 97.60866507244339,
+          "R@20": 98.3330988887326,
+          "R@40": 98.93093262062175
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 89.78759319172879,
+          "paper": 89.78,
+          "log": 89.787593,
+          "delta_paper": 0.007593191728787474,
+          "delta_log": 1.9172878751305689e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 97.32029821353214,
+          "paper": 97.32,
+          "log": 97.320298,
+          "delta_paper": 0.00029821353214742885,
+          "delta_log": 2.1353214663122344e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 98.01659867773245,
+          "paper": 98.01,
+          "log": 98.016599,
+          "delta_paper": 0.0065986777324411605,
+          "delta_log": -3.222675530878405e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 98.65663243775496,
+          "paper": 98.66,
+          "log": 98.663666,
+          "delta_paper": -0.0033675622450317633,
+          "delta_log": -0.00703356224504148
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 90.63159375439584,
+          "paper": 90.64,
+          "log": 90.64566,
+          "delta_paper": -0.008406245604163587,
+          "delta_log": -0.01406624560416958
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 97.55239836826559,
+          "paper": 97.55,
+          "log": 97.552398,
+          "delta_paper": 0.0023983682655881466,
+          "delta_log": 3.682655886905195e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 98.28386552257702,
+          "paper": 98.28,
+          "log": 98.283866,
+          "delta_paper": 0.0038655225770156676,
+          "delta_log": -4.774229864779045e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 98.8887325924884,
+          "paper": 98.88,
+          "log": 98.888733,
+          "delta_paper": 0.00873259248839986,
+          "delta_log": -4.075116066815099e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 90.65269376846251,
+          "paper": 90.65,
+          "log": 90.652694,
+          "delta_paper": 0.002693768462506796,
+          "delta_log": -2.3153748429649568e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 97.60866507244339,
+          "paper": 97.6,
+          "log": 97.608665,
+          "delta_paper": 0.008665072443392319,
+          "delta_log": 7.244338462442101e-08
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 98.3330988887326,
+          "paper": 98.33,
+          "log": 98.333099,
+          "delta_paper": 0.0030988887325946735,
+          "delta_log": -1.1126741128464346e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 98.93093262062175,
+          "paper": 98.93,
+          "log": 98.930933,
+          "delta_paper": 0.0009326206217394883,
+          "delta_log": -3.7937824970413203e-07
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/multisimilarity/20261214T121741.646725Z/metrics.json",
+      "dataset": "inshop",
+      "method": "multisimilarity",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 88.15585877057251,
+          "R@10": 97.41173160782107,
+          "R@20": 98.17836545224364,
+          "R@40": 98.82543255028837
+        },
+        "joint": {
+          "R@1": 89.2882261921508,
+          "R@10": 97.82669855113237,
+          "R@20": 98.60036573357715,
+          "R@40": 99.09973273315515
+        },
+        "fixed": {
+          "R@1": 89.82275988183991,
+          "R@10": 97.85483190322127,
+          "R@20": 98.64959909973274,
+          "R@40": 99.13489942326628
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 88.15585877057251,
+          "paper": 88.15,
+          "log": 88.155859,
+          "delta_paper": 0.005858770572501726,
+          "delta_log": -2.2942749922094663e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 97.41173160782107,
+          "paper": 97.41,
+          "log": 97.411732,
+          "delta_paper": 0.0017316078210711794,
+          "delta_log": -3.921789328842351e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 98.17836545224364,
+          "paper": 98.17,
+          "log": 98.178365,
+          "delta_paper": 0.008365452243637606,
+          "delta_log": 4.522436398701757e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 98.82543255028837,
+          "paper": 98.81,
+          "log": 98.818399,
+          "delta_paper": 0.015432550288366542,
+          "delta_log": 0.0070335502883693835
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 89.2882261921508,
+          "paper": 89.26,
+          "log": 89.267126,
+          "delta_paper": 0.028226192150796692,
+          "delta_log": 0.02110019215079717
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 97.82669855113237,
+          "paper": 97.79,
+          "log": 97.791532,
+          "delta_paper": 0.036698551132360535,
+          "delta_log": 0.03516655113236311
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 98.60036573357715,
+          "paper": 98.48,
+          "log": 98.487832,
+          "delta_paper": 0.1203657335771453,
+          "delta_log": 0.1125337335771519
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 99.09973273315515,
+          "paper": 99.06,
+          "log": 99.064566,
+          "delta_paper": 0.039732733155148026,
+          "delta_log": 0.035166733155151064
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 89.82275988183991,
+          "paper": 89.82,
+          "log": 89.829793,
+          "delta_paper": 0.0027598818399212632,
+          "delta_log": -0.007033118160080676
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 97.85483190322127,
+          "paper": 97.86,
+          "log": 97.868899,
+          "delta_paper": -0.005168096778731979,
+          "delta_log": -0.014067096778731525
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 98.64959909973274,
+          "paper": 98.64,
+          "log": 98.649599,
+          "delta_paper": 0.009599099732739091,
+          "delta_log": 9.97327447294083e-08
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 99.13489942326628,
+          "paper": 99.13,
+          "log": 99.134899,
+          "delta_paper": 0.004899423266280678,
+          "delta_log": 4.2326627180955256e-07
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/proxynca/20261214T121643.510192Z/metrics.json",
+      "dataset": "inshop",
+      "method": "proxynca",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 86.22872415248277,
+          "R@10": 94.97116331410888,
+          "R@20": 96.53256435504291,
+          "R@40": 97.60866507244339
+        },
+        "joint": {
+          "R@1": 87.9870586580391,
+          "R@10": 95.73076382050921,
+          "R@20": 96.98269798846533,
+          "R@40": 97.84076522717682
+        },
+        "fixed": {
+          "R@1": 87.50879167252778,
+          "R@10": 95.77296384864256,
+          "R@20": 97.10226473484316,
+          "R@40": 97.92516528344352
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 86.22872415248277,
+          "paper": 86.23,
+          "log": 86.235757,
+          "delta_paper": -0.0012758475172347516,
+          "delta_log": -0.007032847517237428
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 94.97116331410888,
+          "paper": 94.97,
+          "log": 94.971163,
+          "delta_paper": 0.0011633141088793764,
+          "delta_log": 3.141088740221676e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 96.53256435504291,
+          "paper": 96.53,
+          "log": 96.532564,
+          "delta_paper": 0.002564355042906641,
+          "delta_log": 3.550429141796485e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 97.60866507244339,
+          "paper": 97.6,
+          "log": 97.608665,
+          "delta_paper": 0.008665072443392319,
+          "delta_log": 7.244338462442101e-08
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 87.9870586580391,
+          "paper": 87.98,
+          "log": 87.987059,
+          "delta_paper": 0.007058658039099441,
+          "delta_log": -3.4196089870874857e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 95.73076382050921,
+          "paper": 95.73,
+          "log": 95.730764,
+          "delta_paper": 0.0007638205092064254,
+          "delta_log": -1.7949078312540223e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 96.98269798846533,
+          "paper": 96.98,
+          "log": 96.982698,
+          "delta_paper": 0.002697988465328649,
+          "delta_log": -1.1534666555235162e-08
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 97.84076522717682,
+          "paper": 97.84,
+          "log": 97.840765,
+          "delta_paper": 0.0007652271768137098,
+          "delta_log": 2.2717681247286237e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 87.50879167252778,
+          "paper": 87.5,
+          "log": 87.508792,
+          "delta_paper": 0.008791672527777905,
+          "delta_log": -3.2747222178386437e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 95.77296384864256,
+          "paper": 95.77,
+          "log": 95.772964,
+          "delta_paper": 0.002963848642565381,
+          "delta_log": -1.513574403588791e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 97.10226473484316,
+          "paper": 97.08,
+          "log": 97.088198,
+          "delta_paper": 0.02226473484316216,
+          "delta_log": 0.014066734843154904
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 97.92516528344352,
+          "paper": 97.91,
+          "log": 97.918132,
+          "delta_paper": 0.015165283443522526,
+          "delta_log": 0.007033283443519167
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/quadruplet/20261214T122232.116768Z/metrics.json",
+      "dataset": "inshop",
+      "method": "quadruplet",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 88.83809255872838,
+          "R@10": 97.22886481924321,
+          "R@20": 98.22056548037699,
+          "R@40": 98.74806583204389
+        },
+        "joint": {
+          "R@1": 89.26009284006189,
+          "R@10": 97.35546490364327,
+          "R@20": 98.19946546631031,
+          "R@40": 98.8043325362217
+        },
+        "fixed": {
+          "R@1": 89.52735968490646,
+          "R@10": 97.53833169222113,
+          "R@20": 98.39639893093262,
+          "R@40": 98.86763257842172
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 88.83809255872838,
+          "paper": 88.84,
+          "log": 88.845126,
+          "delta_paper": -0.0019074412716264533,
+          "delta_log": -0.007033441271616425
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 97.22886481924321,
+          "paper": 97.22,
+          "log": 97.228865,
+          "delta_paper": 0.008864819243214583,
+          "delta_log": -1.8075678553941543e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 98.22056548037699,
+          "paper": 98.21,
+          "log": 98.213532,
+          "delta_paper": 0.010565480376996561,
+          "delta_log": 0.007033480376989587
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 98.74806583204389,
+          "paper": 98.74,
+          "log": 98.741032,
+          "delta_paper": 0.008065832043897103,
+          "delta_log": 0.0070338320438878554
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 89.26009284006189,
+          "paper": 89.25,
+          "log": 89.25306,
+          "delta_paper": 0.010092840061886932,
+          "delta_log": 0.007032840061881984
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 97.35546490364327,
+          "paper": 97.34,
+          "log": 97.348432,
+          "delta_paper": 0.015464903643263028,
+          "delta_log": 0.007032903643263921
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 98.19946546631031,
+          "paper": 98.19,
+          "log": 98.199465,
+          "delta_paper": 0.009465466310317083,
+          "delta_log": 4.6631031125343725e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 98.8043325362217,
+          "paper": 98.8,
+          "log": 98.804333,
+          "delta_paper": 0.004332536221696159,
+          "delta_log": -4.6377830642541085e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 89.52735968490646,
+          "paper": 89.5,
+          "log": 89.50626,
+          "delta_paper": 0.02735968490645746,
+          "delta_log": 0.02109968490645997
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 97.53833169222113,
+          "paper": 97.55,
+          "log": 97.552398,
+          "delta_paper": -0.011668307778862186,
+          "delta_log": -0.014066307778861642
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 98.39639893093262,
+          "paper": 98.38,
+          "log": 98.389366,
+          "delta_paper": 0.016398930932624012,
+          "delta_log": 0.007032930932624026
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 98.86763257842172,
+          "paper": 98.86,
+          "log": 98.867633,
+          "delta_paper": 0.007632578421720382,
+          "delta_log": -4.2157827806477144e-07
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/snr/20261214T122035.927810Z/metrics.json",
+      "dataset": "inshop",
+      "method": "snr",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 89.07722605148403,
+          "R@10": 97.65086510057674,
+          "R@20": 98.41046560697707,
+          "R@40": 98.85356590237727
+        },
+        "joint": {
+          "R@1": 90.09706006470671,
+          "R@10": 97.91109860739907,
+          "R@20": 98.62849908566606,
+          "R@40": 99.00829933886622
+        },
+        "fixed": {
+          "R@1": 90.13222675481784,
+          "R@10": 97.99549866366577,
+          "R@20": 98.64256576171051,
+          "R@40": 99.00829933886622
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 89.07722605148403,
+          "paper": 89.07,
+          "log": 89.070193,
+          "delta_paper": 0.007226051484039431,
+          "delta_log": 0.007033051484029329
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 97.65086510057674,
+          "paper": 97.65,
+          "log": 97.650865,
+          "delta_paper": 0.0008651005767319475,
+          "delta_log": 1.0057674160179886e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 98.41046560697707,
+          "paper": 98.41,
+          "log": 98.410466,
+          "delta_paper": 0.0004656069770732074,
+          "delta_log": -3.9302292975662567e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 98.85356590237727,
+          "paper": 98.85,
+          "log": 98.853566,
+          "delta_paper": 0.0035659023772751652,
+          "delta_log": -9.762273123214982e-08
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 90.09706006470671,
+          "paper": 90.09,
+          "log": 90.09706,
+          "delta_paper": 0.007060064706706726,
+          "delta_log": 6.470671110037074e-08
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 97.91109860739907,
+          "paper": 97.91,
+          "log": 97.911099,
+          "delta_paper": 0.0010986073990721934,
+          "delta_log": -3.9260092421500303e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 98.62849908566606,
+          "paper": 98.62,
+          "log": 98.628499,
+          "delta_paper": 0.008499085666059614,
+          "delta_log": 8.566605913529202e-08
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 99.00829933886622,
+          "paper": 99.0,
+          "log": 99.008299,
+          "delta_paper": 0.008299338866223138,
+          "delta_log": 3.3886622929912846e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 90.13222675481784,
+          "paper": 90.13,
+          "log": 90.132227,
+          "delta_paper": 0.002226754817840515,
+          "delta_log": -2.451821643489893e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 97.99549866366577,
+          "paper": 97.99,
+          "log": 97.995499,
+          "delta_paper": 0.005498663665775894,
+          "delta_log": -3.3633422447110206e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 98.64256576171051,
+          "paper": 98.63,
+          "log": 98.635532,
+          "delta_paper": 0.012565761710519041,
+          "delta_log": 0.007033761710516728
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 99.00829933886622,
+          "paper": 99.01,
+          "log": 99.008299,
+          "delta_paper": -0.0017006611337819777,
+          "delta_log": 3.3886622929912846e-07
+        }
+      ]
+    },
+    {
+      "setting": "standard",
+      "source": "results/runs/module-gains-20261214.rCDC6T/standard/inshop/softmax/20261214T122134.104483Z/metrics.json",
+      "dataset": "inshop",
+      "method": "softmax",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 81.3546209030806,
+          "R@10": 93.0369953579969,
+          "R@20": 95.08369672246448,
+          "R@40": 96.56069770713181
+        },
+        "joint": {
+          "R@1": 83.69672246448164,
+          "R@10": 93.76142917428612,
+          "R@20": 95.5338303558869,
+          "R@40": 96.91236460824307
+        },
+        "fixed": {
+          "R@1": 83.88662259108173,
+          "R@10": 93.9794626529751,
+          "R@20": 95.73076382050921,
+          "R@40": 97.09523139682094
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 81.3546209030806,
+          "paper": 81.34,
+          "log": 81.347588,
+          "delta_paper": 0.014620903080597714,
+          "delta_log": 0.00703290308059934
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 93.0369953579969,
+          "paper": 93.03,
+          "log": 93.036995,
+          "delta_paper": 0.006995357996899543,
+          "delta_log": 3.579968961275881e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 95.08369672246448,
+          "paper": 95.09,
+          "log": 95.09073,
+          "delta_paper": -0.006303277535522511,
+          "delta_log": -0.007033277535512639
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 96.56069770713181,
+          "paper": 96.56,
+          "log": 96.560698,
+          "delta_paper": 0.0006977071318061689,
+          "delta_log": -2.9286819369644945e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 83.69672246448164,
+          "paper": 83.67,
+          "log": 83.675622,
+          "delta_paper": 0.02672246448163662,
+          "delta_log": 0.021100464481634162
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 93.76142917428612,
+          "paper": 93.76,
+          "log": 93.761429,
+          "delta_paper": 0.0014291742861161083,
+          "delta_log": 1.7428611442937836e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 95.5338303558869,
+          "paper": 95.52,
+          "log": 95.526797,
+          "delta_paper": 0.013830355886909729,
+          "delta_log": 0.0070333558869037915
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 96.91236460824307,
+          "paper": 96.91,
+          "log": 96.912365,
+          "delta_paper": 0.0023646082430701654,
+          "delta_log": -3.9175692734261247e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@1",
+          "measured": 83.88662259108173,
+          "paper": 83.88,
+          "log": 83.886623,
+          "delta_paper": 0.006622591081736573,
+          "delta_log": -4.0891826813549415e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@10",
+          "measured": 93.9794626529751,
+          "paper": 93.98,
+          "log": 93.986496,
+          "delta_paper": -0.0005373470249026013,
+          "delta_log": -0.007033347024901104
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@20",
+          "measured": 95.73076382050921,
+          "paper": 95.73,
+          "log": 95.730764,
+          "delta_paper": 0.0007638205092064254,
+          "delta_log": -1.7949078312540223e-07
+        },
+        {
+          "protocol": "fixed",
+          "metric": "R@40",
+          "measured": 97.09523139682094,
+          "paper": 97.09,
+          "log": 97.095231,
+          "delta_paper": 0.005231396820931877,
+          "delta_log": 3.968209369986653e-07
+        }
+      ]
+    },
+    {
+      "setting": "historical",
+      "source": "results/runs/module-gains-20261214.rCDC6T/historical/cars/dgml/20261214T121616.178748Z/metrics.json",
+      "dataset": "cars",
+      "method": "dgml",
+      "device": "cuda",
+      "historical_gallery": false,
+      "batch_size": 96,
+      "counts": {
+        "test": 7925
+      },
+      "smoke": false,
+      "cars_split": "historical",
+      "metrics": {
+        "base": {
+          "R@1": 88.55520504731861,
+          "R@2": 93.03470031545741,
+          "R@4": 96.06309148264984,
+          "R@8": 97.56466876971609,
+          "mAP": 31.714887793507863
+        },
+        "joint": {
+          "R@1": 89.91798107255521,
+          "R@2": 93.81703470031546,
+          "R@4": 96.2397476340694,
+          "R@8": 97.82965299684543,
+          "mAP": 33.02199272853719
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 88.55520504731861,
+          "paper": 88.64,
+          "log": 88.643533,
+          "delta_paper": -0.08479495268139203,
+          "delta_log": -0.08832795268139648
+        },
+        {
+          "protocol": "base",
+          "metric": "R@2",
+          "measured": 93.03470031545741,
+          "paper": 93.07,
+          "log": 93.072555,
+          "delta_paper": -0.03529968454257926,
+          "delta_log": -0.03785468454258023
+        },
+        {
+          "protocol": "base",
+          "metric": "R@4",
+          "measured": 96.06309148264984,
+          "paper": 96.06,
+          "log": 96.063091,
+          "delta_paper": 0.0030914826498360526,
+          "delta_log": 4.826498383181388e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@8",
+          "measured": 97.56466876971609,
+          "paper": 97.56,
+          "log": 97.564669,
+          "delta_paper": 0.004668769716090537,
+          "delta_log": -2.3028390216950356e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "mAP",
+          "measured": 31.714887793507863,
+          "paper": 31.71,
+          "log": 31.717009,
+          "delta_paper": 0.00488779350786217,
+          "delta_log": -0.0021212064921378726
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 89.91798107255521,
+          "paper": 90.01,
+          "log": 90.018927,
+          "delta_paper": -0.09201892744479778,
+          "delta_log": -0.10094592744479769
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@2",
+          "measured": 93.81703470031546,
+          "paper": 93.8,
+          "log": 93.842271,
+          "delta_paper": 0.01703470031546317,
+          "delta_log": -0.025236299684536334
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@4",
+          "measured": 96.2397476340694,
+          "paper": 96.27,
+          "log": 96.277603,
+          "delta_paper": -0.030252365930593328,
+          "delta_log": -0.03785536593059646
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@8",
+          "measured": 97.82965299684543,
+          "paper": 97.85,
+          "log": 97.85489,
+          "delta_paper": -0.020347003154569165,
+          "delta_log": -0.025237003154572335
+        },
+        {
+          "protocol": "joint",
+          "metric": "mAP",
+          "measured": 33.02199272853719,
+          "paper": 33.02,
+          "log": 33.024543,
+          "delta_paper": 0.0019927285371892367,
+          "delta_log": -0.0025502714628089507
+        }
+      ]
+    },
+    {
+      "setting": "historical",
+      "source": "results/runs/module-gains-20261214.rCDC6T/historical/inshop/dgml/20261214T121627.366106Z/metrics.json",
+      "dataset": "inshop",
+      "method": "dgml",
+      "device": "cuda",
+      "historical_gallery": true,
+      "batch_size": 96,
+      "counts": {
+        "query": 14218,
+        "gallery": 12612
+      },
+      "smoke": false,
+      "cars_split": null,
+      "metrics": {
+        "base": {
+          "R@1": 87.05865803910535,
+          "R@10": 96.9756646504431,
+          "R@20": 98.01659867773245,
+          "R@40": 98.8043325362217
+        },
+        "joint": {
+          "R@1": 89.9001266000844,
+          "R@10": 97.55943170628781,
+          "R@20": 98.34716556477704,
+          "R@40": 98.93796595864397
+        }
+      },
+      "comparison": [
+        {
+          "protocol": "base",
+          "metric": "R@1",
+          "measured": 87.05865803910535,
+          "paper": 87.06,
+          "log": 87.065691,
+          "delta_paper": -0.001341960894649219,
+          "delta_log": -0.007032960894647999
+        },
+        {
+          "protocol": "base",
+          "metric": "R@10",
+          "measured": 96.9756646504431,
+          "paper": 96.97,
+          "log": 96.975665,
+          "delta_paper": 0.005664650443094388,
+          "delta_log": -3.495569131928278e-07
+        },
+        {
+          "protocol": "base",
+          "metric": "R@20",
+          "measured": 98.01659867773245,
+          "paper": 98.0,
+          "log": 98.009565,
+          "delta_paper": 0.016598677732446276,
+          "delta_log": 0.007033677732451338
+        },
+        {
+          "protocol": "base",
+          "metric": "R@40",
+          "measured": 98.8043325362217,
+          "paper": 98.8,
+          "log": 98.804333,
+          "delta_paper": 0.004332536221696159,
+          "delta_log": -4.6377830642541085e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@1",
+          "measured": 89.9001266000844,
+          "paper": 89.89,
+          "log": 89.893093,
+          "delta_paper": 0.010126600084404913,
+          "delta_log": 0.007033600084412228
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@10",
+          "measured": 97.55943170628781,
+          "paper": 97.55,
+          "log": 97.552398,
+          "delta_paper": 0.009431706287813313,
+          "delta_log": 0.007033706287813857
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@20",
+          "measured": 98.34716556477704,
+          "paper": 98.35,
+          "log": 98.347166,
+          "delta_paper": -0.002834435222951015,
+          "delta_log": -4.352229581172651e-07
+        },
+        {
+          "protocol": "joint",
+          "metric": "R@40",
+          "measured": 98.93796595864397,
+          "paper": 98.94,
+          "log": 98.937966,
+          "delta_paper": -0.0020340413560262505,
+          "delta_log": -4.1356031488248846e-08
+        }
+      ]
+    }
+  ]
+}
