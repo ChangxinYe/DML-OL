@@ -16,6 +16,7 @@
   <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#code-layout">Code Layout</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#dataset-downloads">Datasets</a> &nbsp;·&nbsp;
   <a href="#pretrained-models">Pretrained models</a> &nbsp;·&nbsp;
   <a href="#train-a-baseline">Baseline training</a> &nbsp;·&nbsp;
   <a href="#train-a-locator">Locator training</a> &nbsp;·&nbsp;
@@ -225,6 +226,16 @@ python -m pip install -r requirements.txt
 
 To check the [archived results](results/reference/history/README.md) without datasets or weights, run `python -m unittest discover -s tests -p test_history.py`.
 Run all offline checks with `python -m unittest discover -s tests -v`.
+
+### Dataset downloads
+
+Download only the datasets you plan to use. The `--download` flag fetches model weights, not datasets.
+
+| Dataset | Download | Where to put the files |
+|:--|:--|:--|
+| CUB-200-2011 (`cub`) | [CaltechDATA](https://data.caltech.edu/records/65de6-vp158) | Extract `CUB_200_2011.tgz` into `datasets/cub200/`. Keep the `CUB_200_2011/` folder intact. |
+| Stanford Cars196 (`cars`) | [Kaggle mirror](https://www.kaggle.com/datasets/rvnrvn1/cars196) | Place `car_ims/` and `cars_annos.mat` together in `datasets/cars/`. The separate `cars_train/` and `cars_test/` archives use different filenames. |
+| DeepFashion In-Shop (`inshop`) | [CUHK benchmark](https://mmlab.ie.cuhk.edu.hk/projects/DeepFashion/InShopRetrieval.html) · [Access instructions](https://mmlab.ie.cuhk.edu.hk/projects/DeepFashion.html) | Under `datasets/Inshop_Clothes/`, extract the standard `img.zip` into `Img/` to get `Img/img/`, and place `list_eval_partition.txt` in `Eval/`. |
 
 ### Dataset layout and custom paths
 
